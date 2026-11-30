@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
-import 'package:vlts_swc/models/module_item.dart';
+import 'package:vlts_swc/models/ModuleModel.dart';
 
 class DashboardCardItem extends StatelessWidget {
-  final ModuleItem item;
+  final ModuleModel item;
   final String imagePath;
 
   const DashboardCardItem({super.key, required this.item, this.imagePath = ''});

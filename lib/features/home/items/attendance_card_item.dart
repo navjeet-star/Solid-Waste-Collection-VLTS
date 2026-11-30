@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
-import 'package:vlts_swc/models/AttendanceStatusList.dart';
+import 'package:vlts_swc/models/AttendanceStatusModel.dart';
 
 class AttendanceCardItem extends StatelessWidget {
   final AttendanceStatusList record;

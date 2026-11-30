@@ -1,7 +1,8 @@
 import 'package:either_dart/either.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
-import 'package:vlts_swc/models/AttendanceStatusList.dart';
-import 'package:vlts_swc/models/ulb_model.dart';
+import 'package:vlts_swc/models/AttendanceStatusModel.dart';
+import 'package:vlts_swc/models/UlbMasterModel.dart';
+import 'package:vlts_swc/models/UlbModel.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_endpoints.dart';
@@ -40,6 +41,21 @@ class HomeRepositoryImpl implements HomeRepository {
             ? data.map((e) => AttendanceStatusList.fromJson(e)).toList()
             : <AttendanceStatusList>[],
         dataKey: 'AttendanceStatusList',
+      ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, ApiResponse<List<UlbMasterModel>>>> getUlbNameList() {
+    return apiClient.post<ApiResponse<List<UlbMasterModel>>>(
+      ApiEndpoints.uLBNameList,
+      data: const <String, dynamic>{},
+      fromJson: (json) => ApiResponse.fromJson(
+        json as Map<String, dynamic>,
+        (data) => (data is List)
+            ? data.map((e) => UlbMasterModel.fromJson(e)).toList()
+            : <UlbMasterModel>[],
+        dataKey: 'ULBNameList',
       ),
     );
   }

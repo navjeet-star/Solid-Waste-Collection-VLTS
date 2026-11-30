@@ -3,7 +3,8 @@ import 'package:get/get.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
-import 'package:vlts_swc/models/ulb_model.dart';
+import 'package:vlts_swc/models/UlbMasterModel.dart';
+import 'package:vlts_swc/models/UlbModel.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_button.dart';
 import 'package:vlts_swc/widgets/common_date_picker.dart';
@@ -49,94 +50,26 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
 
   /// Builds grouped dropdown options matching the project standards:
 
-  List<GroupedDropdownItem<String>> _buildDropdownItems(BuildContext context) {
+  List<UlbMasterModel> _buildDropdownItems(BuildContext context) {
     final strings = context.l10n;
 
     return [
-      // Top-level All option
-      GroupedDropdownItem.option(
-        value: 'all',
-        label: strings.allUlb,
-        icon: Icons.select_all_rounded,
-      ),
-
-      // Category 1: Nagar Nigam
-      GroupedDropdownItem.header(
-        strings.nagarNigam,
-        icon: Icons.account_balance_rounded,
-      ),
-      GroupedDropdownItem.option(
-        value: 'nn_1',
-        label: '1',
-        groupTitle: strings.nagarNigam,
-      ),
-      GroupedDropdownItem.option(
-        value: 'nn_2',
-        label: '2',
-        groupTitle: strings.nagarNigam,
-      ),
-      GroupedDropdownItem.option(
-        value: 'nn_3',
-        label: '3',
-        groupTitle: strings.nagarNigam,
-      ),
-      GroupedDropdownItem.option(
-        value: 'nn_4',
-        label: '4',
-        groupTitle: strings.nagarNigam,
-      ),
-
-      // Category 2: Nagar Palika Parishad
-      GroupedDropdownItem.header(
-        strings.nagarPalikaParishad,
-        icon: Icons.domain_rounded,
-      ),
-      GroupedDropdownItem.option(
-        value: 'npp_1',
-        label: '1',
-        groupTitle: strings.nagarPalikaParishad,
-      ),
-      GroupedDropdownItem.option(
-        value: 'npp_2',
-        label: '2',
-        groupTitle: strings.nagarPalikaParishad,
-      ),
-      GroupedDropdownItem.option(
-        value: 'npp_3',
-        label: '3',
-        groupTitle: strings.nagarPalikaParishad,
-      ),
-      GroupedDropdownItem.option(
-        value: 'npp_4',
-        label: '4',
-        groupTitle: strings.nagarPalikaParishad,
-      ),
-
-      // Category 3: Nagar Panchayat
-      GroupedDropdownItem.header(
-        strings.nagarPanchayat,
-        icon: Icons.holiday_village_rounded,
-      ),
-      GroupedDropdownItem.option(
-        value: 'np_1',
-        label: '1',
-        groupTitle: strings.nagarPanchayat,
-      ),
-      GroupedDropdownItem.option(
-        value: 'np_2',
-        label: '2',
-        groupTitle: strings.nagarPanchayat,
-      ),
-      GroupedDropdownItem.option(
-        value: 'np_3',
-        label: '3',
-        groupTitle: strings.nagarPanchayat,
-      ),
-      GroupedDropdownItem.option(
-        value: 'np_4',
-        label: '4',
-        groupTitle: strings.nagarPanchayat,
-      ),
+      UlbMasterModel(isHeader: false, uLBId: 'all', uLBName: strings.allUlb, uLBType: ''),
+      UlbMasterModel(isHeader: true, uLBType: strings.nagarNigam, uLBTypeID: '4'),
+      UlbMasterModel(isHeader: false, uLBId: 'nn_1', uLBName: '1', uLBType: strings.nagarNigam, uLBTypeID: '4'),
+      UlbMasterModel(isHeader: false, uLBId: 'nn_2', uLBName: '2', uLBType: strings.nagarNigam, uLBTypeID: '4'),
+      UlbMasterModel(isHeader: false, uLBId: 'nn_3', uLBName: '3', uLBType: strings.nagarNigam, uLBTypeID: '4'),
+      UlbMasterModel(isHeader: false, uLBId: 'nn_4', uLBName: '4', uLBType: strings.nagarNigam, uLBTypeID: '4'),
+      UlbMasterModel(isHeader: true, uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
+      UlbMasterModel(isHeader: false, uLBId: 'npp_1', uLBName: '1', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
+      UlbMasterModel(isHeader: false, uLBId: 'npp_2', uLBName: '2', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
+      UlbMasterModel(isHeader: false, uLBId: 'npp_3', uLBName: '3', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
+      UlbMasterModel(isHeader: false, uLBId: 'npp_4', uLBName: '4', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
+      UlbMasterModel(isHeader: true, uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
+      UlbMasterModel(isHeader: false, uLBId: 'np_1', uLBName: '1', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
+      UlbMasterModel(isHeader: false, uLBId: 'np_2', uLBName: '2', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
+      UlbMasterModel(isHeader: false, uLBId: 'np_3', uLBName: '3', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
+      UlbMasterModel(isHeader: false, uLBId: 'np_4', uLBName: '4', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
     ];
   }
 
@@ -221,13 +154,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               flex: 5,
                               child: CommonGroupedDropdown<String>(
                                 value: _selectedOption,
-                                items: dropdownItems,
                                 hintText: strings.selectUlb,
-                                prefixIcon: Icons.location_city_rounded,
-                                backgroundColor: colorScheme.surfaceContainerHighest
-                                    .withValues(alpha: 0.35),
-                                borderColor: colorScheme.outline
-                                    .withValues(alpha: 0.2),
                                 onChanged: _onDropdownChanged,
                               ),
                             ),

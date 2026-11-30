@@ -4,9 +4,9 @@ import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
-import 'package:vlts_swc/models/AttendanceStatusList.dart';
-import 'package:vlts_swc/models/ulb_model.dart';
-
+import 'package:vlts_swc/models/AttendanceStatusModel.dart';
+import 'package:vlts_swc/models/UlbMasterModel.dart';
+import 'package:vlts_swc/models/UlbModel.dart';
 import '../repositories/home_repository.dart';
 import '../repositories/HomeRepositoryImpl.dart';
 
@@ -28,6 +28,7 @@ class HomeViewModel extends BaseViewModel {
 
   final RxList<AttendanceStatusList> attendanceStatusList =
       <AttendanceStatusList>[].obs;
+  final RxList<UlbMasterModel> ulbMasterList = <UlbMasterModel>[].obs;
 
   /// Fetches the ULB wise progress list using stored user credentials
   Future<void> fetchUlbWiseProgress() async {
@@ -86,7 +87,6 @@ class HomeViewModel extends BaseViewModel {
   /// Fetches the attendance status list using the GetAttendanceStatus API
   /// Accepts [loginId], [ulbId], and [date] (or formatted [attendanceDate])
   Future<void> fetchAttendanceStatus({
-    String? loginId,
     String? ulbId,
     DateTime? date,
   }) async {
@@ -142,6 +142,30 @@ class HomeViewModel extends BaseViewModel {
     } finally {
       if (isLoading.value && !isError && !isSuccess) {
         resetState();
+      }
+    }
+  }
+
+  /// Fetches the ULB Master list (grouped by ULBType) from ULBNameList API
+  Future<void> fetchUlbNameList() async {
+    try {
+      final result = await repository.getUlbNameList();
+
+      result.fold(
+        (failure) {
+        },
+        (response) {
+          final list = response.data ?? <UlbMasterModel>[];
+          if (list.isNotEmpty) {
+            ulbMasterList.assignAll(list);
+          } else if (ulbMasterList.isEmpty) {
+           ulbMasterList.assignAll(UlbMasterModel.sampleList);
+          }
+        },
+      );
+    } catch (e) {
+      if (ulbMasterList.isEmpty) {
+        ulbMasterList.assignAll(UlbMasterModel.sampleList);
       }
     }
   }

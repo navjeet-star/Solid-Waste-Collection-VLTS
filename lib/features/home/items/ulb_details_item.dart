@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
-import 'package:vlts_swc/models/ulb_detail_model.dart';
+import 'package:vlts_swc/models/UlbDetailModel.dart';
 
 /// Reusable list item widget displaying a comprehensive, compact card for a ULB.
 /// Includes:
@@ -9,7 +9,7 @@ import 'package:vlts_swc/models/ulb_detail_model.dart';
 /// - Target vs Registered Metrics (Wards, Vehicles, D2D Vehicles)
 /// - Staffing & Personnel Breakdown (Sanitary Inspector, Env Inspector, Sanitary Worker, Driver, Helper, Employee)
 class UlbDetailsItem extends StatelessWidget {
-  final UlbDetailItemModel item;
+  final UlbDetailModel item;
   final VoidCallback? onTap;
 
   const UlbDetailsItem({super.key, required this.item, this.onTap});

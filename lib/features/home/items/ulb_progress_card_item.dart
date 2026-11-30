@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:vlts_swc/common_utils/decoration/common_decorations.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
-import 'package:vlts_swc/models/ulb_model.dart';
+import 'package:vlts_swc/models/UlbModel.dart';
 
 class UlbProgressListItem extends StatelessWidget {
   final UlbProgressData item;

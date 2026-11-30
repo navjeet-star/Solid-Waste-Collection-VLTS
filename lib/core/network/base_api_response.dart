@@ -69,16 +69,27 @@ class ApiResponse<T> extends BaseApiResponse {
     } else {
       for (final key in json.keys) {
         final lower = key.toLowerCase();
-        if (lower != 'code' && lower != 'message' ) {
+        if (lower != 'code' && lower != 'message') {
           rawData = json[key];
           break;
         }
       }
     }
 
+    String? parsedCode = json['Code']?.toString() ?? json['code']?.toString();
+    String? parsedMessage = json['Message']?.toString() ??
+        (json['message'] is String ? json['message'] as String : null);
+
+    if (json['message'] is Map) {
+      final msgMap = json['message'] as Map;
+      parsedCode ??= msgMap['status']?.toString() ?? msgMap['Code']?.toString();
+      parsedMessage ??=
+          msgMap['messageInfo']?.toString() ?? msgMap['Message']?.toString();
+    }
+
     return ApiResponse<T>(
-      code: json['Code']?.toString() ?? json['code']?.toString() ,
-      message: json['Message']?.toString() ?? json['message']?.toString(),
+      code: parsedCode,
+      message: parsedMessage,
       data: rawData != null ? fromJsonT(rawData) : null,
     );
   }

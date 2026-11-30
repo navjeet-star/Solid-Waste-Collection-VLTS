@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 /// Data model representing a detailed ULB record.
 /// Keeps data cleanly separated from UI rendering.
-class UlbDetailItemModel extends Equatable {
+class UlbDetailModel extends Equatable {
   final String id;
   final String ulbName;
   final String ulbType; // 'Nagar Nigam', 'Nagar Palika Parishad', 'Nagar Panchayat'
@@ -20,7 +20,7 @@ class UlbDetailItemModel extends Equatable {
   final int helper;
   final int employee;
 
-  const UlbDetailItemModel({
+  const UlbDetailModel({
     required this.id,
     required this.ulbName,
     required this.ulbType,
@@ -60,9 +60,9 @@ class UlbDetailItemModel extends Equatable {
       ];
 
   /// Comprehensive sample/dummy records for each category (1, 2, 3, 4).
-  static const List<UlbDetailItemModel> sampleList = [
+  static const List<UlbDetailModel> sampleList = [
     // ------------------- Nagar Nigam -------------------
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '1',
       ulbName: 'Nagar Nigam Dehradun',
       ulbType: 'Nagar Nigam',
@@ -80,7 +80,7 @@ class UlbDetailItemModel extends Equatable {
       helper: 230,
       employee: 1120,
     ),
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '2',
       ulbName: 'Nagar Nigam Haridwar',
       ulbType: 'Nagar Nigam',
@@ -98,7 +98,7 @@ class UlbDetailItemModel extends Equatable {
       helper: 160,
       employee: 740,
     ),
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '3',
       ulbName: 'Nagar Nigam Haldwani',
       ulbType: 'Nagar Nigam',
@@ -116,7 +116,7 @@ class UlbDetailItemModel extends Equatable {
       helper: 145,
       employee: 672,
     ),
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '4',
       ulbName: 'Nagar Nigam Roorkee',
       ulbType: 'Nagar Nigam',
@@ -136,7 +136,7 @@ class UlbDetailItemModel extends Equatable {
     ),
 
     // ------------------- Nagar Palika Parishad -------------------
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '5',
       ulbName: 'Nagar Palika Parishad Mussoorie',
       ulbType: 'Nagar Palika Parishad',
@@ -154,7 +154,7 @@ class UlbDetailItemModel extends Equatable {
       helper: 48,
       employee: 255,
     ),
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '6',
       ulbName: 'Nagar Palika Parishad Nainital',
       ulbType: 'Nagar Palika Parishad',
@@ -172,7 +172,7 @@ class UlbDetailItemModel extends Equatable {
       helper: 42,
       employee: 230,
     ),
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '7',
       ulbName: 'Nagar Palika Parishad Rishikesh',
       ulbType: 'Nagar Palika Parishad',
@@ -190,7 +190,7 @@ class UlbDetailItemModel extends Equatable {
       helper: 92,
       employee: 442,
     ),
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '8',
       ulbName: 'Nagar Palika Parishad Ramnagar',
       ulbType: 'Nagar Palika Parishad',
@@ -210,7 +210,7 @@ class UlbDetailItemModel extends Equatable {
     ),
 
     // ------------------- Nagar Panchayat -------------------
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '9',
       ulbName: 'Nagar Panchayat Badrinath',
       ulbType: 'Nagar Panchayat',
@@ -228,7 +228,7 @@ class UlbDetailItemModel extends Equatable {
       helper: 18,
       employee: 101,
     ),
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '10',
       ulbName: 'Nagar Panchayat Kedarnath',
       ulbType: 'Nagar Panchayat',
@@ -246,7 +246,7 @@ class UlbDetailItemModel extends Equatable {
       helper: 16,
       employee: 91,
     ),
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '11',
       ulbName: 'Nagar Panchayat Gangotri',
       ulbType: 'Nagar Panchayat',
@@ -264,7 +264,7 @@ class UlbDetailItemModel extends Equatable {
       helper: 12,
       employee: 69,
     ),
-    UlbDetailItemModel(
+    UlbDetailModel(
       id: '12',
       ulbName: 'Nagar Panchayat Yamunotri',
       ulbType: 'Nagar Panchayat',
@@ -287,7 +287,7 @@ class UlbDetailItemModel extends Equatable {
   /// Filters [sampleList] based on the selected dropdown code.
   /// If [optionCode] is null or 'all', all items are returned.
   /// If it matches an optionCode or a category prefix, matching items are returned.
-  static List<UlbDetailItemModel> filterByOption(String? optionCode) {
+  static List<UlbDetailModel> filterByOption(String? optionCode) {
     if (optionCode == null || optionCode.isEmpty || optionCode == 'all') {
       return sampleList;
     }

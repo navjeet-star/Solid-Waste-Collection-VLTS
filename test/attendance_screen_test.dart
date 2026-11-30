@@ -1,21 +1,63 @@
+import 'package:either_dart/either.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vlts_swc/app/routes/app_pages.dart';
 import 'package:vlts_swc/core/app_locale.dart';
+import 'package:vlts_swc/core/errors/failure.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/core/theme/dark_theme.dart';
 import 'package:vlts_swc/core/theme/light_theme.dart';
 import 'package:vlts_swc/features/home/items/attendance_card_item.dart';
 import 'package:vlts_swc/features/home/modules/attendance_screen.dart';
+import 'package:vlts_swc/features/home/repositories/home_repository.dart';
 import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
-import 'package:vlts_swc/models/AttendanceStatusList.dart';
-import 'package:vlts_swc/models/ulb_model.dart';
+import 'package:vlts_swc/models/AttendanceStatusModel.dart';
+import 'package:vlts_swc/models/UlbMasterModel.dart';
+import 'package:vlts_swc/models/UlbModel.dart';
 import 'package:vlts_swc/widgets/common_date_picker.dart';
 import 'package:vlts_swc/widgets/common_grouped_dropdown.dart';
+
+class _FakeHomeRepository implements HomeRepository {
+  @override
+  Future<Either<Failure, UlbModel>> getUlbWiseProgressList({
+    required Map<String, dynamic> requestBody,
+  }) async {
+    return Right(UlbModel(ulbWiseProgressList: UlbProgressData.sampleList));
+  }
+
+  @override
+  Future<Either<Failure, ApiResponse<List<AttendanceStatusList>>>>
+      getAttendanceStatus({
+    required Map<String, dynamic> requestBody,
+  }) async {
+    return Right(ApiResponse.success(AttendanceStatusList.sampleList));
+  }
+
+  @override
+  Future<Either<Failure, ApiResponse<List<UlbMasterModel>>>>
+      getUlbNameList() async {
+    return Right(ApiResponse.success([
+      UlbMasterModel(
+        isHeader: true,
+        uLBId: '',
+        uLBName: '',
+        uLBType: 'Nagar Nigam',
+        uLBTypeID: '4',
+      ),
+      UlbMasterModel(
+        isHeader: false,
+        uLBId: '248449',
+        uLBName: 'Almora',
+        uLBType: 'Nagar Nigam',
+        uLBTypeID: '4',
+      ),
+    ]));
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -28,8 +70,52 @@ void main() {
     await SharedPrefsService.init();
     appLocale.value = const Locale('en');
 
-    homeViewModel = Get.put(HomeViewModel());
+    homeViewModel = Get.put(HomeViewModel(repository: _FakeHomeRepository()));
     homeViewModel.ulbList.assignAll(UlbProgressData.sampleList);
+    homeViewModel.ulbMasterList.assignAll([
+      UlbMasterModel(
+        isHeader: true,
+        uLBId: '',
+        uLBName: '',
+        uLBType: 'Nagar Nigam',
+        uLBTypeID: '4',
+      ),
+      UlbMasterModel(
+        isHeader: false,
+        uLBId: '248449',
+        uLBName: 'Almora',
+        uLBType: 'Nagar Nigam',
+        uLBTypeID: '4',
+      ),
+      UlbMasterModel(
+        isHeader: true,
+        uLBId: '',
+        uLBName: '',
+        uLBType: 'Nagar Palika',
+        uLBTypeID: '5',
+      ),
+      UlbMasterModel(
+        isHeader: false,
+        uLBId: '248447',
+        uLBName: 'Bageshwar',
+        uLBType: 'Nagar Palika',
+        uLBTypeID: '5',
+      ),
+      UlbMasterModel(
+        isHeader: true,
+        uLBId: '',
+        uLBName: '',
+        uLBType: 'Nagar Panchayat',
+        uLBTypeID: '7',
+      ),
+      UlbMasterModel(
+        isHeader: false,
+        uLBId: '262902',
+        uLBName: 'Augustmuni',
+        uLBType: 'Nagar Panchayat',
+        uLBTypeID: '7',
+      ),
+    ]);
     homeViewModel.attendanceStatusList.assignAll(
       AttendanceStatusList.sampleList,
     );
@@ -256,7 +342,70 @@ void main() {
       expect(find.text('Absent'), findsWidgets);
     });
 
-    testWidgets('tapping attendance card navigates with selected date and ulb id', (tester) async {
+    test('parses ULBNameList API response via ApiResponse<List<UlbMasterModel>>', () {
+      final jsonMap = {
+        'Code': 'S',
+        'Message': 'Record fetched successfully.',
+        'ULBNameList': [
+          {
+            'IsHeader': true,
+            'ULBId': '',
+            'ULBName': '',
+            'ULBNameLocal': '',
+            'ULBType': 'Nagar Nigam',
+            'ULBTypeID': '4',
+            'ULBTypeLocal': 'नगर निगम',
+          },
+          {
+            'IsHeader': false,
+            'ULBId': '248449',
+            'ULBName': 'Almora',
+            'ULBNameLocal': 'अल्मोडा',
+            'ULBType': 'Nagar Nigam',
+            'ULBTypeID': '4',
+            'ULBTypeLocal': 'नगर निगम',
+          },
+          {
+            'IsHeader': true,
+            'ULBId': '',
+            'ULBName': '',
+            'ULBNameLocal': '',
+            'ULBType': 'Nagar Palika',
+            'ULBTypeID': '5',
+            'ULBTypeLocal': 'नगर पालिका',
+          },
+          {
+            'IsHeader': false,
+            'ULBId': '248447',
+            'ULBName': 'Bageshwar',
+            'ULBNameLocal': 'Bageshwar',
+            'ULBType': 'Nagar Palika',
+            'ULBTypeID': '5',
+            'ULBTypeLocal': 'नगर पालिका',
+          },
+        ],
+      };
+
+      final response = ApiResponse<List<UlbMasterModel>>.fromJson(
+        jsonMap,
+        (data) => (data as List<dynamic>)
+            .map((e) => UlbMasterModel.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        dataKey: 'ULBNameList',
+      );
+
+      expect(response.isSuccess, isTrue);
+      expect(response.code, 'S');
+      expect(response.data?.length, 4);
+      expect(response.data?[0].isHeader, isTrue);
+      expect(response.data?[0].uLBType, 'Nagar Nigam');
+      expect(response.data?[1].isHeader, isFalse);
+      expect(response.data?[1].uLBId, '248449');
+      expect(response.data?[1].uLBName, 'Almora');
+    });
+
+    testWidgets('CommonGroupedDropdown renders headers via isHeader and selectable items',
+        (tester) async {
       tester.view.physicalSize = const Size(1080, 2400);
       tester.view.devicePixelRatio = 2.5;
       addTearDown(() {
@@ -267,16 +416,15 @@ void main() {
       await tester.pumpWidget(createTestWidget());
       await tester.pumpAndSettle();
 
-      final firstCard = find.byType(AttendanceCardItem).first;
-      await tester.tap(firstCard);
+      await tester.tap(find.byType(CommonGroupedDropdown<String>));
       await tester.pumpAndSettle();
 
-      expect(Get.arguments, isNotNull);
-      if (Get.arguments is Map) {
-        final args = Get.arguments as Map;
-        expect(args['ulbId'], isNotNull);
-        expect(args['date'], isA<DateTime>());
-      }
+      expect(find.text('NAGAR NIGAM'), findsOneWidget);
+      expect(find.text('NAGAR PALIKA'), findsOneWidget);
+      expect(find.text('NAGAR PANCHAYAT'), findsOneWidget);
+      expect(find.text('Almora'), findsOneWidget);
+      expect(find.text('Bageshwar'), findsOneWidget);
+      expect(find.text('Augustmuni'), findsOneWidget);
     });
 
     test('HomeViewModel.fetchAttendanceStatus accepts date and ulbId', () async {

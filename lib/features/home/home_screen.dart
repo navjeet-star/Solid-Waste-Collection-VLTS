@@ -7,8 +7,8 @@ import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/modules/ulb_wise_report_screen.dart';
 import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
-import 'package:vlts_swc/models/module_item.dart';
-import 'package:vlts_swc/models/ulb_model.dart';
+import 'package:vlts_swc/models/ModuleModel.dart';
+import 'package:vlts_swc/models/UlbModel.dart';
 import 'package:vlts_swc/features/home/hero_header_content.dart';
 import 'package:vlts_swc/features/home/items/dashboard_card_item.dart';
 import 'package:vlts_swc/features/home/items/ulb_progress_card_item.dart';
@@ -196,26 +196,26 @@ class _HomeBodyContentState extends State<_HomeBodyContent> {
     final colorScheme = Theme.of(context).colorScheme;
 
     // Create the dynamic list of ModuleItem objects derived from theme colorScheme
-    final List<ModuleItem> moduleList = [
-      ModuleItem(
+    final List<ModuleModel> moduleList = [
+      ModuleModel(
         title: strings.attendanceDashboard,
         icon: Icons.how_to_reg_rounded,
         color: colorScheme.tertiary,
         onTap: () => Get.toNamed(Routes.attendance),
       ),
-      ModuleItem(
+      ModuleModel(
         title: strings.ulbWiseReport,
         icon: Icons.pie_chart_rounded,
         color: colorScheme.tertiary,
         onTap: () => Get.toNamed(Routes.ulb_wise_Report),
       ),
-      ModuleItem(
+      ModuleModel(
         title: strings.ulbProgressReport,
         icon: Icons.bar_chart_rounded,
         color: colorScheme.tertiary,
         onTap: () => Get.toNamed(Routes.ulb_progress_Report),
       ),
-      ModuleItem(
+      ModuleModel(
         title: strings.swachhtaAppComplaints,
         icon: Icons.mark_chat_unread_rounded,
         color: colorScheme.tertiary,
@@ -241,7 +241,7 @@ class _HomeBodyContentState extends State<_HomeBodyContent> {
         const SizedBox(height: 10),
 
         // Generic GridView builder used directly in HomeScreen
-        GenericGridView<ModuleItem>(
+        GenericGridView<ModuleModel>(
           items: moduleList,
           childAspectRatio: 1.5,
           itemBuilder: (context, module, index) {

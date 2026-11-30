@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
 /// Data model representing a dashboard module item
-class ModuleItem {
+class ModuleModel {
   final String title;
   final String? subtitle;
   final IconData icon;
   final Color? color;
   final VoidCallback? onTap;
 
-  const ModuleItem({
+  const ModuleModel({
     required this.title,
     this.subtitle,
     required this.icon,

@@ -1,97 +1,96 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:vlts_swc/core/app_locale.dart';
+import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
+import 'package:vlts_swc/models/UlbMasterModel.dart';
 
-/// Represents an item in a [CommonGroupedDropdown].
-/// Can be either an unselectable category header ([isHeader] = true)
-/// or a selectable option item ([isHeader] = false).
-class GroupedDropdownItem<T> {
+
+class CommonGroupedDropdown<T> extends StatefulWidget {
   final T? value;
-  final String label;
-  final String? groupTitle;
-  final bool isHeader;
-  final IconData? icon;
-
-  const GroupedDropdownItem({
-    required this.label,
-    this.value,
-    this.groupTitle,
-    this.isHeader = false,
-    this.icon,
-  });
-
-  /// Factory constructor for a non-selectable category header.
-  factory GroupedDropdownItem.header(
-    String title, {
-    IconData? icon,
-  }) =>
-      GroupedDropdownItem(
-        label: title,
-        groupTitle: title,
-        isHeader: true,
-        icon: icon,
-      );
-
-  /// Factory constructor for a selectable option inside a group.
-  factory GroupedDropdownItem.option({
-    required T value,
-    required String label,
-    String? groupTitle,
-    IconData? icon,
-  }) =>
-      GroupedDropdownItem(
-        value: value,
-        label: label,
-        groupTitle: groupTitle,
-        isHeader: false,
-        icon: icon,
-      );
-}
-
-/// A responsive, reusable grouped dropdown component.
-/// Visually distinguishes category headers from selectable options,
-/// indents grouped children, and displays category context when closed.
-class CommonGroupedDropdown<T> extends StatelessWidget {
-  final T? value;
-  final List<GroupedDropdownItem<T>> items;
   final ValueChanged<T?>? onChanged;
-  final String? hintText;
-  final IconData? prefixIcon;
-  final double height;
-  final BorderRadius? borderRadius;
-  final Color? backgroundColor;
-  final Color? borderColor;
+  final String hintText;
 
   const CommonGroupedDropdown({
     super.key,
     required this.value,
-    required this.items,
     required this.onChanged,
-    this.hintText,
-    this.prefixIcon,
-    this.height = 48.0,
-    this.borderRadius,
-    this.backgroundColor,
-    this.borderColor,
+    required this.hintText,
   });
 
   @override
+  State<CommonGroupedDropdown<T>> createState() =>
+      _CommonGroupedDropdownState<T>();
+}
+
+class _CommonGroupedDropdownState<T> extends State<CommonGroupedDropdown<T>> {
+  late final HomeViewModel _homeViewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _homeViewModel = Get.isRegistered<HomeViewModel>()
+        ? Get.find<HomeViewModel>()
+        : Get.put(HomeViewModel());
+
+    if ( _homeViewModel.ulbMasterList.isEmpty) {
+      _homeViewModel.fetchUlbNameList();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    return Obx(() => _buildDropdown(context, _resolveItems(context)));
+  }
+
+  IconData _headerIcon(UlbMasterModel item) {
+    final typeId = (item.uLBTypeID ?? '').trim();
+    if (typeId == '4' ) {
+      return Icons.account_balance_rounded;
+    }
+    if (typeId == '5' ) {
+      return Icons.domain_rounded;
+    }
+    if (typeId == '7' ) {
+      return Icons.holiday_village_rounded;
+    }
+    return Icons.location_city_rounded;
+  }
+
+  List<UlbMasterModel> _resolveItems(BuildContext context) {
+    final strings = context.l10n;
+    return [
+        UlbMasterModel(
+          isHeader: false,
+          uLBId: 'all',
+          uLBName: strings.allUlb,
+          uLBType: '',
+        ),
+      ..._homeViewModel.ulbMasterList,
+    ];
+  }
+
+  Widget _buildDropdown(BuildContext context, List<UlbMasterModel> items) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final effectiveRadius = borderRadius ?? BorderRadius.circular(12);
+    final effectiveRadius = BorderRadius.circular(12);
+
+    final hasMatchingValue = widget.value != null &&
+        items.any((item) => item.isHeader != true && item.uLBId == widget.value);
+    final T? effectiveValue = hasMatchingValue ? widget.value : null;
 
     return Container(
-      height: height,
+      height: 48,
       padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
-        color: backgroundColor ?? colorScheme.surface,
+        color: colorScheme.surface,
         borderRadius: effectiveRadius,
         border: Border.all(
-          color: borderColor ?? colorScheme.outline.withValues(alpha: 0.25),
+          color: colorScheme.outline.withValues(alpha: 0.25),
         ),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<T>(
-          value: value,
+          value: effectiveValue,
           isExpanded: true,
           dropdownColor: colorScheme.surface,
           borderRadius: effectiveRadius,
@@ -100,42 +99,29 @@ class CommonGroupedDropdown<T> extends StatelessWidget {
             color: colorScheme.onSurfaceVariant,
             size: 22,
           ),
-          hint: hintText != null
-              ? Row(
-                  children: [
-                    if (prefixIcon != null) ...[
-                      Icon(
-                        prefixIcon,
-                        size: 18,
-                        color: colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
-                      ),
-                      const SizedBox(width: 8),
-                    ],
-                    Expanded(
-                      child: Text(
-                        hintText!,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                )
-              : null,
-          // Custom closed-box display: shows both Category + Option label
+          hint: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  widget.hintText,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          // Custom closed-box display: shows Option label
           selectedItemBuilder: (context) {
             return items.map((item) {
-              final displayText = item.groupTitle != null && item.groupTitle != item.label
-                  ? '${item.groupTitle}: ${item.label}'
-                  : item.label;
-
+              final optionLabel = item.uLBName ?? '';
               return Row(
                 children: [
                   Expanded(
                     child: Text(
-                      displayText,
+                      optionLabel,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -150,8 +136,9 @@ class CommonGroupedDropdown<T> extends StatelessWidget {
             }).toList();
           },
           items: items.map((item) {
-            if (item.isHeader) {
+            if (item.isHeader == true) {
               // ---------------- Non-selectable Category Header ----------------
+              final headerTitle = (item.uLBType ?? '').trim();
               return DropdownMenuItem<T>(
                 enabled: false,
                 value: null,
@@ -160,17 +147,15 @@ class CommonGroupedDropdown<T> extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Row(
                     children: [
-                      if (item.icon != null) ...[
-                        Icon(
-                          item.icon,
-                          size: 15,
-                          color: colorScheme.primary,
-                        ),
-                        const SizedBox(width: 6),
-                      ],
+                      Icon(
+                        _headerIcon(item),
+                        size: 15,
+                        color: colorScheme.primary,
+                      ),
+                      const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          item.label.toUpperCase(),
+                          headerTitle.toUpperCase(),
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
@@ -187,37 +172,37 @@ class CommonGroupedDropdown<T> extends StatelessWidget {
             }
 
             // ---------------- Selectable Option Item ----------------
-            final bool isSubOption = item.groupTitle != null;
+            final optionValue = (item.uLBId ?? '') as T;
+            final optionLabel = item.uLBName ?? '';
 
             return DropdownMenuItem<T>(
-              value: item.value,
-              child: Padding(
-                padding: EdgeInsets.only(left: isSubOption ? 16.0 : 0.0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        item.label,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: item.value == value
-                              ? FontWeight.w600
-                              : FontWeight.w400,
-                          color: item.value == value
-                              ? colorScheme.primary
-                              : colorScheme.onSurface,
-                        ),
-                        overflow: TextOverflow.ellipsis,
+              value: optionValue,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      optionLabel,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: optionValue == effectiveValue
+                            ? FontWeight.w600
+                            : FontWeight.w400,
+                        color: optionValue == effectiveValue
+                            ? colorScheme.primary
+                            : colorScheme.onSurface,
                       ),
+                      overflow: TextOverflow.ellipsis,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             );
           }).toList(),
-          onChanged: onChanged,
+          onChanged: widget.onChanged,
         ),
       ),
     );
   }
+
+
 }

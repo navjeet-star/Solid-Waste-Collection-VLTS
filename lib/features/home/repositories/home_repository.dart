@@ -1,7 +1,8 @@
 import 'package:either_dart/either.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
-import 'package:vlts_swc/models/AttendanceStatusList.dart';
-import 'package:vlts_swc/models/ulb_model.dart';
+import 'package:vlts_swc/models/AttendanceStatusModel.dart';
+import 'package:vlts_swc/models/UlbMasterModel.dart';
+import 'package:vlts_swc/models/UlbModel.dart';
 import '../../../../core/errors/failure.dart';
 
 /// Repository contract for Home screen and ULB progress data.
@@ -14,4 +15,6 @@ abstract class HomeRepository {
       getAttendanceStatus({
     required Map<String, dynamic> requestBody,
   });
+
+  Future<Either<Failure, ApiResponse<List<UlbMasterModel>>>> getUlbNameList();
 }
