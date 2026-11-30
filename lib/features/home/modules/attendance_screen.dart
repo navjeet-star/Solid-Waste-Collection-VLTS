@@ -133,6 +133,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                         flex: 4,
                         child: CommonDatePicker(
                           selectedDate: _selectedDate,
+                          lastDate: DateTime.now(),
                           height: 44,
                           borderRadius: BorderRadius.circular(10),
                           backgroundColor: colorScheme.surfaceContainerHighest
@@ -206,17 +207,23 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),
-                          if (_selectedOption != 'all' || _searchQuery.isNotEmpty)
+                          if (_selectedOption != 'all' ||
+                              _searchQuery.isNotEmpty ||
+                              _selectedDate.year != DateTime.now().year ||
+                              _selectedDate.month != DateTime.now().month ||
+                              _selectedDate.day != DateTime.now().day)
                             InkWell(
                               onTap: () {
+                                final currentDate = DateTime.now();
                                 setState(() {
                                   _selectedOption = 'all';
                                   _selectedUlbId = '';
+                                  _selectedDate = currentDate;
                                   _searchController.clear();
                                   _searchQuery = '';
                                 });
                                 _homeViewModel.fetchAttendanceStatus(
-                                  date: _selectedDate,
+                                  date: currentDate,
                                   ulbId: '',
                                 );
                               },

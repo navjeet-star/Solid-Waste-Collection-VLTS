@@ -245,6 +245,13 @@ void main() {
       // 2. Filter controls
       expect(find.byType(CommonGroupedDropdown<String>), findsOneWidget);
       expect(find.byType(CommonDatePicker), findsOneWidget);
+      final datePicker = tester.widget<CommonDatePicker>(find.byType(CommonDatePicker));
+      expect(datePicker.lastDate, isNotNull);
+      final now = DateTime.now();
+      expect(
+        datePicker.lastDate!.isBefore(now.add(const Duration(seconds: 5))),
+        isTrue,
+      );
       expect(find.byType(TextField), findsOneWidget);
 
       // 3. Status indicators on cards
