@@ -6,6 +6,7 @@ import 'package:encrypt/encrypt.dart';
 class AESENCRYPTION {
 
   String aesEncryption({required String plainText,}) {
+    if (plainText.isEmpty) return '';
     Key keyBytes = Key.fromUtf8('e8ffc7e56311679f12b6fc91aa77a5eb');
     final iv = IV.fromLength(16);
     final encrypter = Encrypter(AES(keyBytes, mode: AESMode.ecb,padding: 'PKCS7'));

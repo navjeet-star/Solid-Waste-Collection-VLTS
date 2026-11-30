@@ -12,7 +12,7 @@ import 'package:vlts_swc/features/home/items/attendance_card_item.dart';
 import 'package:vlts_swc/features/home/modules/attendance_screen.dart';
 import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
-import 'package:vlts_swc/models/attendance_model.dart';
+import 'package:vlts_swc/models/AttendanceStatusList.dart';
 import 'package:vlts_swc/models/ulb_model.dart';
 import 'package:vlts_swc/widgets/common_date_picker.dart';
 import 'package:vlts_swc/widgets/common_grouped_dropdown.dart';
@@ -61,7 +61,7 @@ void main() {
   group('UlbAttendanceItem Model Tests', () {
     test('creates attendance item directly from UlbProgressData', () {
       final sample = UlbProgressData.sampleList.first;
-      final record = UlbAttendanceItem.fromUlbProgress(sample);
+      final record = UlbAttendanceItem.dummyData(sample);
 
       expect(record.ulbName, sample.ulbName);
       expect(record.present, greaterThan(0));

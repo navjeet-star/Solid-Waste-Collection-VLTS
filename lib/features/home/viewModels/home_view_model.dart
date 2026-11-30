@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
@@ -88,7 +89,6 @@ class HomeViewModel extends BaseViewModel {
     String? loginId,
     String? ulbId,
     DateTime? date,
-    String? attendanceDate,
   }) async {
     try {
       setLoading();
@@ -96,33 +96,23 @@ class HomeViewModel extends BaseViewModel {
       final profile = await SharedPrefsService.getProfile();
       final encryptionHelper = AESENCRYPTION();
 
-      final encryptedLoginId = encryptionHelper.aesEncryption(
-        plainText: profile?.loginID ?? '',
-      );
+      final encryptedLoginId = encryptionHelper.aesEncryption(plainText:  profile?.loginID??'',);
+      final encryptedUlbID = encryptionHelper.aesEncryption(plainText: ulbId?? '');
 
-      final encryptedUlbID = encryptionHelper.aesEncryption(
-        plainText: profile?.ulbid ?? '',
-      );
-
-      // Determine effective AttendanceDate
-      final String formattedDate;
-      if (attendanceDate != null && attendanceDate.isNotEmpty) {
-        formattedDate = attendanceDate;
-      } else if (date != null) {
-        formattedDate =
-            '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+      // Encrypt AttendanceDate in yyyy/MM/dd format if date is provided; otherwise pass empty string
+      final String encryptedDate;
+      if (date != null) {
+        final formattedDate = DateTimeUtils.formatApiDate(date);
+        encryptedDate = encryptionHelper.aesEncryption(plainText: formattedDate);
       } else {
-        formattedDate = '';
+        encryptedDate = '';
       }
-      final encryptedDate = encryptionHelper.aesEncryption(
-        plainText:formattedDate,
-      );
+
       final requestBody = {
         "LoginID": encryptedLoginId,
         "ULBID": encryptedUlbID,
         "AttendanceDate": encryptedDate,
       };
-
       final result = await repository.getAttendanceStatus(
         requestBody: requestBody,
       );
@@ -130,7 +120,6 @@ class HomeViewModel extends BaseViewModel {
       result.fold(
         (failure) {
           setError(failure.message);
-          Log.d("HomeViewModel", "Attendance API error: ${failure.message}");
           if (attendanceStatusList.isEmpty) {
             attendanceStatusList.assignAll(AttendanceStatusList.sampleList);
           }
@@ -139,7 +128,6 @@ class HomeViewModel extends BaseViewModel {
           setSuccess();
           final items = response.data;
           if (items != null && items.isNotEmpty) {
-            Log.d("HomeViewModel", "AttendanceStatusList fetched: ${items.length} items",);
             attendanceStatusList.assignAll(items);
           } else {
             attendanceStatusList.assignAll(AttendanceStatusList.sampleList);
