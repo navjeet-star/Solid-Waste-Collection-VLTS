@@ -25,9 +25,7 @@ class HomeViewModel extends BaseViewModel {
   // Reactive UI States
   final Rxn<UlbModel> ulbModel = Rxn<UlbModel>();
   final RxList<UlbProgressData> ulbList = <UlbProgressData>[].obs;
-
-  final RxList<AttendanceStatusList> attendanceStatusList =
-      <AttendanceStatusList>[].obs;
+  final RxList<AttendanceStatusList> attendanceStatusList = <AttendanceStatusList>[].obs;
   final RxList<UlbMasterModel> ulbMasterList = <UlbMasterModel>[].obs;
 
   /// Fetches the ULB wise progress list using stored user credentials
@@ -120,25 +118,17 @@ class HomeViewModel extends BaseViewModel {
       result.fold(
         (failure) {
           setError(failure.message);
-          if (attendanceStatusList.isEmpty) {
-            attendanceStatusList.assignAll(AttendanceStatusList.sampleList);
-          }
+          attendanceStatusList.assignAll(AttendanceStatusList.sampleList);
         },
         (response) {
           setSuccess();
-          final items = response.data;
-          if (items != null && items.isNotEmpty) {
-            attendanceStatusList.assignAll(items);
-          } else {
-            attendanceStatusList.assignAll(AttendanceStatusList.sampleList);
-          }
+          final items = response.data ?? <AttendanceStatusList>[];
+          attendanceStatusList.assignAll(items);
         },
       );
     } catch (e) {
       setError(e.toString());
-      if (attendanceStatusList.isEmpty) {
-        attendanceStatusList.assignAll(AttendanceStatusList.sampleList);
-      }
+      attendanceStatusList.assignAll(AttendanceStatusList.sampleList);
     } finally {
       if (isLoading.value && !isError && !isSuccess) {
         resetState();

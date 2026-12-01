@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vlts_swc/core/app_locale.dart';
+import 'package:vlts_swc/widgets/common_shimmer.dart';
 import 'package:vlts_swc/features/home/items/attendance_card_item.dart';
 import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
 import 'package:vlts_swc/models/AttendanceStatusModel.dart';
@@ -172,16 +173,15 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
             // =========================================================
             Expanded(
               child: Obx(() {
-                final apiList = _homeViewModel.attendanceStatusList;
-                final List<AttendanceStatusList> allRecords;
-
-                if (apiList.isNotEmpty) {
-                  // Primary: Records returned directly from GetAttendanceStatus API
-                  allRecords = apiList.toList();
-                } else {
-                  // Sample offline fallback
-                  allRecords = AttendanceStatusList.sampleList;
+                if (_homeViewModel.isLoading.value) {
+                  return const CommonShimmer(
+                    itemCount: 12,
+                    spacing: 14,
+                  );
                 }
+
+                final apiList = _homeViewModel.attendanceStatusList;
+                final List<AttendanceStatusList> allRecords = (_homeViewModel.isError) ? AttendanceStatusList.sampleList : apiList.toList();
 
                 final filteredList = _filterRecords(allRecords);
 
