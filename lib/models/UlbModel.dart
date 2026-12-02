@@ -7,6 +7,7 @@ class UlbModel extends BaseApiResponse {
   final List<UlbProgressData> ulbWiseProgressList;
 
   const UlbModel({
+    super.status,
     super.code,
     super.message,
     this.ulbWiseProgressList = const [],
@@ -24,7 +25,13 @@ class UlbModel extends BaseApiResponse {
           .toList();
     }
 
+    final rawStatus = json['Status'] ?? json['status'];
+    final parsedStatus = rawStatus is int
+        ? rawStatus
+        : int.tryParse(rawStatus?.toString() ?? '');
+
     return UlbModel(
+      status: parsedStatus,
       code: json['Code']?.toString() ?? json['code']?.toString(),
       message: json['Message']?.toString() ?? json['message']?.toString(),
       ulbWiseProgressList: list,
@@ -32,6 +39,7 @@ class UlbModel extends BaseApiResponse {
   }
 
   Map<String, dynamic> toJson() => {
+        'Status': status,
         'Code': code,
         'Message': message,
         'ulbWiseProgressList':
@@ -46,6 +54,7 @@ class UlbModel extends BaseApiResponse {
 
   /// Fallback dummy / sample [UlbModel] used on API failure
   static UlbModel get sampleModel => const UlbModel(
+        status: 200,
         code: 'S',
         message: 'Sample mock data loaded',
         ulbWiseProgressList: UlbProgressData.sampleList,

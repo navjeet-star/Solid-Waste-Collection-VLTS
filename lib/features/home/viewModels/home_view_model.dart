@@ -107,7 +107,7 @@ class HomeViewModel extends BaseViewModel {
       }
 
       final requestBody = {
-        "LoginID": encryptedLoginId,
+       "LoginID": encryptedLoginId,
         "ULBID": encryptedUlbID,
         "AttendanceDate": encryptedDate,
       };

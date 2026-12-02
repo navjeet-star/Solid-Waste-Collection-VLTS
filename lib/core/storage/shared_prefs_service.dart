@@ -38,7 +38,7 @@ class SharedPrefsService {
   static Future<void> saveLoginResponse(
       LoginModel response,
       ) async {
-    if (response.code != 'S') {
+    if (!response.isSuccess) {
       throw Exception(response.message ?? 'Login failed.');
     }
 

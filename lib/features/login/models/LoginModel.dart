@@ -14,17 +14,20 @@ LoginModel loginModelFromJson(String str) =>
 String loginModelToJson(LoginModel data) => json.encode(data.toJson());
 
 class LoginModel {
+  int? _status;
   String? _code;
   String? _message;
   Tokens? _tokens;
   ProfileDetail? _profileDetail;
 
   LoginModel({
+    int? status,
     String? code,
     String? message,
     Tokens? tokens,
     ProfileDetail? profileDetail,
   }) {
+    _status = status;
     _code = code;
     _message = message;
     _tokens = tokens;
@@ -32,8 +35,12 @@ class LoginModel {
   }
 
   LoginModel.fromJson(dynamic json) {
-    _code = json['Code'];
-    _message = json['Message'];
+    final rawStatus = json['Status'] ?? json['status'];
+    _status = rawStatus is int
+        ? rawStatus
+        : int.tryParse(rawStatus?.toString() ?? '');
+    _code = json['Code']?.toString();
+    _message = json['Message']?.toString();
     _tokens = json['Tokens'] != null ? Tokens.fromJson(json['Tokens']) : null;
     _profileDetail = json['ProfileDetail'] != null
         ? ProfileDetail.fromJson(json['ProfileDetail'])
@@ -41,16 +48,22 @@ class LoginModel {
   }
 
   LoginModel copyWith({
+    int? status,
     String? code,
     String? message,
     Tokens? tokens,
     ProfileDetail? profileDetail,
   }) => LoginModel(
+    status: status ?? _status,
     code: code ?? _code,
     message: message ?? _message,
     tokens: tokens ?? _tokens,
     profileDetail: profileDetail ?? _profileDetail,
   );
+
+  int? get status => _status;
+
+  bool get isSuccess => _status != null && _status! >= 200 && _status! <= 299;
 
   String? get code => _code;
 
@@ -62,6 +75,7 @@ class LoginModel {
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
+    map['Status'] = _status;
     map['Code'] = _code;
     map['Message'] = _message;
     if (_tokens != null) {

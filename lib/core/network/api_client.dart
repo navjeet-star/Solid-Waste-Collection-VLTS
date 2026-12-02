@@ -3,10 +3,14 @@ import 'package:dio/adapter.dart';
 import 'package:dio/dio.dart';
 import 'package:either_dart/either.dart';
 import 'package:flutter/foundation.dart';
+import 'package:get/get.dart' hide Response;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../../app/routes/app_pages.dart';
 import '../../common_utils/common_functions.dart';
+import '../../features/login/models/Tokens.dart';
 import '../errors/failure.dart';
+import '../storage/secure_storage_service.dart';
 import '../storage/shared_prefs_service.dart';
 import 'api_endpoints.dart';
 import 'base_api_response.dart';
@@ -26,6 +30,8 @@ class ApiClient {
   late final Dio _dio;
 
   Dio get dio => _dio;
+
+  Future<String?>? _refreshFuture;
 
   // ==========================================
   // DIO INITIALIZATION
@@ -62,11 +68,14 @@ class ApiClient {
       InterceptorsWrapper(
         onRequest: (options, handler) async {
           try {
-            final token =
-            await SharedPrefsService.getAccessToken();
+            if (options.extra['skipAuth'] != true) {
+              final token = await SharedPrefsService.getAccessToken();
 
-            if (token != null && token.isNotEmpty && !options.headers.containsKey('Authorization')) {
-              options.headers['Authorization'] = 'Bearer $token';
+              if (token != null &&
+                  token.isNotEmpty &&
+                  !options.headers.containsKey('Authorization')) {
+                options.headers['Authorization'] = 'Bearer $token';
+              }
             }
 
             handler.next(options);
@@ -78,6 +87,22 @@ class ApiClient {
               ),
             );
           }
+        },
+        onResponse: (response, handler) async {
+          final opts = response.requestOptions;
+          if (opts.extra['_retried'] != true && _isTokenExpired(response.data)) {
+            final retried = await _retryWithFreshToken(opts);
+            if (retried != null) return handler.resolve(retried);
+          }
+          return handler.next(response);
+        },
+        onError: (DioError err, handler) async {
+          final opts = err.requestOptions;
+          if (err.response?.statusCode == 401 && opts.extra['_retried'] != true) {
+            final retried = await _retryWithFreshToken(opts);
+            if (retried != null) return handler.resolve(retried);
+          }
+          return handler.next(err);
         },
       ),
     );
@@ -102,6 +127,95 @@ class ApiClient {
     }
 
     return dio;
+  }
+
+  // ==========================================
+  // TOKEN REFRESH & RETRY
+  // ==========================================
+
+  bool _isTokenExpired(dynamic data) {
+    if (data is! Map) return false;
+    final rawStatus = data['Status'] ?? data['status'];
+    final status = rawStatus is int
+        ? rawStatus
+        : int.tryParse(rawStatus?.toString() ?? '');
+    return status == 401;
+  }
+
+  Future<Response<dynamic>?> _retryWithFreshToken(RequestOptions opts) async {
+    try {
+      final newToken = await _refreshAccessToken();
+      if (newToken != null && newToken.isNotEmpty) {
+        opts.headers['Authorization'] = 'Bearer $newToken';
+        opts.extra['_retried'] = true;
+        return await _dio.fetch(opts);
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  Future<String?> _refreshAccessToken() {
+    _refreshFuture ??=
+        _performTokenRefresh().whenComplete(() => _refreshFuture = null);
+    return _refreshFuture!;
+  }
+
+  Future<String?> _performTokenRefresh() async {
+    try {
+      final currentRefreshToken =
+          await SharedPrefsService.getRefreshToken() ?? '';
+
+      // Static payload for now; replace with encrypted profile/storage values later.
+      const requestBody = {
+        'MobileNo': 'a7Az3nktRjvUccJIPp6dGw==',
+        'LoginID': '7Mguum/bxo+eKzk/2kvhXQ==',
+        'RefreshToken': 'fc8f9fe0-4b8e-4b58-a6ac-63717cc94e5b',
+        'Flag': 'iDdPM/hlyTTjweL9fJDjrg==',
+      };
+
+      final response = await _dio.post(
+        ApiEndpoints.regenerateAccessToken,
+        data: requestBody,
+        options: Options(extra: const {'_retried': true, 'skipAuth': true}),
+      );
+
+      final data = response.data;
+      if (data is Map<String, dynamic>) {
+        final rawStatus = data['Status'] ?? data['status'];
+        final status = rawStatus is int
+            ? rawStatus
+            : int.tryParse(rawStatus?.toString() ?? '');
+        final isSuccess = status != null && status >= 200 && status <= 299;
+
+        if (isSuccess) {
+          final tokens =
+              Tokens.fromJson(data['Tokens'] ?? data['data'] ?? data);
+          final newAccess = tokens.accessToken ?? '';
+          if (newAccess.isNotEmpty) {
+            await SecureStorageService.saveTokens(
+              accessToken: newAccess,
+              refreshToken: (tokens.refreshToken?.isNotEmpty ?? false)
+                  ? tokens.refreshToken!
+                  : currentRefreshToken,
+            );
+            return newAccess;
+          }
+        }
+      }
+    } catch (_) {}
+
+    await _handleSessionExpired();
+    return null;
+  }
+
+  Future<void> _handleSessionExpired() async {
+    try {
+      await SharedPrefsService.logout();
+    } catch (_) {}
+
+    if (Get.currentRoute != Routes.login && Get.key.currentState != null) {
+      Get.offAllNamed(Routes.login);
+    }
   }
 
   // ==========================================

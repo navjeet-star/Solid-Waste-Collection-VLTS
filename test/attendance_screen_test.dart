@@ -167,6 +167,7 @@ void main() {
   group('ApiResponse<List<AttendanceStatusList>> & AttendanceStatusList Tests', () {
     test('parses ApiResponse and AttendanceStatusList from JSON', () {
       final jsonMap = {
+        "Status": 200,
         "Code": "S",
         "Message": "Record fetched successfully.",
         "AttendanceStatusList": [
@@ -351,6 +352,7 @@ void main() {
 
     test('parses ULBNameList API response via ApiResponse<List<UlbMasterModel>>', () {
       final jsonMap = {
+        'Status': 200,
         'Code': 'S',
         'Message': 'Record fetched successfully.',
         'ULBNameList': [
