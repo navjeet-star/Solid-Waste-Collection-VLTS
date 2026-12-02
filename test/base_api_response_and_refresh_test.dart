@@ -293,5 +293,64 @@ void main() {
       expect(Get.currentRoute, Routes.login);
       expect(find.text('Login Screen'), findsOneWidget);
     });
+
+    test('reuses latest stored token without regenerating when already updated',
+        () async {
+      int refreshCalls = 0;
+      String? retriedAuthHeader;
+
+      ApiClient.instance.dio.httpClientAdapter =
+          _MockHttpClientAdapter((options, _) async {
+        if (options.uri.toString().contains('RegenerateAccessToken')) {
+          refreshCalls++;
+          return _jsonResponse({'Status': 200}, 200);
+        }
+
+        final auth = options.headers['Authorization']?.toString();
+        if (auth == 'Bearer stale_token') {
+          // Simulate another request having already updated SecureStorage
+          await SecureStorageService.saveTokens(
+            accessToken: 'already_refreshed_token',
+            refreshToken: 'valid_refresh_token',
+          );
+          return _jsonResponse({'Status': 401, 'Message': 'Unauthorized'}, 401);
+        }
+
+        retriedAuthHeader = auth;
+        return _jsonResponse({'Status': 200, 'Code': 'S'}, 200);
+      });
+
+      final response = await ApiClient.instance.dio.post(
+        ApiEndpoints.getAttendanceStatus,
+        options: Options(headers: {'Authorization': 'Bearer stale_token'}),
+      );
+
+      expect(response.statusCode, 200);
+      expect(refreshCalls, 0);
+      expect(retriedAuthHeader, 'Bearer already_refreshed_token');
+    });
+
+    test('does not clear session on 500 server error during token refresh',
+        () async {
+      ApiClient.instance.dio.httpClientAdapter =
+          _MockHttpClientAdapter((options, _) async {
+        if (options.uri.toString().contains('RegenerateAccessToken')) {
+          return _jsonResponse({'Status': 500, 'Message': 'Server down'}, 500);
+        }
+        return _jsonResponse({'Status': 401, 'Message': 'Unauthorized'}, 401);
+      });
+
+      await expectLater(
+        ApiClient.instance.dio.post(ApiEndpoints.getAttendanceStatus),
+        throwsA(isA<DioError>()),
+      );
+
+      // Session preserved because it was a 500 server failure, not an auth failure
+      expect(SharedPrefsService.isLoggedIn, isTrue);
+      expect(
+        await SecureStorageService.getAccessToken(),
+        'expired_access_token',
+      );
+    });
   });
 }

@@ -32,6 +32,7 @@ class ApiClient {
   Dio get dio => _dio;
 
   Future<String?>? _refreshFuture;
+  bool _isLoggingOut = false;
 
   // ==========================================
   // DIO INITIALIZATION
@@ -91,16 +92,24 @@ class ApiClient {
         onResponse: (response, handler) async {
           final opts = response.requestOptions;
           if (opts.extra['_retried'] != true && _isTokenExpired(response.data)) {
-            final retried = await _retryWithFreshToken(opts);
-            if (retried != null) return handler.resolve(retried);
+            try {
+              final retried = await _retryWithFreshToken(opts);
+              if (retried != null) return handler.resolve(retried);
+            } on DioError catch (retryErr) {
+              return handler.reject(retryErr);
+            }
           }
           return handler.next(response);
         },
         onError: (DioError err, handler) async {
           final opts = err.requestOptions;
           if (err.response?.statusCode == 401 && opts.extra['_retried'] != true) {
-            final retried = await _retryWithFreshToken(opts);
-            if (retried != null) return handler.resolve(retried);
+            try {
+              final retried = await _retryWithFreshToken(opts);
+              if (retried != null) return handler.resolve(retried);
+            } on DioError catch (retryErr) {
+              return handler.next(retryErr);
+            }
           }
           return handler.next(err);
         },
@@ -143,14 +152,29 @@ class ApiClient {
   }
 
   Future<Response<dynamic>?> _retryWithFreshToken(RequestOptions opts) async {
-    try {
-      final newToken = await _refreshAccessToken();
-      if (newToken != null && newToken.isNotEmpty) {
-        opts.headers['Authorization'] = 'Bearer $newToken';
-        opts.extra['_retried'] = true;
-        return await _dio.fetch(opts);
-      }
-    } catch (_) {}
+    final failedAuth = opts.headers['Authorization']?.toString() ?? '';
+    final failedToken = failedAuth.startsWith('Bearer ')
+        ? failedAuth.substring(7).trim()
+        : failedAuth.trim();
+
+    final latestToken = await SharedPrefsService.getAccessToken();
+    final String? tokenToUse;
+    if (latestToken != null &&
+        latestToken.isNotEmpty &&
+        failedToken.isNotEmpty &&
+        latestToken != failedToken) {
+      // Another request already refreshed the token; reuse it without regenerating.
+      _isLoggingOut = false;
+      tokenToUse = latestToken;
+    } else {
+      tokenToUse = await _refreshAccessToken();
+    }
+
+    if (tokenToUse != null && tokenToUse.isNotEmpty) {
+      opts.headers['Authorization'] = 'Bearer $tokenToUse';
+      opts.extra['_retried'] = true;
+      return _dio.fetch(opts);
+    }
     return null;
   }
 
@@ -192,6 +216,7 @@ class ApiClient {
               Tokens.fromJson(data['Tokens'] ?? data['data'] ?? data);
           final newAccess = tokens.accessToken ?? '';
           if (newAccess.isNotEmpty) {
+            _isLoggingOut = false;
             await SecureStorageService.saveTokens(
               accessToken: newAccess,
               refreshToken: (tokens.refreshToken?.isNotEmpty ?? false)
@@ -201,14 +226,29 @@ class ApiClient {
             return newAccess;
           }
         }
-      }
-    } catch (_) {}
 
-    await _handleSessionExpired();
-    return null;
+        // Logout only when authentication genuinely fails (401/403 or 4xx auth rejection)
+        if (status == 401 || status == 403 || (status != null && status >= 400 && status < 500)) {
+          await _handleSessionExpired();
+          return null;
+        }
+      }
+      return null;
+    } on DioError catch (e) {
+      final httpStatus = e.response?.statusCode;
+      if (httpStatus == 401 || httpStatus == 403) {
+        await _handleSessionExpired();
+        return null;
+      }
+      // Network, timeout, or 5xx server failure: do NOT clear session; propagate error
+      rethrow;
+    }
   }
 
   Future<void> _handleSessionExpired() async {
+    if (_isLoggingOut) return;
+    _isLoggingOut = true;
+
     try {
       await SharedPrefsService.logout();
     } catch (_) {}
