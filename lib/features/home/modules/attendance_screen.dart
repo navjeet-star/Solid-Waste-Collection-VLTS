@@ -40,7 +40,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         date: _selectedDate,
         ulbId: _selectedUlbId,
       );
-
   }
 
   void _onDateChanged(DateTime newDate) {

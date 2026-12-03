@@ -5,6 +5,7 @@ import 'package:either_dart/either.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart' hide Response;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/models/Tokens.dart';
 import '../../app/routes/app_pages.dart';
 import '../../common_utils/common_functions.dart';
@@ -189,15 +190,21 @@ class ApiClient {
 
   Future<String?> _performTokenRefresh() async {
     try {
-      final currentRefreshToken =
-          await SharedPrefsService.getRefreshToken() ?? '';
+      final currentRefreshToken = await SharedPrefsService.getRefreshToken() ?? '';
+      final profile = await SharedPrefsService.getProfile();
+      final encryptionHelper = AESENCRYPTION();
 
+      final encryptedMobileNo = encryptionHelper.aesEncryption(plainText:  profile?.mobileNo??'',);
+      final encryptedLoginId= encryptionHelper.aesEncryption(plainText:  profile?.loginID??'',);
+
+      final encryptedRefreshToken = encryptionHelper.aesEncryption(plainText: currentRefreshToken,);
+      final encryptedFlag = encryptionHelper.aesEncryption(plainText: "A");
       // Static payload for now; replace with encrypted profile/storage values later.
-      const requestBody = {
-        'MobileNo': 'a7Az3nktRjvUccJIPp6dGw==',
-        'LoginID': '7Mguum/bxo+eKzk/2kvhXQ==',
-        'RefreshToken': 'fc8f9fe0-4b8e-4b58-a6ac-63717cc94e5b',
-        'Flag': 'iDdPM/hlyTTjweL9fJDjrg==',
+      final requestBody = {
+        'MobileNo': encryptedMobileNo,
+        'LoginID': encryptedLoginId,
+        'RefreshToken':encryptedRefreshToken,
+        'Flag': encryptedFlag,
       };
 
       final response = await _dio.post(
