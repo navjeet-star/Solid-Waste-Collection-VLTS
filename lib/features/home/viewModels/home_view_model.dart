@@ -139,11 +139,24 @@ class HomeViewModel extends BaseViewModel {
   /// Fetches the ULB Master list (grouped by ULBType) from ULBNameList API
   Future<void> fetchUlbNameList() async {
     try {
-      final result = await repository.getUlbNameList();
+
+      final profile = await SharedPrefsService.getProfile();
+      final encryptionHelper = AESENCRYPTION();
+
+      final encryptedLoginId = encryptionHelper.aesEncryption(plainText:  profile?.loginID??'',);
+      final requestBody = {
+        "LoginID": encryptedLoginId,
+      };
+
+      Log.d("HomeViewModel", "UlbModel fetched successfully: ${requestBody} items",);
+
+      final result = await repository.getUlbNameList(
+        requestBody: requestBody,
+      );
 
       result.fold(
         (failure) {
-        },
+          },
         (response) {
           final list = response.data ?? <UlbMasterModel>[];
           if (list.isNotEmpty) {

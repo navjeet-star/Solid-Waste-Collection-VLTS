@@ -2,8 +2,8 @@
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vlts_swc/features/login/models/LoginModel.dart';
-import 'package:vlts_swc/features/login/models/ProfileDetail.dart';
+import 'package:vlts_swc/models/LoginModel.dart';
+import 'package:vlts_swc/models/ProfileDetail.dart';
 
 import 'secure_storage_service.dart';
 

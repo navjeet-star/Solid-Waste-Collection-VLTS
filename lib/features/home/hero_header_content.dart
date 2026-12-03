@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
-import 'package:vlts_swc/features/login/models/ProfileDetail.dart';
+import 'package:vlts_swc/models/ProfileDetail.dart';
 
 /// Rich Hero Header with solid waste management background image,
 /// semi-transparent black overlay, app title, and 3-metric card

@@ -8,6 +8,7 @@ import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/modules/ulb_wise_report_screen.dart';
 import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
 import 'package:vlts_swc/models/ModuleModel.dart';
+import 'package:vlts_swc/models/ProfileDetail.dart';
 import 'package:vlts_swc/models/UlbModel.dart';
 import 'package:vlts_swc/features/home/hero_header_content.dart';
 import 'package:vlts_swc/features/home/items/dashboard_card_item.dart';
@@ -18,7 +19,6 @@ import 'package:vlts_swc/widgets/common_stat_card.dart';
 import 'package:vlts_swc/widgets/side_menu.dart';
 import 'package:vlts_swc/widgets/common_bottom_nav_bar.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
-import 'package:vlts_swc/features/login/models/ProfileDetail.dart';
 
 import 'tabs/complaints_tab.dart';
 import 'tabs/profile_tab.dart';
@@ -45,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     _fetchPreferences();
     _loadUserProfile();
-    homeViewModel.fetchUlbWiseProgress();
+   // homeViewModel.fetchUlbWiseProgress();
   }
 
   /// Fetches preferences synchronously on screen load without await

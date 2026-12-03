@@ -8,7 +8,6 @@ class UlbModel extends BaseApiResponse {
 
   const UlbModel({
     super.status,
-    super.code,
     super.message,
     this.ulbWiseProgressList = const [],
   });
@@ -32,7 +31,6 @@ class UlbModel extends BaseApiResponse {
 
     return UlbModel(
       status: parsedStatus,
-      code: json['Code']?.toString() ?? json['code']?.toString(),
       message: json['Message']?.toString() ?? json['message']?.toString(),
       ulbWiseProgressList: list,
     );
@@ -40,7 +38,6 @@ class UlbModel extends BaseApiResponse {
 
   Map<String, dynamic> toJson() => {
         'Status': status,
-        'Code': code,
         'Message': message,
         'ulbWiseProgressList':
             ulbWiseProgressList.map((item) => item.toJson()).toList(),
@@ -55,13 +52,12 @@ class UlbModel extends BaseApiResponse {
   /// Fallback dummy / sample [UlbModel] used on API failure
   static UlbModel get sampleModel => const UlbModel(
         status: 200,
-        code: 'S',
         message: 'Sample mock data loaded',
         ulbWiseProgressList: UlbProgressData.sampleList,
       );
 
   @override
-  List<Object?> get props => [code, message, ulbWiseProgressList];
+  List<Object?> get props => [status, message, ulbWiseProgressList];
 }
 
 /// Metrics and progress item for an individual ULB.

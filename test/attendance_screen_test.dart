@@ -39,7 +39,7 @@ class _FakeHomeRepository implements HomeRepository {
 
   @override
   Future<Either<Failure, ApiResponse<List<UlbMasterModel>>>>
-      getUlbNameList() async {
+      getUlbNameList({required Map<String, dynamic> requestBody}) async {
     return Right(ApiResponse.success([
       UlbMasterModel(
         isHeader: true,
@@ -194,7 +194,7 @@ void main() {
             .map((e) => AttendanceStatusList.fromJson(e))
             .toList(),
       );
-      expect(response.code, 'S');
+      expect(response.status, 200);
       expect(response.message, 'Record fetched successfully.');
       expect(response.isSuccess, isTrue);
       expect(response.data?.length, 1);
@@ -404,7 +404,7 @@ void main() {
       );
 
       expect(response.isSuccess, isTrue);
-      expect(response.code, 'S');
+      expect(response.status, 200);
       expect(response.data?.length, 4);
       expect(response.data?[0].isHeader, isTrue);
       expect(response.data?[0].uLBType, 'Nagar Nigam');

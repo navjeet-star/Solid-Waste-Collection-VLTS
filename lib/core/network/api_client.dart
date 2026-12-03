@@ -5,10 +5,9 @@ import 'package:either_dart/either.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart' hide Response;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-
+import 'package:vlts_swc/models/Tokens.dart';
 import '../../app/routes/app_pages.dart';
 import '../../common_utils/common_functions.dart';
-import '../../features/login/models/Tokens.dart';
 import '../errors/failure.dart';
 import '../storage/secure_storage_service.dart';
 import '../storage/shared_prefs_service.dart';
@@ -91,7 +90,9 @@ class ApiClient {
         },
         onResponse: (response, handler) async {
           final opts = response.requestOptions;
-          if (opts.extra['_retried'] != true && _isTokenExpired(response.data)) {
+          if (opts.extra['_retried'] != true &&
+              !opts.uri.toString().contains('DepartmentUserAuthentication') &&
+              _isTokenExpired(response.data)) {
             try {
               final retried = await _retryWithFreshToken(opts);
               if (retried != null) return handler.resolve(retried);
@@ -103,7 +104,9 @@ class ApiClient {
         },
         onError: (DioError err, handler) async {
           final opts = err.requestOptions;
-          if (err.response?.statusCode == 401 && opts.extra['_retried'] != true) {
+          if (err.response?.statusCode == 401 &&
+              opts.extra['_retried'] != true &&
+              !opts.uri.toString().contains('DepartmentUserAuthentication')) {
             try {
               final retried = await _retryWithFreshToken(opts);
               if (retried != null) return handler.resolve(retried);
@@ -226,23 +229,11 @@ class ApiClient {
             return newAccess;
           }
         }
+      }
+    } catch (_) {}
 
-        // Logout only when authentication genuinely fails (401/403 or 4xx auth rejection)
-        if (status == 401 || status == 403 || (status != null && status >= 400 && status < 500)) {
-          await _handleSessionExpired();
-          return null;
-        }
-      }
-      return null;
-    } on DioError catch (e) {
-      final httpStatus = e.response?.statusCode;
-      if (httpStatus == 401 || httpStatus == 403) {
-        await _handleSessionExpired();
-        return null;
-      }
-      // Network, timeout, or 5xx server failure: do NOT clear session; propagate error
-      rethrow;
-    }
+    await _handleSessionExpired();
+    return null;
   }
 
   Future<void> _handleSessionExpired() async {

@@ -1,6 +1,6 @@
 import 'package:either_dart/either.dart';
+import 'package:vlts_swc/models/LoginModel.dart';
 import '../../../../core/errors/failure.dart';
-import '../models/LoginModel.dart';
 
 /// Repository contract for authentication in MVVM architecture.
 abstract class LoginRepository {

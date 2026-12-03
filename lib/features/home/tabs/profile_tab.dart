@@ -5,7 +5,7 @@ import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/core/theme/app_theme_mode.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
 import 'package:vlts_swc/features/home/tabs/profile_info_tile.dart';
-import 'package:vlts_swc/features/login/models/ProfileDetail.dart';
+import 'package:vlts_swc/models/ProfileDetail.dart';
 import 'package:vlts_swc/widgets/LanguageSelector.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/theme_toggle_button.dart';

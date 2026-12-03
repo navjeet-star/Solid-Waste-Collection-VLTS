@@ -12,9 +12,9 @@ import 'package:vlts_swc/core/network/api_endpoints.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
 import 'package:vlts_swc/core/storage/secure_storage_service.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
-import 'package:vlts_swc/features/login/models/LoginModel.dart';
-import 'package:vlts_swc/features/login/models/ProfileDetail.dart';
-import 'package:vlts_swc/features/login/models/Tokens.dart';
+import 'package:vlts_swc/models/LoginModel.dart';
+import 'package:vlts_swc/models/ProfileDetail.dart';
+import 'package:vlts_swc/models/Tokens.dart';
 
 typedef _AdapterHandler = Future<ResponseBody> Function(
   RequestOptions options,
@@ -61,7 +61,6 @@ void main() {
         (d) => d.toString(),
       );
       expect(ok200.status, 200);
-      expect(ok200.code, 'S');
       expect(ok200.message, 'Success message');
       expect(ok200.data, 'ok');
       expect(ok200.isSuccess, isTrue);
@@ -129,7 +128,6 @@ void main() {
       await SharedPrefsService.saveLoginResponse(
         LoginModel(
           status: 200,
-          code: 'S',
           message: 'Success',
           tokens: Tokens(
             accessToken: 'expired_access_token',
@@ -330,8 +328,26 @@ void main() {
       expect(retriedAuthHeader, 'Bearer already_refreshed_token');
     });
 
-    test('does not clear session on 500 server error during token refresh',
-        () async {
+    testWidgets(
+        'clears session and redirects to login when token refresh returns 500 error',
+        (tester) async {
+      await tester.pumpWidget(
+        GetMaterialApp(
+          initialRoute: '/dummy',
+          getPages: [
+            GetPage(
+              name: '/dummy',
+              page: () => const Scaffold(body: Text('Dummy')),
+            ),
+            GetPage(
+              name: Routes.login,
+              page: () => const Scaffold(body: Text('Login Screen')),
+            ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+
       ApiClient.instance.dio.httpClientAdapter =
           _MockHttpClientAdapter((options, _) async {
         if (options.uri.toString().contains('RegenerateAccessToken')) {
@@ -340,17 +356,18 @@ void main() {
         return _jsonResponse({'Status': 401, 'Message': 'Unauthorized'}, 401);
       });
 
-      await expectLater(
-        ApiClient.instance.dio.post(ApiEndpoints.getAttendanceStatus),
-        throwsA(isA<DioError>()),
-      );
+      await tester.runAsync(() async {
+        await expectLater(
+          ApiClient.instance.dio.post(ApiEndpoints.getAttendanceStatus),
+          throwsA(isA<DioError>()),
+        );
+      });
+      await tester.pumpAndSettle();
 
-      // Session preserved because it was a 500 server failure, not an auth failure
-      expect(SharedPrefsService.isLoggedIn, isTrue);
-      expect(
-        await SecureStorageService.getAccessToken(),
-        'expired_access_token',
-      );
+      expect(SharedPrefsService.isLoggedIn, isFalse);
+      expect(await SecureStorageService.getAccessToken(), isNull);
+      expect(Get.currentRoute, Routes.login);
+      expect(find.text('Login Screen'), findsOneWidget);
     });
   });
 }

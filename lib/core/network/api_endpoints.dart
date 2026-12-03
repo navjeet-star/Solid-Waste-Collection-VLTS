@@ -4,7 +4,6 @@ class ApiEndpoints {
 
   // Root Server Domain (Switch here between Local, Staging, and Production)
   static const String serverBaseUrl = "https://192.168.137.1:44365/";
-
   // Alternative Local / Production URLs for quick switching:
   // static const String serverBaseUrl = "https://192.168.29.141:44365/"; // Local PC (Wi-Fi IP)
   // static const String serverBaseUrl = "https://10.0.2.2:44365/";       // Android Emulator host loopback
@@ -13,7 +12,7 @@ class ApiEndpoints {
   // -------------------------------------------------------------
   // Service Module Base URLs
   // -------------------------------------------------------------
-  static const String authApi = "${serverBaseUrl}api/AuthApi/";
+  static const String authApi = "${serverBaseUrl}api/MobileApi/";
   static const String officeApi = "${serverBaseUrl}api/OfficeApi/";
   static const String masterApi = "${serverBaseUrl}api/MasterApi/";
 

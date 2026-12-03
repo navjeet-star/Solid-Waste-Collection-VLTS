@@ -1,23 +1,17 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-import '../../common_utils/common_constants.dart';
-
 /// Base response class for API models containing common fields:
-/// `Status`, `Code`, and `Message`.
+/// `Status` and `Message`.
 abstract class BaseApiResponse extends Equatable {
   @JsonKey(name: 'Status')
   final int? status;
-
-  @JsonKey(name: 'Code')
-  final String? code;
 
   @JsonKey(name: 'Message')
   final String? message;
 
   const BaseApiResponse({
     this.status,
-    this.code,
     this.message,
   });
 
@@ -31,18 +25,17 @@ abstract class BaseApiResponse extends Equatable {
   bool get isServerError => status != null && status! >= 500 && status! <= 599;
 
   @override
-  List<Object?> get props => [status, code, message];
+  List<Object?> get props => [status,  message];
 }
 
 /// Standardized generic API response envelope across all modules:
-/// Contains [status], [code], [message], [data], and [isSuccess].
+/// Contains [status], [message], [data], and [isSuccess].
 class ApiResponse<T> extends BaseApiResponse {
   @JsonKey(name: 'data')
   final T? data;
 
   const ApiResponse({
     super.status,
-    super.code,
     super.message,
     this.data,
   });
@@ -51,11 +44,9 @@ class ApiResponse<T> extends BaseApiResponse {
     T? data, {
     int? status,
     String? message,
-    String? code,
   }) {
     return ApiResponse<T>(
       status: status ?? 200,
-      code: code ?? CommonConstants.successCode,
       message: message ?? 'Success',
       data: data,
     );
@@ -64,11 +55,9 @@ class ApiResponse<T> extends BaseApiResponse {
   factory ApiResponse.error(
     String message, {
     int? status,
-    String? code,
   }) {
     return ApiResponse<T>(
       status: status ?? 400,
-      code: code ?? 'E',
       message: message,
       data: null,
     );
@@ -101,25 +90,21 @@ class ApiResponse<T> extends BaseApiResponse {
         ? rawStatus
         : int.tryParse(rawStatus?.toString() ?? '');
 
-    String? parsedCode = (json['Code'] ?? json['code'])?.toString();
     String? parsedMessage = json['Message']?.toString() ??
         (json['message'] is String ? json['message'] as String : null);
 
     if (json['message'] is Map) {
       final msgMap = json['message'] as Map;
-      parsedCode ??= msgMap['Code']?.toString() ?? msgMap['status']?.toString();
-      parsedMessage ??=
-          msgMap['Message']?.toString() ?? msgMap['messageInfo']?.toString();
+      parsedMessage ??= msgMap['Message']?.toString() ?? msgMap['messageInfo']?.toString();
     }
 
     return ApiResponse<T>(
       status: parsedStatus,
-      code: parsedCode,
       message: parsedMessage,
       data: rawData != null ? fromJsonT(rawData) : null,
     );
   }
 
   @override
-  List<Object?> get props => [status, code, message, data];
+  List<Object?> get props => [status,  message, data];
 }

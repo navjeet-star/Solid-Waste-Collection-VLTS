@@ -46,10 +46,10 @@ class HomeRepositoryImpl implements HomeRepository {
   }
 
   @override
-  Future<Either<Failure, ApiResponse<List<UlbMasterModel>>>> getUlbNameList() {
+  Future<Either<Failure, ApiResponse<List<UlbMasterModel>>>> getUlbNameList({required Map<String, dynamic> requestBody}) {
     return apiClient.post<ApiResponse<List<UlbMasterModel>>>(
       ApiEndpoints.uLBNameList,
-      data: const <String, dynamic>{},
+      data: requestBody,
       fromJson: (json) => ApiResponse.fromJson(
         json as Map<String, dynamic>,
         (data) => (data is List)

@@ -16,5 +16,5 @@ abstract class HomeRepository {
     required Map<String, dynamic> requestBody,
   });
 
-  Future<Either<Failure, ApiResponse<List<UlbMasterModel>>>> getUlbNameList();
+  Future<Either<Failure, ApiResponse<List<UlbMasterModel>>>> getUlbNameList({ required Map<String, dynamic> requestBody,});
 }
