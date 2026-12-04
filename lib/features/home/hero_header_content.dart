@@ -140,7 +140,6 @@ class HeroHeaderContent extends StatelessWidget {
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                           // const ThemeToggleButton(),
                             const SizedBox(width: 6),
                             GestureDetector(
                               onTap: onNotificationTap,
@@ -193,46 +192,29 @@ class HeroHeaderContent extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // Label: Waste Collected This Month
-                      Text(
-                        strings.wasteCollectedThisMonth,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.white.withValues(alpha: 0.85),
-                          letterSpacing: 0.2,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
 
-                      // Big Main Stat (2,348.60 MT)
-                      const Text(
-                        '2,348.60 MT',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 38,
-                          fontWeight: FontWeight.w800,
+                      Container(
+                        height: 100,
+                        width: 100,
+                        decoration: BoxDecoration(
                           color: Colors.white,
-                          letterSpacing: -0.6,
-                          height: 1.1,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.12),
+                              blurRadius: 5,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        padding: const EdgeInsets.all(5),
+                        child: Image.asset(
+                          'assets/images/uttarakhand_gov_logo.png',
+                          fit: BoxFit.contain,
                         ),
                       ),
-                      const SizedBox(height: 6),
 
-                      // Subtitle / Target line
-                      Text(
-                        strings.targetProgressSummary,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.white.withValues(alpha: 0.75),
-                          letterSpacing: 0.1,
-                        ),
-                      ),
-
-
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 15),
 
                       // 3-Column Translucent Metric Card (ULBs, Wards, Registered Fleet)
                       Container(
