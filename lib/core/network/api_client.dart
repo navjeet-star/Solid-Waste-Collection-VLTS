@@ -235,10 +235,12 @@ class ApiClient {
 
     try {
       await SharedPrefsService.logout();
-    } catch (_) {}
-
-    if (Get.currentRoute != Routes.login && Get.key.currentState != null) {
-      Get.offAllNamed(Routes.login);
+      if (Get.currentRoute != Routes.login && Get.key.currentState != null) {
+        Get.offAllNamed(Routes.login);
+      }
+    } catch (_) {
+    } finally {
+      _isLoggingOut = false;
     }
   }
 
