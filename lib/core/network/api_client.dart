@@ -103,20 +103,6 @@ class ApiClient {
           }
           return handler.next(response);
         },
-        onError: (DioError err, handler) async {
-          final opts = err.requestOptions;
-          if (err.response?.statusCode == 401 &&
-              opts.extra['_retried'] != true &&
-              !opts.uri.toString().contains('DepartmentUserAuthentication')) {
-            try {
-              final retried = await _retryWithFreshToken(opts);
-              if (retried != null) return handler.resolve(retried);
-            } on DioError catch (retryErr) {
-              return handler.next(retryErr);
-            }
-          }
-          return handler.next(err);
-        },
       ),
     );
 

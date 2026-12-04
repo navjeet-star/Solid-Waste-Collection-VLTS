@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart' hide Response;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vlts_swc/app/routes/app_pages.dart';
+import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/network/api_client.dart';
 import 'package:vlts_swc/core/network/api_endpoints.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
@@ -133,7 +134,10 @@ void main() {
             accessToken: 'expired_access_token',
             refreshToken: 'valid_refresh_token',
           ),
-          profileDetail: ProfileDetail(loginID: 'super-admin'),
+          profileDetail: ProfileDetail(
+            loginID: 'super-admin',
+            mobileNo: '9876543210',
+          ),
         ),
       );
 
@@ -172,7 +176,7 @@ void main() {
 
         final auth = options.headers['Authorization']?.toString();
         if (auth == 'Bearer expired_access_token') {
-          return _jsonResponse({'Status': 401, 'Message': 'Unauthorized'}, 401);
+          return _jsonResponse({'Status': 401, 'Message': 'Unauthorized'}, 200);
         }
 
         retriedAuthHeader = auth;
@@ -187,12 +191,20 @@ void main() {
       expect(response.statusCode, 200);
       expect(refreshCalls, 1);
       expect(retriedAuthHeader, 'Bearer new_access_token');
-      expect(capturedRefreshBody, {
-        'MobileNo': 'a7Az3nktRjvUccJIPp6dGw==',
-        'LoginID': '7Mguum/bxo+eKzk/2kvhXQ==',
-        'RefreshToken': 'fc8f9fe0-4b8e-4b58-a6ac-63717cc94e5b',
-        'Flag': 'iDdPM/hlyTTjweL9fJDjrg==',
-      });
+      final aes = AESENCRYPTION();
+      expect(
+        aes.aesdecryption(enryptedvlue: capturedRefreshBody!['LoginID']),
+        'super-admin',
+      );
+      expect(
+        aes.aesdecryption(enryptedvlue: capturedRefreshBody!['MobileNo']),
+        '9876543210',
+      );
+      expect(
+        aes.aesdecryption(enryptedvlue: capturedRefreshBody!['RefreshToken']),
+        'valid_refresh_token',
+      );
+      expect(capturedRefreshBody!['Flag'], 'iDdPM/hlyTTjweL9fJDjrg==');
 
       expect(await SecureStorageService.getAccessToken(), 'new_access_token');
       expect(await SecureStorageService.getRefreshToken(), 'new_refresh_token');
@@ -273,14 +285,13 @@ void main() {
             'Message': 'Refresh token expired.',
           }, 200);
         }
-        return _jsonResponse({'Status': 401, 'Message': 'Unauthorized'}, 401);
+        return _jsonResponse({'Status': 401, 'Message': 'Unauthorized'}, 200);
       });
 
       await tester.runAsync(() async {
-        await expectLater(
-          ApiClient.instance.dio.post(ApiEndpoints.getAttendanceStatus),
-          throwsA(isA<DioError>()),
-        );
+        final res =
+            await ApiClient.instance.dio.post(ApiEndpoints.getAttendanceStatus);
+        expect(res.data['Status'], 401);
       });
       await tester.pumpAndSettle();
 
@@ -311,7 +322,7 @@ void main() {
             accessToken: 'already_refreshed_token',
             refreshToken: 'valid_refresh_token',
           );
-          return _jsonResponse({'Status': 401, 'Message': 'Unauthorized'}, 401);
+          return _jsonResponse({'Status': 401, 'Message': 'Unauthorized'}, 200);
         }
 
         retriedAuthHeader = auth;
@@ -353,14 +364,13 @@ void main() {
         if (options.uri.toString().contains('RegenerateAccessToken')) {
           return _jsonResponse({'Status': 500, 'Message': 'Server down'}, 500);
         }
-        return _jsonResponse({'Status': 401, 'Message': 'Unauthorized'}, 401);
+        return _jsonResponse({'Status': 401, 'Message': 'Unauthorized'}, 200);
       });
 
       await tester.runAsync(() async {
-        await expectLater(
-          ApiClient.instance.dio.post(ApiEndpoints.getAttendanceStatus),
-          throwsA(isA<DioError>()),
-        );
+        final res =
+            await ApiClient.instance.dio.post(ApiEndpoints.getAttendanceStatus);
+        expect(res.data['Status'], 401);
       });
       await tester.pumpAndSettle();
 
