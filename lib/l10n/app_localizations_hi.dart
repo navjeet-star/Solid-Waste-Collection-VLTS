@@ -584,4 +584,29 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get searchUlb => 'यूएलबी खोजें...';
+
+  @override
+  String get admin => 'एडमिन';
+
+  @override
+  String get citizen => 'नागरिक';
+
+  @override
+  String get enterMobileNumber => 'मोबाइल नंबर दर्ज करें';
+
+  @override
+  String get enterYourMobileNumber => '10 अंकों का मोबाइल नंबर दर्ज करें';
+
+  @override
+  String get invalidMobileNumber =>
+      'कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें';
+
+  @override
+  String get citizenLoginUnavailable => 'नागरिक लॉगिन API अभी उपलब्ध नहीं है।';
+
+  @override
+  String get loginAsAdmin => 'एडमिन के रूप में लॉगिन करें';
+
+  @override
+  String get loginAsCitizen => 'नागरिक के रूप में लॉगिन करें';
 }

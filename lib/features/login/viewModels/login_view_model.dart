@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vlts_swc/app/routes/app_pages.dart';
+import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/aes_encypt.dart';
+import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/features/login/repositories/LoginRepositoryImpl.dart';
 import '../repositories/login_repository.dart';
+
+/// Supported user roles on the login screen.
+enum LoginMode { admin, citizen }
 
 /// MVVM ViewModel for the Login screen.
 /// Extends [BaseViewModel] for centralized loading and error states.
@@ -22,9 +27,19 @@ class LoginViewModel extends BaseViewModel {
   final passwordController = TextEditingController(text: 'Nic@2025');
   final formKey = GlobalKey<FormState>();
 
+  // Citizen login controllers & form key (kept independent of Admin state)
+  final mobileController = TextEditingController();
+  final citizenFormKey = GlobalKey<FormState>();
+
   // Reactive UI States
+  final Rx<LoginMode> selectedMode = LoginMode.admin.obs;
   final RxBool isPasswordHidden = true.obs;
   final RxBool rememberMe = true.obs;
+
+  void switchLoginMode(LoginMode mode) {
+    if (selectedMode.value == mode) return;
+    selectedMode.value = mode;
+  }
 
   void togglePasswordVisibility() {
     isPasswordHidden.value = !isPasswordHidden.value;
@@ -90,10 +105,22 @@ class LoginViewModel extends BaseViewModel {
     }
   }
 
+  /// Placeholder Citizen login action until Citizen auth API is available.
+  Future<void> loginCitizen(BuildContext context) async {
+    if (!(citizenFormKey.currentState?.validate() ?? false)) {
+      return;
+    }
+    CommonFunctions.showSnackBar(
+      context,
+      context.l10n.citizenLoginUnavailable,
+    );
+  }
+
   @override
   void onClose() {
     emailController.dispose();
     passwordController.dispose();
+    mobileController.dispose();
     super.onClose();
   }
 }

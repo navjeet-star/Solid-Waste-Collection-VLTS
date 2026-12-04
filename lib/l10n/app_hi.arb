@@ -198,5 +198,13 @@
   "notMarked": "चिह्नित नहीं",
   "totalStaff": "कुल कर्मचारी",
   "attendanceOverview": "उपस्थिति विवरण",
-  "searchUlb": "यूएलबी खोजें..."
+  "searchUlb": "यूएलबी खोजें...",
+  "admin": "एडमिन",
+  "citizen": "नागरिक",
+  "enterMobileNumber": "मोबाइल नंबर दर्ज करें",
+  "enterYourMobileNumber": "10 अंकों का मोबाइल नंबर दर्ज करें",
+  "invalidMobileNumber": "कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें",
+  "citizenLoginUnavailable": "नागरिक लॉगिन API अभी उपलब्ध नहीं है।",
+  "loginAsAdmin": "एडमिन के रूप में लॉगिन करें",
+  "loginAsCitizen": "नागरिक के रूप में लॉगिन करें"
 }

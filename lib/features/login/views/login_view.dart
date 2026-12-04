@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
 import '../../../app/routes/app_pages.dart';
@@ -8,6 +9,7 @@ import '../../../widgets/common_button.dart';
 import '../../../widgets/common_text.dart';
 import '../../../widgets/common_text_field.dart';
 import '../../../widgets/theme_toggle_button.dart';
+import '../../../widgets/user_type_switch.dart';
 import '../viewModels/login_view_model.dart';
 
 class LoginView extends StatelessWidget {
@@ -30,10 +32,8 @@ class LoginView extends StatelessWidget {
             SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
               physics: const BouncingScrollPhysics(),
-              child: Form(
-                key: controller.formKey,
-                child: Column(
-                  children: [
+              child: Column(
+                children: [
                     Align(
                       alignment: Alignment.centerRight,
                       child: Container(
@@ -179,176 +179,40 @@ class LoginView extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Email Field Label
-                          CommonText(
-                            text: strings.enterEmail,
-                            prefixIcon: Icons.email_outlined,
-                          ),
-
-                          SizedBox(height: 8),
-
-                          // Email Input
-                          CommonTextField(
-                            controller: controller.emailController,
-                            hintText: strings.enterYourEmail,
-                            prefixIcon: Icons.badge_outlined,
-                            keyboardType: TextInputType.emailAddress,
-                            textInputAction: TextInputAction.next,
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return strings.enterYourEmail;
-                              }
-                              return null;
-                            },
-                          ),
-
-                          SizedBox(height: 20),
-
-                          // Password Field Label
-                          CommonText(
-                            text: strings.enterPassword,
-                            prefixIcon: Icons.lock_outline_rounded,
-                          ),
-
-                          SizedBox(height: 8),
-
-                          // Password Input with Visibility Toggle
                           Obx(
-                            () => CommonTextField(
-                              controller: controller.passwordController,
-                              hintText: strings.enterYourPassword,
-                              prefixIcon: Icons.key_outlined,
-                              obscureText: controller.isPasswordHidden.value,
-                              textInputAction: TextInputAction.done,
-                              validator: (value) {
-                                if (value == null || value.trim().isEmpty) {
-                                  return strings.enterYourPassword;
-                                }
-                                return null;
-                              },
-                              suffixIcon: IconButton(
-                                icon: Icon(
-                                  controller.isPasswordHidden.value
-                                      ? Icons.visibility_off_outlined
-                                      : Icons.visibility_outlined,
-                                  color: colorScheme.onSurfaceVariant,
-                                  size: 20,
+                            () => UserTypeSwitch<LoginMode>(
+                              selectedValue: controller.selectedMode.value,
+                              onChanged: controller.switchLoginMode,
+                              options: [
+                                UserTypeOption(
+                                  value: LoginMode.admin,
+                                  label: strings.admin,
                                 ),
-                                onPressed: controller.togglePasswordVisibility,
-                              ),
+                                UserTypeOption(
+                                  value: LoginMode.citizen,
+                                  label: strings.citizen,
+                                ),
+                              ],
                             ),
                           ),
-
-                          SizedBox(height: 12),
-
-                          // Remember Me & Forgot Password Row
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              // Remember Me Checkbox
-                              InkWell(
-                                onTap: controller.toggleRememberMe,
-                                borderRadius: BorderRadius.circular(6),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 4),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      SizedBox(
-                                        height: 20,
-                                        width: 20,
-                                        child: Obx(
-                                          () => Checkbox(
-                                            value: controller.rememberMe.value,
-                                            activeColor: colorScheme.primary,
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(4),
-                                            ),
-                                            onChanged: controller.toggleRememberMe,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Text(
-                                        strings.rememberMe,
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          color: colorScheme.onSurfaceVariant,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                          const SizedBox(height: 20),
+                          Obx(() {
+                            final isAdmin = controller.selectedMode.value == LoginMode.admin;
+                            return Column(
+                              children: [
+                                Visibility(
+                                  visible: isAdmin,
+                                  maintainState: true,
+                                  child: _buildAdminForm(context, controller),
                                 ),
-                              ),
-
-                              // Forgot Password Link
-                              TextButton(
-                                onPressed: () {
-                                  CommonFunctions.showSnackBar(context, strings.forgotPasswordPrompt);
-                                },
-                                style: TextButton.styleFrom(
-                                  padding: EdgeInsets.zero,
-                                  minimumSize: Size.zero,
-                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                Visibility(
+                                  visible: !isAdmin,
+                                  maintainState: true,
+                                  child: _buildCitizenForm(context, controller),
                                 ),
-                                child: Text(
-                                  strings.forgotPassword,
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                    color: colorScheme.primary,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-
-                          SizedBox(height: 24),
-
-                          // Sign In Button
-                          Obx(
-                            () => CommonButton(
-                              text: strings.login,
-                              onPressed: controller.isLoading.value
-                                  ? null
-                                  : controller.login,
-                            ),
-                          ),
-
-                          SizedBox(height: 18),
-
-                          // Sign Up Link Row
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                strings.dontHaveAccount,
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                              TextButton(
-                                onPressed: () {
-                                  Get.toNamed(Routes.signUp);
-                                },
-                                style: TextButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                                  minimumSize: Size.zero,
-                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                ),
-                                child: Text(
-                                  strings.signUp,
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.bold,
-                                    color: colorScheme.primary,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-
+                              ],
+                            );
+                          }),
                         ],
                       ),
                     ),
@@ -394,13 +258,267 @@ class LoginView extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
+      ],
+    ),
+  );
+  }
+
+  Widget _buildAdminForm(BuildContext context, LoginViewModel controller) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final strings = context.l10n;
+
+    return Form(
+      key: controller.formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CommonText(
+            text: strings.enterEmail,
+            prefixIcon: Icons.email_outlined,
+          ),
+
+          const SizedBox(height: 8),
+
+          CommonTextField(
+            controller: controller.emailController,
+            hintText: strings.enterYourEmail,
+            prefixIcon: Icons.badge_outlined,
+            keyboardType: TextInputType.emailAddress,
+            textInputAction: TextInputAction.next,
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return strings.enterYourEmail;
+              }
+              return null;
+            },
+          ),
+
+          const SizedBox(height: 20),
+
+          CommonText(
+            text: strings.enterPassword,
+            prefixIcon: Icons.lock_outline_rounded,
+          ),
+
+          const SizedBox(height: 8),
+
+          Obx(
+            () => CommonTextField(
+              controller: controller.passwordController,
+              hintText: strings.enterYourPassword,
+              prefixIcon: Icons.key_outlined,
+              obscureText: controller.isPasswordHidden.value,
+              textInputAction: TextInputAction.done,
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return strings.enterYourPassword;
+                }
+                return null;
+              },
+              suffixIcon: IconButton(
+                icon: Icon(
+                  controller.isPasswordHidden.value
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
+                  color: colorScheme.onSurfaceVariant,
+                  size: 20,
+                ),
+                onPressed: controller.togglePasswordVisibility,
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              InkWell(
+                onTap: controller.toggleRememberMe,
+                borderRadius: BorderRadius.circular(6),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: Obx(
+                          () => Checkbox(
+                            value: controller.rememberMe.value,
+                            activeColor: colorScheme.primary,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            onChanged: controller.toggleRememberMe,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        strings.rememberMe,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: () {
+                  CommonFunctions.showSnackBar(
+                    context,
+                    strings.forgotPasswordPrompt,
+                  );
+                },
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: Text(
+                  strings.forgotPassword,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.primary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 24),
+
+          Obx(
+            () => CommonButton(
+              text: strings.loginAsAdmin,
+              onPressed: controller.isLoading.value ? null : controller.login,
+            ),
+          ),
+
+          const SizedBox(height: 18),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                strings.dontHaveAccount,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+              TextButton(
+                onPressed: () {
+                  Get.toNamed(Routes.signUp);
+                },
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: Text(
+                  strings.signUp,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: colorScheme.primary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
-    ],
-  ),
-);
+    );
+  }
+
+  Widget _buildCitizenForm(BuildContext context, LoginViewModel controller) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final strings = context.l10n;
+
+    return Form(
+      key: controller.citizenFormKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CommonText(
+            text: strings.enterMobileNumber,
+            prefixIcon: Icons.phone_android_rounded,
+          ),
+
+          const SizedBox(height: 8),
+
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                height: 54,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: colorScheme.surface,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: colorScheme.outline.withValues(alpha: 0.5),
+                    width: 1.2,
+                  ),
+                ),
+                child: Text(
+                  '+91 ',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: CommonTextField(
+                  controller: controller.mobileController,
+                  hintText: strings.enterYourMobileNumber,
+                  keyboardType: TextInputType.phone,
+                  textInputAction: TextInputAction.done,
+                  maxLength: 10,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                  ],
+                  validator: (value) {
+                    final trimmed = value?.trim() ?? '';
+                    if (trimmed.isEmpty) {
+                      return strings.enterYourMobileNumber;
+                    }
+                    if (!RegExp(r'^\d{10}$').hasMatch(trimmed)) {
+                      return strings.invalidMobileNumber;
+                    }
+                    return null;
+                  },
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 20),
+
+          Obx(
+            () => CommonButton(
+              text: strings.loginAsCitizen,
+              onPressed: controller.isLoading.value
+                  ? null
+                  : () => controller.loginCitizen(context),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 

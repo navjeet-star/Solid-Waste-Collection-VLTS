@@ -586,4 +586,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchUlb => 'Search ULB...';
+
+  @override
+  String get admin => 'Admin';
+
+  @override
+  String get citizen => 'Citizen';
+
+  @override
+  String get enterMobileNumber => 'Enter mobile number';
+
+  @override
+  String get enterYourMobileNumber => 'Enter 10-digit mobile number';
+
+  @override
+  String get invalidMobileNumber =>
+      'Please enter a valid 10-digit mobile number';
+
+  @override
+  String get citizenLoginUnavailable =>
+      'Citizen login API is not configured yet.';
+
+  @override
+  String get loginAsAdmin => 'Login as Admin';
+
+  @override
+  String get loginAsCitizen => 'Login as Citizen';
 }

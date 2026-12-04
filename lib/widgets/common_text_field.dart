@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class CommonTextField extends StatelessWidget {
   final String? label;
@@ -13,6 +14,8 @@ class CommonTextField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final void Function(String)? onFieldSubmitted;
   final FocusNode? focusNode;
+  final List<TextInputFormatter>? inputFormatters;
+  final int? maxLength;
 
   const CommonTextField({
     super.key,
@@ -28,6 +31,8 @@ class CommonTextField extends StatelessWidget {
     this.textInputAction,
     this.onFieldSubmitted,
     this.focusNode,
+    this.inputFormatters,
+    this.maxLength,
   });
 
   @override
@@ -42,6 +47,8 @@ class CommonTextField extends StatelessWidget {
       keyboardType: keyboardType,
       textInputAction: textInputAction,
       onFieldSubmitted: onFieldSubmitted,
+      inputFormatters: inputFormatters,
+      maxLength: maxLength,
       style: TextStyle(
         color: colorScheme.onSurface,
         fontSize: 15,
@@ -60,6 +67,7 @@ class CommonTextField extends StatelessWidget {
                 size: 22,
               )
             : null,
+        counterText: maxLength != null ? '' : null,
         suffixIcon: suffixIcon,
         filled: true,
         fillColor: colorScheme.surface,

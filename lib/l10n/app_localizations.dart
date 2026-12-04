@@ -1237,6 +1237,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search ULB...'**
   String get searchUlb;
+
+  /// No description provided for @admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get admin;
+
+  /// No description provided for @citizen.
+  ///
+  /// In en, this message translates to:
+  /// **'Citizen'**
+  String get citizen;
+
+  /// No description provided for @enterMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter mobile number'**
+  String get enterMobileNumber;
+
+  /// No description provided for @enterYourMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 10-digit mobile number'**
+  String get enterYourMobileNumber;
+
+  /// No description provided for @invalidMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid 10-digit mobile number'**
+  String get invalidMobileNumber;
+
+  /// No description provided for @citizenLoginUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Citizen login API is not configured yet.'**
+  String get citizenLoginUnavailable;
+
+  /// No description provided for @loginAsAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Login as Admin'**
+  String get loginAsAdmin;
+
+  /// No description provided for @loginAsCitizen.
+  ///
+  /// In en, this message translates to:
+  /// **'Login as Citizen'**
+  String get loginAsCitizen;
 }
 
 class _AppLocalizationsDelegate

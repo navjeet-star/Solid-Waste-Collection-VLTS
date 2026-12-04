@@ -190,5 +190,13 @@
   "notMarked": "Not Marked",
   "totalStaff": "Total Staff",
   "attendanceOverview": "Attendance Overview",
-  "searchUlb": "Search ULB..."
+  "searchUlb": "Search ULB...",
+  "admin": "Admin",
+  "citizen": "Citizen",
+  "enterMobileNumber": "Enter mobile number",
+  "enterYourMobileNumber": "Enter 10-digit mobile number",
+  "invalidMobileNumber": "Please enter a valid 10-digit mobile number",
+  "citizenLoginUnavailable": "Citizen login API is not configured yet.",
+  "loginAsAdmin": "Login as Admin",
+  "loginAsCitizen": "Login as Citizen"
 }
