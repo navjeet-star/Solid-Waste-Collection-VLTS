@@ -54,6 +54,7 @@ class _CitizenOtpViewState extends State<CitizenOtpView> {
       for (var i = 0; i < AuthViewModel.otpLength; i++) {
         _controllers[i].text = i < digits.length ? digits[i] : '';
       }
+      controller.otpController.text = _otp;
       final nextIndex = digits.length >= AuthViewModel.otpLength
           ? AuthViewModel.otpLength - 1
           : digits.length;
@@ -64,6 +65,8 @@ class _CitizenOtpViewState extends State<CitizenOtpView> {
       }
       return;
     }
+
+    controller.otpController.text = _otp;
 
     if (value.length == 1) {
       if (index < AuthViewModel.otpLength - 1) {
@@ -77,7 +80,8 @@ class _CitizenOtpViewState extends State<CitizenOtpView> {
   }
 
   void _submit(AuthViewModel controller) {
-    controller.citizenAuthentication(context, otp: _otp);
+    controller.otpController.text = _otp;
+    controller.citizenAuthentication(context);
   }
 
   @override
@@ -109,13 +113,6 @@ class _CitizenOtpViewState extends State<CitizenOtpView> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      IconButton(
-                        onPressed: () => Get.back(),
-                        icon: Icon(
-                          Icons.arrow_back_rounded,
-                          color: colorScheme.onSurface,
-                        ),
-                      ),
                       Container(
                         decoration: BoxDecoration(
                           color: colorScheme.surface,

@@ -28,11 +28,10 @@ class AuthViewModel extends BaseViewModel {
 
   // Citizen login controllers & form key (kept independent of Admin state)
   final mobileController = TextEditingController(text: "9878766540");
+  final otpController = TextEditingController();
+  final nameController = TextEditingController();
   final citizenFormKey = GlobalKey<FormState>();
 
-  // OTP controller & focus node
-  final otpController = TextEditingController();
-  final otpFocusNode = FocusNode();
 
   // Reactive UI States
   final Rx<LoginMode> selectedMode = LoginMode.admin.obs;
@@ -41,14 +40,6 @@ class AuthViewModel extends BaseViewModel {
   final RxString otpText = ''.obs;
   final RxString otpError = ''.obs;
 
-  String get enteredOtp => otpText.value.trim();
-
-  void onOtpChanged(String value) {
-    otpText.value = value;
-    if (otpError.value.isNotEmpty) {
-      otpError.value = '';
-    }
-  }
 
   static String _extractMobileFromArgs(dynamic args) {
     if (args is Map && args['mobile'] is String) {
@@ -175,9 +166,16 @@ class AuthViewModel extends BaseViewModel {
   }
 
   Future<void> citizenAuthentication(
-    BuildContext context, {
-    String? otp,
-  }) async {
+    BuildContext context) async {
+
+    Get.offAllNamed(
+      Routes.signUp,
+      arguments: {
+        'mobile': mobileController.text.trim(),
+        'otp': otpController.text.trim(),
+      },
+    );
+
     if (!(citizenFormKey.currentState?.validate() ?? false)) {
       return;
     }
@@ -193,7 +191,7 @@ class AuthViewModel extends BaseViewModel {
 
       final result = await repository.userAuthentication(
         mobileNo: mobileNo,
-        otp: (otp ?? enteredOtp).trim(),
+        otp: otpController.text.trim(),
       );
 
       result.fold(
@@ -233,8 +231,8 @@ class AuthViewModel extends BaseViewModel {
 
       final result = await repository.userRegistration(
         mobileNo: mobileNo,
-        otp: enteredOtp,
-        name: "",
+        otp: otpController.text.trim(),
+        name: nameController.text.trim(),
       );
 
       result.fold(
@@ -266,7 +264,7 @@ class AuthViewModel extends BaseViewModel {
       passwordController.dispose();
       mobileController.dispose();
       otpController.dispose();
-      otpFocusNode.dispose();
+      nameController.dispose();
     });
     super.onClose();
   }
