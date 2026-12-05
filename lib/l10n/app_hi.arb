@@ -206,5 +206,14 @@
   "invalidMobileNumber": "कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें",
   "citizenLoginUnavailable": "नागरिक लॉगिन API अभी उपलब्ध नहीं है।",
   "loginAsAdmin": "एडमिन के रूप में लॉगिन करें",
-  "loginAsCitizen": "नागरिक के रूप में लॉगिन करें"
+  "loginAsCitizen": "नागरिक के रूप में लॉगिन करें",
+  "otpVerification": "ओटीपी सत्यापन",
+  "otpSubtitle": "+91 {mobile} पर भेजा गया 4 अंकों का ओटीपी दर्ज करें",
+  "verifyOtp": "ओटीपी सत्यापित करें",
+  "resendOtp": "ओटीपी पुनः भेजें",
+  "didntReceiveOtp": "ओटीपी प्राप्त नहीं हुआ?",
+  "enterCompleteOtp": "कृपया 4 अंकों का ओटीपी दर्ज करें।",
+  "invalidOtpError": "अमान्य ओटीपी। कृपया 1234 दर्ज करें।",
+  "otpVerifiedSuccess": "ओटीपी सफलतापूर्वक सत्यापित हो गया।",
+  "otpResentSuccess": "+91 {mobile} पर ओटीपी पुनः भेजा गया"
 }

@@ -198,5 +198,28 @@
   "invalidMobileNumber": "Please enter a valid 10-digit mobile number",
   "citizenLoginUnavailable": "Citizen login API is not configured yet.",
   "loginAsAdmin": "Login as Admin",
-  "loginAsCitizen": "Login as Citizen"
+  "loginAsCitizen": "Login as Citizen",
+  "otpVerification": "OTP Verification",
+  "otpSubtitle": "Enter the 4-digit OTP sent to +91 {mobile}",
+  "@otpSubtitle": {
+    "placeholders": {
+      "mobile": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyOtp": "Verify OTP",
+  "resendOtp": "Resend OTP",
+  "didntReceiveOtp": "Didn't receive the OTP?",
+  "enterCompleteOtp": "Please enter the 4-digit OTP.",
+  "invalidOtpError": "Invalid OTP. Please enter 1234.",
+  "otpVerifiedSuccess": "OTP verified successfully.",
+  "otpResentSuccess": "OTP resent to +91 {mobile}",
+  "@otpResentSuccess": {
+    "placeholders": {
+      "mobile": {
+        "type": "String"
+      }
+    }
+  }
 }

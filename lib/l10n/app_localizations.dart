@@ -1285,6 +1285,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Login as Citizen'**
   String get loginAsCitizen;
+
+  /// No description provided for @otpVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Verification'**
+  String get otpVerification;
+
+  /// No description provided for @otpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 4-digit OTP sent to +91 {mobile}'**
+  String otpSubtitle(String mobile);
+
+  /// No description provided for @verifyOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify OTP'**
+  String get verifyOtp;
+
+  /// No description provided for @resendOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend OTP'**
+  String get resendOtp;
+
+  /// No description provided for @didntReceiveOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t receive the OTP?'**
+  String get didntReceiveOtp;
+
+  /// No description provided for @enterCompleteOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the 4-digit OTP.'**
+  String get enterCompleteOtp;
+
+  /// No description provided for @invalidOtpError.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid OTP. Please enter 1234.'**
+  String get invalidOtpError;
+
+  /// No description provided for @otpVerifiedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP verified successfully.'**
+  String get otpVerifiedSuccess;
+
+  /// No description provided for @otpResentSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP resent to +91 {mobile}'**
+  String otpResentSuccess(String mobile);
 }
 
 class _AppLocalizationsDelegate

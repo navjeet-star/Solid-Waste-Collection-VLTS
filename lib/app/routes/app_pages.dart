@@ -6,6 +6,7 @@ import 'package:vlts_swc/features/splash/views/splash_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/home/modules/ulb_wise_report_screen.dart';
 import '../../features/home/modules/ulb_progress_report_screen.dart';
+import '../../features/otp/views/citizen_otp_view.dart';
 import '../../features/login/views/login_view.dart';
 import '../../features/overview/view/overview_screen.dart';
 import '../../features/signUp/view/signup_screen.dart';
@@ -34,6 +35,11 @@ class AppPages {
       name: Routes.login,
       page: () => const LoginView(),
       transition: Transition.fadeIn,
+    ),
+    GetPage(
+      name: Routes.citizenOtp,
+      page: () => const CitizenOtpView(),
+      transition: Transition.rightToLeft,
     ),
     GetPage(
       name: Routes.signUp,

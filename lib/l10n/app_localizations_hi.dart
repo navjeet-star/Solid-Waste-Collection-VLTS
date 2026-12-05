@@ -609,4 +609,35 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get loginAsCitizen => 'नागरिक के रूप में लॉगिन करें';
+
+  @override
+  String get otpVerification => 'ओटीपी सत्यापन';
+
+  @override
+  String otpSubtitle(String mobile) {
+    return '+91 $mobile पर भेजा गया 4 अंकों का ओटीपी दर्ज करें';
+  }
+
+  @override
+  String get verifyOtp => 'ओटीपी सत्यापित करें';
+
+  @override
+  String get resendOtp => 'ओटीपी पुनः भेजें';
+
+  @override
+  String get didntReceiveOtp => 'ओटीपी प्राप्त नहीं हुआ?';
+
+  @override
+  String get enterCompleteOtp => 'कृपया 4 अंकों का ओटीपी दर्ज करें।';
+
+  @override
+  String get invalidOtpError => 'अमान्य ओटीपी। कृपया 1234 दर्ज करें।';
+
+  @override
+  String get otpVerifiedSuccess => 'ओटीपी सफलतापूर्वक सत्यापित हो गया।';
+
+  @override
+  String otpResentSuccess(String mobile) {
+    return '+91 $mobile पर ओटीपी पुनः भेजा गया';
+  }
 }

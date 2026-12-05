@@ -612,4 +612,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginAsCitizen => 'Login as Citizen';
+
+  @override
+  String get otpVerification => 'OTP Verification';
+
+  @override
+  String otpSubtitle(String mobile) {
+    return 'Enter the 4-digit OTP sent to +91 $mobile';
+  }
+
+  @override
+  String get verifyOtp => 'Verify OTP';
+
+  @override
+  String get resendOtp => 'Resend OTP';
+
+  @override
+  String get didntReceiveOtp => 'Didn\'t receive the OTP?';
+
+  @override
+  String get enterCompleteOtp => 'Please enter the 4-digit OTP.';
+
+  @override
+  String get invalidOtpError => 'Invalid OTP. Please enter 1234.';
+
+  @override
+  String get otpVerifiedSuccess => 'OTP verified successfully.';
+
+  @override
+  String otpResentSuccess(String mobile) {
+    return 'OTP resent to +91 $mobile';
+  }
 }

@@ -11,4 +11,5 @@ abstract class Routes {
   static const ulb_wise_Report = '/ulb_wise_Report';
   static const complaints = '/complaints';
   static const signUp = '/signUp';
+  static const citizenOtp = '/citizen-otp';
 }

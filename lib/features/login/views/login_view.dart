@@ -10,14 +10,14 @@ import '../../../widgets/common_text.dart';
 import '../../../widgets/common_text_field.dart';
 import '../../../widgets/theme_toggle_button.dart';
 import '../../../widgets/user_type_switch.dart';
-import '../viewModels/login_view_model.dart';
+import '../viewModels/auth_view_model.dart';
 
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(LoginViewModel());
+    final controller = Get.put(AuthViewModel());
 
     final strings = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
@@ -266,7 +266,7 @@ class LoginView extends StatelessWidget {
   );
   }
 
-  Widget _buildAdminForm(BuildContext context, LoginViewModel controller) {
+  Widget _buildAdminForm(BuildContext context, AuthViewModel controller) {
     final colorScheme = Theme.of(context).colorScheme;
     final strings = context.l10n;
 
@@ -398,7 +398,7 @@ class LoginView extends StatelessWidget {
 
           Obx(
             () => CommonButton(
-              text: strings.loginAsAdmin,
+              text: strings.login,
               onPressed: controller.isLoading.value ? null : controller.login,
             ),
           ),
@@ -440,7 +440,8 @@ class LoginView extends StatelessWidget {
     );
   }
 
-  Widget _buildCitizenForm(BuildContext context, LoginViewModel controller) {
+  Widget _buildCitizenForm(BuildContext context,
+      AuthViewModel controller) {
     final colorScheme = Theme.of(context).colorScheme;
     final strings = context.l10n;
 
@@ -510,7 +511,7 @@ class LoginView extends StatelessWidget {
 
           Obx(
             () => CommonButton(
-              text: strings.loginAsCitizen,
+              text: strings.login,
               onPressed: controller.isLoading.value
                   ? null
                   : () => controller.loginCitizen(context),

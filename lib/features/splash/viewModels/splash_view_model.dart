@@ -43,12 +43,12 @@ class SplashViewModel extends GetxController {
 
       // Navigate only if ViewModel is still active.
       if (!isClosed) {
-        Get.offAllNamed(destination);
+        Get.toNamed(destination);
       }
     } catch (e) {
       // Fallback to Login if initialization fails.
       if (!isClosed) {
-        Get.offAllNamed(Routes.login);
+        Get.toNamed(Routes.login);
       }
     }
   }
