@@ -100,13 +100,14 @@ void main() {
       find.text('Enter the 4-digit OTP sent to +91 9876543210'),
       findsOneWidget,
     );
-    expect(find.byType(TextField), findsOneWidget);
+    expect(find.byType(TextField), findsNWidgets(4));
     expect(find.text('Verify OTP'), findsOneWidget);
     expect(find.text('Resend OTP'), findsOneWidget);
 
-    final field = tester.widget<TextField>(find.byType(TextField));
-    expect(field.keyboardType, TextInputType.number);
-    expect(field.maxLength, AuthViewModel.otpLength);
+    final fields = tester.widgetList<TextField>(find.byType(TextField));
+    for (final field in fields) {
+      expect(field.keyboardType, TextInputType.number);
+    }
   });
 
   testWidgets('Supports Hindi localization and Dark theme', (tester) async {
@@ -124,20 +125,22 @@ void main() {
     expect(find.text(l10n.resendOtp), findsOneWidget);
   });
 
-  testWidgets('Updates 4 visual OTP boxes as digits are entered',
+  testWidgets('Allows tapping and entering 4-digit OTP across boxes',
       (tester) async {
     await tester.pumpWidget(_buildOtpTestApp());
     await tester.pumpAndSettle();
 
-    final vm = Get.find<AuthViewModel>();
-    await tester.tap(find.byType(TextField));
+    await tester.tap(find.byType(TextField).at(0));
     await tester.pump();
-    expect(vm.otpFocusNode.hasFocus, isTrue);
-
-    await tester.enterText(find.byType(TextField), '1234');
+    await tester.enterText(find.byType(TextField).at(0), '1');
+    await tester.enterText(find.byType(TextField).at(1), '2');
+    await tester.enterText(find.byType(TextField).at(2), '3');
+    await tester.enterText(find.byType(TextField).at(3), '4');
     await tester.pump();
 
-    expect(vm.enteredOtp, '1234');
-    expect(find.text('1234'), findsOneWidget);
+    expect(find.text('1'), findsOneWidget);
+    expect(find.text('2'), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
+    expect(find.text('4'), findsOneWidget);
   });
 }

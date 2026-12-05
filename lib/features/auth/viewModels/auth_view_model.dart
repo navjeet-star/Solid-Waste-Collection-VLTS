@@ -14,15 +14,13 @@ class AuthViewModel extends BaseViewModel {
   static const int otpLength = 4;
 
   final AuthRepository repository;
-  final String mobileNumber;
 
   AuthViewModel({AuthRepository? repository, String? mobileNumber})
     : repository =
           repository ??
           (Get.isRegistered<AuthRepository>()
               ? Get.find<AuthRepository>()
-              : AuthRepositoryImpl()),
-      mobileNumber = mobileNumber ?? _extractMobileFromArgs(Get.arguments);
+              : AuthRepositoryImpl());
 
   final emailController = TextEditingController(text: 'super-admin');
   final passwordController = TextEditingController(text: 'Nic@2025');
@@ -176,7 +174,10 @@ class AuthViewModel extends BaseViewModel {
     }
   }
 
-  Future<void> citizenAuthentication(BuildContext context) async {
+  Future<void> citizenAuthentication(
+    BuildContext context, {
+    String? otp,
+  }) async {
     if (!(citizenFormKey.currentState?.validate() ?? false)) {
       return;
     }
@@ -192,7 +193,7 @@ class AuthViewModel extends BaseViewModel {
 
       final result = await repository.userAuthentication(
         mobileNo: mobileNo,
-        otp: enteredOtp,
+        otp: (otp ?? enteredOtp).trim(),
       );
 
       result.fold(
@@ -260,11 +261,13 @@ class AuthViewModel extends BaseViewModel {
 
   @override
   void onClose() {
-    emailController.dispose();
-    passwordController.dispose();
-    mobileController.dispose();
-    otpController.dispose();
-    otpFocusNode.dispose();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      emailController.dispose();
+      passwordController.dispose();
+      mobileController.dispose();
+      otpController.dispose();
+      otpFocusNode.dispose();
+    });
     super.onClose();
   }
 }
