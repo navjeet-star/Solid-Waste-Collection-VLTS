@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:vlts_swc/features/login/viewModels/auth_view_model.dart';
+import 'package:vlts_swc/features/auth/viewModels/auth_view_model.dart';
 import '../../../core/app_locale.dart';
 import '../../../widgets/LanguageSelector.dart';
 import '../../../widgets/common_button.dart';

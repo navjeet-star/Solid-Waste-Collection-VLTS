@@ -1,9 +1,10 @@
 import 'package:get/get.dart';
 import 'package:vlts_swc/core/network/api_client.dart';
+import 'package:vlts_swc/features/auth/repositories/AuthRepositoryImpl.dart';
+import 'package:vlts_swc/features/auth/repositories/auth_repository.dart';
 import 'package:vlts_swc/features/home/repositories/HomeRepositoryImpl.dart';
 import 'package:vlts_swc/features/home/repositories/home_repository.dart';
-import 'package:vlts_swc/features/login/repositories/AuthRepositoryImpl.dart';
-import 'package:vlts_swc/features/login/repositories/auth_repository.dart';
+
 
 class InitialBinding extends Bindings {
   @override

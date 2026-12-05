@@ -7,7 +7,7 @@ import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/errors/failure.dart';
 import 'package:vlts_swc/features/login/repositories/auth_repository.dart';
 import 'package:vlts_swc/features/login/viewModels/auth_view_model.dart';
-import 'package:vlts_swc/features/otp/views/citizen_otp_view.dart';
+import 'package:vlts_swc/features/auth/views/citizen_otp_view.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
 import 'package:vlts_swc/models/LoginModel.dart';
 

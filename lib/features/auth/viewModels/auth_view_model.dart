@@ -4,7 +4,7 @@ import 'package:vlts_swc/app/routes/app_pages.dart';
 import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
-import 'package:vlts_swc/features/login/repositories/AuthRepositoryImpl.dart';
+import 'package:vlts_swc/features/auth/repositories/AuthRepositoryImpl.dart';
 import '../repositories/auth_repository.dart';
 
 enum LoginMode { admin, citizen }
