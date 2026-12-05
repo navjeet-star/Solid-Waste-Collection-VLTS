@@ -5,10 +5,10 @@ import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/features/auth/repositories/AuthRepositoryImpl.dart';
+
 import '../repositories/auth_repository.dart';
 
 enum LoginMode { admin, citizen }
-
 
 class AuthViewModel extends BaseViewModel {
   static const int otpLength = 4;
@@ -17,62 +17,38 @@ class AuthViewModel extends BaseViewModel {
   final String mobileNumber;
 
   AuthViewModel({AuthRepository? repository, String? mobileNumber})
-      : repository = repository ??
-            (Get.isRegistered<AuthRepository>()
-                ? Get.find<AuthRepository>()
-                : AuthRepositoryImpl()),
-        mobileNumber = mobileNumber ?? _extractMobileFromArgs(Get.arguments);
+    : repository =
+          repository ??
+          (Get.isRegistered<AuthRepository>()
+              ? Get.find<AuthRepository>()
+              : AuthRepositoryImpl()),
+      mobileNumber = mobileNumber ?? _extractMobileFromArgs(Get.arguments);
 
   final emailController = TextEditingController(text: 'super-admin');
   final passwordController = TextEditingController(text: 'Nic@2025');
   final formKey = GlobalKey<FormState>();
 
   // Citizen login controllers & form key (kept independent of Admin state)
-  final mobileController = TextEditingController();
+  final mobileController = TextEditingController(text: "9878766540");
   final citizenFormKey = GlobalKey<FormState>();
 
-  // OTP controllers & focus nodes
-  final List<TextEditingController> otpControllers =
-      List.generate(otpLength, (_) => TextEditingController());
-  final List<FocusNode> focusNodes =
-      List.generate(otpLength, (_) => FocusNode());
+  // OTP controller & focus node
+  final otpController = TextEditingController();
+  final otpFocusNode = FocusNode();
 
   // Reactive UI States
   final Rx<LoginMode> selectedMode = LoginMode.admin.obs;
   final RxBool isPasswordHidden = true.obs;
   final RxBool rememberMe = true.obs;
+  final RxString otpText = ''.obs;
   final RxString otpError = ''.obs;
 
-  String get enteredOtp => otpControllers.map((c) => c.text.trim()).join();
+  String get enteredOtp => otpText.value.trim();
 
-  void onOtpDigitChanged(int index, String value) {
+  void onOtpChanged(String value) {
+    otpText.value = value;
     if (otpError.value.isNotEmpty) {
       otpError.value = '';
-    }
-
-    if (value.length > 1) {
-      final digits = value.replaceAll(RegExp(r'\D'), '');
-      for (var i = 0; i < otpLength; i++) {
-        otpControllers[i].text = i < digits.length ? digits[i] : '';
-      }
-      final nextIndex =
-          digits.length >= otpLength ? otpLength - 1 : digits.length;
-      if (digits.length >= otpLength) {
-        focusNodes[nextIndex].unfocus();
-      } else {
-        focusNodes[nextIndex].requestFocus();
-      }
-      return;
-    }
-
-    if (value.length == 1) {
-      if (index < otpLength - 1) {
-        focusNodes[index + 1].requestFocus();
-      } else {
-        focusNodes[index].unfocus();
-      }
-    } else if (value.isEmpty && index > 0) {
-      focusNodes[index - 1].requestFocus();
     }
   }
 
@@ -154,6 +130,12 @@ class AuthViewModel extends BaseViewModel {
 
   /// Navigates to local OTP verification after Citizen mobile validation.
   Future<void> loginCitizen(BuildContext context) async {
+
+    Get.offAllNamed(
+      Routes.citizenOtp,
+      arguments: {'mobile': mobileController.text.trim()},
+    );
+
     if (!(citizenFormKey.currentState?.validate() ?? false)) {
       return;
     }
@@ -173,13 +155,16 @@ class AuthViewModel extends BaseViewModel {
       );
 
       result.fold(
-            (failure) {
+        (failure) {
           setError(failure.message);
         },
-            (userData) async {
+        (userData) async {
           setSuccess();
-           debugPrint('INFO: getOTP Response: ${userData.toJson()}');
-          Get.offAllNamed(Routes.citizenOtp);
+          debugPrint('INFO: getOTP Response: ${userData.toJson()}');
+          Get.offAllNamed(
+            Routes.citizenOtp,
+            arguments: {'mobile': mobileController.text.trim()},
+          );
         },
       );
     } catch (e) {
@@ -191,9 +176,7 @@ class AuthViewModel extends BaseViewModel {
     }
   }
 
-
-  Future<void> citizenAuthentication
-      (BuildContext context) async {
+  Future<void> citizenAuthentication(BuildContext context) async {
     if (!(citizenFormKey.currentState?.validate() ?? false)) {
       return;
     }
@@ -213,12 +196,14 @@ class AuthViewModel extends BaseViewModel {
       );
 
       result.fold(
-            (failure) {
+        (failure) {
           setError(failure.message);
         },
-            (userData) async {
+        (userData) async {
           setSuccess();
-          debugPrint('INFO: citizenAuthentication Response: ${userData.toJson()}');
+          debugPrint(
+            'INFO: citizenAuthentication Response: ${userData.toJson()}',
+          );
           Get.offAllNamed(Routes.signUp);
         },
       );
@@ -231,10 +216,7 @@ class AuthViewModel extends BaseViewModel {
     }
   }
 
-
-
-  Future<void> userRegistration
-      (BuildContext context) async {
+  Future<void> userRegistration(BuildContext context) async {
     if (!(citizenFormKey.currentState?.validate() ?? false)) {
       return;
     }
@@ -251,14 +233,14 @@ class AuthViewModel extends BaseViewModel {
       final result = await repository.userRegistration(
         mobileNo: mobileNo,
         otp: enteredOtp,
-        name: ""
+        name: "",
       );
 
       result.fold(
-            (failure) {
+        (failure) {
           setError(failure.message);
         },
-            (userData) async {
+        (userData) async {
           setSuccess();
           debugPrint('INFO: userRegistration Response: ${userData.toJson()}');
           await SharedPrefsService.saveLoginResponse(userData);
@@ -281,12 +263,8 @@ class AuthViewModel extends BaseViewModel {
     emailController.dispose();
     passwordController.dispose();
     mobileController.dispose();
-    for (final controller in otpControllers) {
-      controller.dispose();
-    }
-    for (final node in focusNodes) {
-      node.dispose();
-    }
+    otpController.dispose();
+    otpFocusNode.dispose();
     super.onClose();
   }
 }

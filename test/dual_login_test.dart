@@ -5,9 +5,9 @@ import 'package:get/get.dart';
 import 'package:vlts_swc/app/routes/app_pages.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/errors/failure.dart';
-import 'package:vlts_swc/features/login/repositories/auth_repository.dart';
-import 'package:vlts_swc/features/login/viewModels/auth_view_model.dart';
-import 'package:vlts_swc/features/login/views/login_view.dart';
+import 'package:vlts_swc/features/auth/repositories/auth_repository.dart';
+import 'package:vlts_swc/features/auth/viewModels/auth_view_model.dart';
+import 'package:vlts_swc/features/auth/views/login_view.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
 import 'package:vlts_swc/models/LoginModel.dart';
 
@@ -142,6 +142,8 @@ void main() {
     expect(find.text('+91 '), findsOneWidget);
 
     // Empty submission (matches both hintText and validator errorText)
+    await tester.enterText(find.byType(TextFormField).last, '');
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Login'));
     await tester.tap(find.text('Login'));
     await tester.pumpAndSettle();

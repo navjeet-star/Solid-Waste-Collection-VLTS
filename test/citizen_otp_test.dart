@@ -5,8 +5,8 @@ import 'package:get/get.dart';
 import 'package:vlts_swc/app/routes/app_pages.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/errors/failure.dart';
-import 'package:vlts_swc/features/login/repositories/auth_repository.dart';
-import 'package:vlts_swc/features/login/viewModels/auth_view_model.dart';
+import 'package:vlts_swc/features/auth/repositories/auth_repository.dart';
+import 'package:vlts_swc/features/auth/viewModels/auth_view_model.dart';
 import 'package:vlts_swc/features/auth/views/citizen_otp_view.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
 import 'package:vlts_swc/models/LoginModel.dart';
@@ -90,7 +90,7 @@ void main() {
     Get.reset();
   });
 
-  testWidgets('Renders 4 OTP fields with numeric keyboard and action buttons',
+  testWidgets('Renders OTP input with numeric keyboard and action buttons',
       (tester) async {
     await tester.pumpWidget(_buildOtpTestApp());
     await tester.pumpAndSettle();
@@ -100,14 +100,13 @@ void main() {
       find.text('Enter the 4-digit OTP sent to +91 9876543210'),
       findsOneWidget,
     );
-    expect(find.byType(TextField), findsNWidgets(4));
+    expect(find.byType(TextField), findsOneWidget);
     expect(find.text('Verify OTP'), findsOneWidget);
     expect(find.text('Resend OTP'), findsOneWidget);
 
-    final fields = tester.widgetList<TextField>(find.byType(TextField));
-    for (final field in fields) {
-      expect(field.keyboardType, TextInputType.number);
-    }
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.keyboardType, TextInputType.number);
+    expect(field.maxLength, AuthViewModel.otpLength);
   });
 
   testWidgets('Supports Hindi localization and Dark theme', (tester) async {
@@ -125,25 +124,20 @@ void main() {
     expect(find.text(l10n.resendOtp), findsOneWidget);
   });
 
-  testWidgets('Moves focus automatically across 4 OTP fields', (tester) async {
+  testWidgets('Updates 4 visual OTP boxes as digits are entered',
+      (tester) async {
     await tester.pumpWidget(_buildOtpTestApp());
     await tester.pumpAndSettle();
 
     final vm = Get.find<AuthViewModel>();
-    await tester.tap(find.byType(TextField).at(0));
+    await tester.tap(find.byType(TextField));
     await tester.pump();
-    expect(vm.focusNodes[0].hasFocus, isTrue);
+    expect(vm.otpFocusNode.hasFocus, isTrue);
 
-    await tester.enterText(find.byType(TextField).at(0), '1');
+    await tester.enterText(find.byType(TextField), '1234');
     await tester.pump();
-    expect(vm.focusNodes[1].hasFocus, isTrue);
 
-    await tester.enterText(find.byType(TextField).at(1), '2');
-    await tester.pump();
-    expect(vm.focusNodes[2].hasFocus, isTrue);
-
-    await tester.enterText(find.byType(TextField).at(2), '3');
-    await tester.pump();
-    expect(vm.focusNodes[3].hasFocus, isTrue);
+    expect(vm.enteredOtp, '1234');
+    expect(find.text('1234'), findsOneWidget);
   });
 }

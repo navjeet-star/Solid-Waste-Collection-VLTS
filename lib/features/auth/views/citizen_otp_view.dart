@@ -23,7 +23,7 @@ class CitizenOtpView extends StatelessWidget {
       backgroundColor: colorScheme.surface,
       body: SafeArea(
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: Center(
             child: Column(
               children: [
@@ -63,8 +63,8 @@ class CitizenOtpView extends StatelessWidget {
                 const SizedBox(height: 28),
                 Center(
                   child: Container(
-                    width: 72,
-                    height: 72,
+                    width: 80,
+                    height: 80,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: colorScheme.primary.withValues(alpha: 0.12),
@@ -72,7 +72,7 @@ class CitizenOtpView extends StatelessWidget {
                     child: Icon(
                       Icons.sms_outlined,
                       color: colorScheme.primary,
-                      size: 34,
+                      size: 35,
                     ),
                   ),
                 ),
@@ -108,66 +108,52 @@ class CitizenOtpView extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: List.generate(
-                          AuthViewModel.otpLength,
-                          (index) => Flexible(
-                            child: Padding(
-                              padding: EdgeInsets.only(
-                                right: 10
-                              ),
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 64,
-                                ),
-                                child: TextField(
-                                  controller:
-                                      controller.otpControllers[index],
-                                  focusNode: controller.focusNodes[index],
-                                  keyboardType: TextInputType.number,
-                                  textInputAction: index ==
-                                      AuthViewModel.otpLength - 1
-                                      ? TextInputAction.done
-                                      : TextInputAction.next,
-                                  textAlign: TextAlign.center,
-                                  maxLength: 1,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                  ],
-                                  onChanged: (value) => controller
-                                      .onOtpDigitChanged(index, value),
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w700,
-                                    color: colorScheme.onSurface,
-                                  ),
-                                  decoration: InputDecoration(
-                                    counterText: '',
-                                    filled: true,
-                                    fillColor: colorScheme.surface,
-                                    contentPadding:
-                                        const EdgeInsets.symmetric(
-                                      vertical: 14,
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(14),
-                                      borderSide: BorderSide(
-                                        color: colorScheme.outline
-                                            .withValues(alpha: 0.5),
-                                        width: 1.2,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(14),
-                                      borderSide: BorderSide(
-                                        color: colorScheme.primary,
-                                        width: 2,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
+                      TextField(
+                        controller: controller.otpController,
+                        focusNode: controller.otpFocusNode,
+                        keyboardType: TextInputType.number,
+                        textInputAction: TextInputAction.done,
+                        textAlign: TextAlign.center,
+                        maxLength: AuthViewModel.otpLength,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        onChanged: controller.onOtpChanged,
+                        onSubmitted: (_) =>
+                            controller.citizenAuthentication(context),
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 20,
+                          color: colorScheme.onSurface,
+                        ),
+                        decoration: InputDecoration(
+                          counterText: '',
+                          hintText: '••••',
+                          hintStyle: TextStyle(
+                            fontSize: 24,
+                            letterSpacing: 20,
+                            color: colorScheme.onSurfaceVariant
+                                .withValues(alpha: 0.45),
+                          ),
+                          filled: true,
+                          fillColor: colorScheme.surface,
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 16,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            borderSide: BorderSide(
+                              color: colorScheme.outline.withValues(alpha: 0.5),
+                              width: 1.2,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            borderSide: BorderSide(
+                              color: colorScheme.primary,
+                              width: 2,
                             ),
                           ),
                         ),
