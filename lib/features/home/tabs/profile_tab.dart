@@ -5,14 +5,14 @@ import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/core/theme/app_theme_mode.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
 import 'package:vlts_swc/features/home/tabs/profile_info_tile.dart';
-import 'package:vlts_swc/models/ProfileDetail.dart';
+import 'package:vlts_swc/models/ProfileModel.dart';
 import 'package:vlts_swc/widgets/LanguageSelector.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/theme_toggle_button.dart';
 
 
 class ProfileTab extends StatefulWidget {
-  final ProfileDetail? user;
+  final ProfileModel? user;
   final VoidCallback? onMenuTap;
 
   const ProfileTab({
@@ -26,20 +26,20 @@ class ProfileTab extends StatefulWidget {
 }
 
 class _ProfileTabState extends State<ProfileTab> {
-  ProfileDetail? _profile;
+  ProfileModel? _profile;
 
   /// Default fallback dummy profile when no session is stored
-  static final ProfileDetail _defaultDummyProfile = ProfileDetail(
+  static final ProfileModel _defaultDummyProfile = ProfileModel(
     name: 'Rajesh Kumar Sharma',
     mobileNo: '+91 98765 43210',
     designation: 'Senior Sanitation Officer',
     roleName: 'Operations Administrator',
-    emailID: 'rajesh.sharma@swc.gov.in',
+    emailId: 'rajesh.sharma@swc.gov.in',
     userLevel: 'State Level (Level 1)',
     district: 'Dehradun',
     ulb: 'Dehradun Municipal Corporation',
     ward: 'Ward 07',
-    employeeID: 'EMP-SWC-8921',
+    employeeId: 'EMP-SWC-8921',
   );
 
   @override
@@ -91,7 +91,7 @@ class _ProfileTabState extends State<ProfileTab> {
     final designation = profile.designation ?? _defaultDummyProfile.designation!;
     final mobileNo = profile.mobileNo ?? _defaultDummyProfile.mobileNo!;
     final roleName = profile.roleName ?? _defaultDummyProfile.roleName!;
-    final emailId = profile.emailID ?? _defaultDummyProfile.emailID!;
+    final emailId = profile.emailId ?? _defaultDummyProfile.emailId!;
     final userLevel = profile.userLevel ?? _defaultDummyProfile.userLevel!;
 
     return SafeArea(

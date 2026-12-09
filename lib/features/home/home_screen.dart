@@ -8,7 +8,7 @@ import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/modules/ulb_wise_report_screen.dart';
 import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
 import 'package:vlts_swc/models/ModuleModel.dart';
-import 'package:vlts_swc/models/ProfileDetail.dart';
+import 'package:vlts_swc/models/ProfileModel.dart';
 import 'package:vlts_swc/models/UlbModel.dart';
 import 'package:vlts_swc/features/home/hero_header_content.dart';
 import 'package:vlts_swc/features/home/items/dashboard_card_item.dart';
@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool isFirstLaunch = false;
   bool isLoggedIn = false;
   int _currentIndex = 0;
-  ProfileDetail? _userProfile;
+  ProfileModel? _userProfile;
 
   @override
   void initState() {

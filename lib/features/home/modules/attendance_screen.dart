@@ -75,7 +75,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     return records.where((item) {
       // 1. Search Query filter
       if (_searchQuery.isNotEmpty) {
-        final matchesQuery = item.ulbName.toLowerCase().contains(_searchQuery.toLowerCase());
+        final matchesQuery = item.get_ulb_name.toLowerCase().contains(_searchQuery.toLowerCase());
         if (!matchesQuery) return false;
       }
       return true;

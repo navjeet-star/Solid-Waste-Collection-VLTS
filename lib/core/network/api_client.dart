@@ -119,8 +119,8 @@ class ApiClient {
           responseHeader: false,
           responseBody: true,
           error: true,
-          compact: true,
-          maxWidth: 90,
+          compact: false,
+          maxWidth: 500,
         ),
       );
     }
@@ -181,7 +181,7 @@ class ApiClient {
       final encryptionHelper = AESENCRYPTION();
 
       final encryptedMobileNo = encryptionHelper.aesEncryption(plainText:  profile?.mobileNo??'',);
-      final encryptedLoginId= encryptionHelper.aesEncryption(plainText:  profile?.loginID??'',);
+      final encryptedLoginId= encryptionHelper.aesEncryption(plainText:  profile?.loginId??'',);
 
       final encryptedRefreshToken = encryptionHelper.aesEncryption(plainText: currentRefreshToken,);
       final encryptedFlag = encryptionHelper.aesEncryption(plainText: "A");

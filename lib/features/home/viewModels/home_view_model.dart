@@ -40,13 +40,13 @@ class HomeViewModel extends BaseViewModel {
       final encryptionHelper = AESENCRYPTION();
 
       final encryptedLoginId = encryptionHelper.aesEncryption(
-        plainText: profile?.loginID ?? '',
+        plainText: profile?.loginId ?? '',
       );
       final encryptedUlbId = encryptionHelper.aesEncryption(
-        plainText: profile?.ulbid ??'',
+        plainText: profile?.ulbId ??'',
       );
       final encryptedRoleId = encryptionHelper.aesEncryption(
-        plainText: profile?.roleID ??'',
+        plainText: profile?.roleId ??'',
       );
 
       final requestBody = {
@@ -94,7 +94,7 @@ class HomeViewModel extends BaseViewModel {
       final profile = await SharedPrefsService.getProfile();
       final encryptionHelper = AESENCRYPTION();
 
-      final encryptedLoginId = encryptionHelper.aesEncryption(plainText:  profile?.loginID??'',);
+      final encryptedLoginId = encryptionHelper.aesEncryption(plainText:  profile?.loginId??'',);
       final encryptedUlbID = encryptionHelper.aesEncryption(plainText: ulbId?? '');
 
       // Encrypt AttendanceDate in yyyy/MM/dd format if date is provided; otherwise pass empty string
@@ -143,7 +143,7 @@ class HomeViewModel extends BaseViewModel {
       final profile = await SharedPrefsService.getProfile();
       final encryptionHelper = AESENCRYPTION();
 
-      final encryptedLoginId = encryptionHelper.aesEncryption(plainText:  profile?.loginID??'',);
+      final encryptedLoginId = encryptionHelper.aesEncryption(plainText:  profile?.loginId??'',);
       final requestBody = {
         "LoginID": encryptedLoginId,
       };

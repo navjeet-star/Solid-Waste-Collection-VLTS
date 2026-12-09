@@ -3,12 +3,12 @@ import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
-import 'package:vlts_swc/models/ProfileDetail.dart';
+import 'package:vlts_swc/models/ProfileModel.dart';
 import 'package:vlts_swc/widgets/LanguageSelector.dart';
 import 'package:vlts_swc/widgets/theme_toggle_button.dart';
 
 class SideMenu extends StatefulWidget {
-  final ProfileDetail? user;
+  final ProfileModel? user;
 
   const SideMenu({super.key, this.user});
 
@@ -17,7 +17,7 @@ class SideMenu extends StatefulWidget {
 }
 
 class _SideMenuState extends State<SideMenu> {
-  ProfileDetail? _profile;
+  ProfileModel? _profile;
 
   @override
   void initState() {
@@ -64,8 +64,8 @@ class _SideMenuState extends State<SideMenu> {
         : (profile?.roleName?.trim().isNotEmpty == true
             ? profile!.roleName!
             : strings.profileRole);
-    final email = profile?.emailID?.trim().isNotEmpty == true
-        ? profile!.emailID!
+    final email = profile?.emailId?.trim().isNotEmpty == true
+        ? profile!.emailId!
         : (profile?.mobileNo?.trim().isNotEmpty == true
             ? profile!.mobileNo!
             : 'admin@swc.gov.in');

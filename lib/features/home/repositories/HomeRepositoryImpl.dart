@@ -40,7 +40,7 @@ class HomeRepositoryImpl implements HomeRepository {
         (data) => (data is List)
             ? data.map((e) => AttendanceStatusList.fromJson(e)).toList()
             : <AttendanceStatusList>[],
-        dataKey: 'AttendanceStatusList',
+        dataKey: 'attendance_status_list',
       ),
     );
   }

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
-import 'package:vlts_swc/models/ProfileDetail.dart';
+import 'package:vlts_swc/models/ProfileModel.dart';
 
 /// Rich Hero Header with solid waste management background image,
 /// semi-transparent black overlay, app title, and 3-metric card
 class HeroHeaderContent extends StatelessWidget {
   final VoidCallback onProfileTap;
   final VoidCallback onNotificationTap;
-  final ProfileDetail? user;
+  final ProfileModel? user;
   final String? userInitials;
 
   const HeroHeaderContent({

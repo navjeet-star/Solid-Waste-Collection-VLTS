@@ -5,121 +5,121 @@ AttendanceStatusList attendanceStatusListFromJson(String str) => AttendanceStatu
 String attendanceStatusListToJson(AttendanceStatusList data) => json.encode(data.toJson());
 class AttendanceStatusList {
   AttendanceStatusList({
-      String? ulbid, 
-      String? uLBName, 
-      String? totalEmployee, 
-      String? presentCount, 
-      String? absentCount, 
-      String? leaveCount, 
-      String? notMarkedCount, 
-      String? presentPercentage, 
-      String? absentPercentage, 
-      String? leavePercentage, 
-      String? notMarkedPercentage, 
-      String? uLBTypeName,}){
-    _ulbid = ulbid;
-    _uLBName = uLBName;
-    _totalEmployee = totalEmployee;
-    _presentCount = presentCount;
-    _absentCount = absentCount;
-    _leaveCount = leaveCount;
-    _notMarkedCount = notMarkedCount;
-    _presentPercentage = presentPercentage;
-    _absentPercentage = absentPercentage;
-    _leavePercentage = leavePercentage;
-    _notMarkedPercentage = notMarkedPercentage;
-    _uLBTypeName = uLBTypeName;
+      String? ulb_id, 
+      String? ulb_name, 
+      String? total_employee, 
+      String? present_count, 
+      String? absent_count, 
+      String? leave_count, 
+      String? not_marked_count, 
+      String? present_percentage, 
+      String? absent_percentage, 
+      String? leave_percentage, 
+      String? not_marked_percentage, 
+      String? ulb_type_name,}){
+    _ulb_id = ulb_id;
+    _ulb_name = ulb_name;
+    _total_employee = total_employee;
+    _present_count = present_count;
+    _absent_count = absent_count;
+    _leave_count = leave_count;
+    _not_marked_count = not_marked_count;
+    _present_percentage = present_percentage;
+    _absent_percentage = absent_percentage;
+    _leave_percentage = leave_percentage;
+    _not_marked_percentage = not_marked_percentage;
+    _ulb_type_name = ulb_type_name;
 }
 
   AttendanceStatusList.fromJson(dynamic json) {
-    _ulbid = json['ULBID'];
-    _uLBName = json['ULBName'];
-    _totalEmployee = json['TotalEmployee'];
-    _presentCount = json['PresentCount'];
-    _absentCount = json['AbsentCount'];
-    _leaveCount = json['LeaveCount'];
-    _notMarkedCount = json['NotMarkedCount'];
-    _presentPercentage = json['PresentPercentage'];
-    _absentPercentage = json['AbsentPercentage'];
-    _leavePercentage = json['LeavePercentage'];
-    _notMarkedPercentage = json['NotMarkedPercentage'];
-    _uLBTypeName = json['ULBTypeName'];
+    _ulb_id = json['ulb_id'];
+    _ulb_name = json['ulb_name'];
+    _total_employee = json['total_employee'];
+    _present_count = json['present_count'];
+    _absent_count = json['absent_count'];
+    _leave_count = json['leave_count'];
+    _not_marked_count = json['not_marked_count'];
+    _present_percentage = json['present_percentage'];
+    _absent_percentage = json['absent_percentage'];
+    _leave_percentage = json['leave_percentage'];
+    _not_marked_percentage = json['not_marked_percentage'];
+    _ulb_type_name = json['ulb_type_name'];
   }
-  String? _ulbid;
-  String? _uLBName;
-  String? _totalEmployee;
-  String? _presentCount;
-  String? _absentCount;
-  String? _leaveCount;
-  String? _notMarkedCount;
-  String? _presentPercentage;
-  String? _absentPercentage;
-  String? _leavePercentage;
-  String? _notMarkedPercentage;
-  String? _uLBTypeName;
-AttendanceStatusList copyWith({  String? ulbid,
-  String? uLBName,
-  String? totalEmployee,
-  String? presentCount,
-  String? absentCount,
-  String? leaveCount,
-  String? notMarkedCount,
-  String? presentPercentage,
-  String? absentPercentage,
-  String? leavePercentage,
-  String? notMarkedPercentage,
-  String? uLBTypeName,
-}) => AttendanceStatusList(  ulbid: ulbid ?? _ulbid,
-  uLBName: uLBName ?? _uLBName,
-  totalEmployee: totalEmployee ?? _totalEmployee,
-  presentCount: presentCount ?? _presentCount,
-  absentCount: absentCount ?? _absentCount,
-  leaveCount: leaveCount ?? _leaveCount,
-  notMarkedCount: notMarkedCount ?? _notMarkedCount,
-  presentPercentage: presentPercentage ?? _presentPercentage,
-  absentPercentage: absentPercentage ?? _absentPercentage,
-  leavePercentage: leavePercentage ?? _leavePercentage,
-  notMarkedPercentage: notMarkedPercentage ?? _notMarkedPercentage,
-  uLBTypeName: uLBTypeName ?? _uLBTypeName,
+  String? _ulb_id;
+  String? _ulb_name;
+  String? _total_employee;
+  String? _present_count;
+  String? _absent_count;
+  String? _leave_count;
+  String? _not_marked_count;
+  String? _present_percentage;
+  String? _absent_percentage;
+  String? _leave_percentage;
+  String? _not_marked_percentage;
+  String? _ulb_type_name;
+AttendanceStatusList copyWith({  String? ulb_id,
+  String? ulb_name,
+  String? total_employee,
+  String? present_count,
+  String? absent_count,
+  String? leave_count,
+  String? not_marked_count,
+  String? present_percentage,
+  String? absent_percentage,
+  String? leave_percentage,
+  String? not_marked_percentage,
+  String? ulb_type_name,
+}) => AttendanceStatusList(  ulb_id: ulb_id ?? _ulb_id,
+  ulb_name: ulb_name ?? _ulb_name,
+  total_employee: total_employee ?? _total_employee,
+  present_count: present_count ?? _present_count,
+  absent_count: absent_count ?? _absent_count,
+  leave_count: leave_count ?? _leave_count,
+  not_marked_count: not_marked_count ?? _not_marked_count,
+  present_percentage: present_percentage ?? _present_percentage,
+  absent_percentage: absent_percentage ?? _absent_percentage,
+  leave_percentage: leave_percentage ?? _leave_percentage,
+  not_marked_percentage: not_marked_percentage ?? _not_marked_percentage,
+  ulb_type_name: ulb_type_name ?? _ulb_type_name,
 );
-  String? get ulbid => _ulbid;
-  String? get uLBName => _uLBName;
-  String? get totalEmployee => _totalEmployee;
-  String? get presentCount => _presentCount;
-  String? get absentCount => _absentCount;
-  String? get leaveCount => _leaveCount;
-  String? get notMarkedCount => _notMarkedCount;
-  String? get presentPercentage => _presentPercentage;
-  String? get absentPercentage => _absentPercentage;
-  String? get leavePercentage => _leavePercentage;
-  String? get notMarkedPercentage => _notMarkedPercentage;
-  String? get uLBTypeName => _uLBTypeName;
+  String? get ulb_id => _ulb_id;
+  String? get ulb_name => _ulb_name;
+  String? get total_employee => _total_employee;
+  String? get present_count => _present_count;
+  String? get absent_count => _absent_count;
+  String? get leave_count => _leave_count;
+  String? get not_marked_count => _not_marked_count;
+  String? get present_percentage => _present_percentage;
+  String? get absent_percentage => _absent_percentage;
+  String? get leave_percentage => _leave_percentage;
+  String? get not_marked_percentage => _not_marked_percentage;
+  String? get ulb_type_name => _ulb_type_name;
 
   // Convenient typed helpers for UI and filters
   int get totalStaff =>
-      int.tryParse(_totalEmployee ?? '') ??
+      int.tryParse(_total_employee ?? '') ??
       (present + absent + leave + notMarked);
-  int get present => int.tryParse(_presentCount ?? '') ?? 0;
-  int get absent => int.tryParse(_absentCount ?? '') ?? 0;
-  int get leave => int.tryParse(_leaveCount ?? '') ?? 0;
-  int get notMarked => int.tryParse(_notMarkedCount ?? '') ?? 0;
-  String get ulbName => _uLBName ?? '';
-  String get ulbTypeName => _uLBTypeName ?? '';
+  int get present => int.tryParse(_present_count ?? '') ?? 0;
+  int get absent => int.tryParse(_absent_count ?? '') ?? 0;
+  int get leave => int.tryParse(_leave_count ?? '') ?? 0;
+  int get notMarked => int.tryParse(_not_marked_count ?? '') ?? 0;
+  String get get_ulb_name => _ulb_name ?? '';
+  String get get_ulb_type=> _ulb_type_name ?? '';
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['ULBID'] = _ulbid;
-    map['ULBName'] = _uLBName;
-    map['TotalEmployee'] = _totalEmployee;
-    map['PresentCount'] = _presentCount;
-    map['AbsentCount'] = _absentCount;
-    map['LeaveCount'] = _leaveCount;
-    map['NotMarkedCount'] = _notMarkedCount;
-    map['PresentPercentage'] = _presentPercentage;
-    map['AbsentPercentage'] = _absentPercentage;
-    map['LeavePercentage'] = _leavePercentage;
-    map['NotMarkedPercentage'] = _notMarkedPercentage;
-    map['ULBTypeName'] = _uLBTypeName;
+    map['ulb_id'] = _ulb_id;
+    map['ulb_name'] = _ulb_name;
+    map['total_employee'] = _total_employee;
+    map['present_count'] = _present_count;
+    map['absent_count'] = _absent_count;
+    map['leave_count'] = _leave_count;
+    map['not_marked_count'] = _not_marked_count;
+    map['present_percentage'] = _present_percentage;
+    map['absent_percentage'] = _absent_percentage;
+    map['leave_percentage'] = _leave_percentage;
+    map['not_marked_percentage'] = _not_marked_percentage;
+    map['ulb_type_name'] = _ulb_type_name;
     return map;
   }
 
@@ -127,12 +127,12 @@ AttendanceStatusList copyWith({  String? ulbid,
   factory AttendanceStatusList.dummyData(dynamic data) {
     if (data == null) {
       return AttendanceStatusList(
-        uLBName: '',
-        totalEmployee: '0',
-        presentCount: '0',
-        absentCount: '0',
-        leaveCount: '0',
-        notMarkedCount: '0',
+        ulb_name: '',
+        total_employee: '0',
+        present_count: '0',
+        absent_count: '0',
+        leave_count: '0',
+        not_marked_count: '0',
       );
     }
     final emp = int.tryParse(data.numberOfEmployees?.toString() ?? '') ??
@@ -144,7 +144,7 @@ AttendanceStatusList copyWith({  String? ulbid,
     final leave = (total * 0.05).round();
     final notMarked = (total - present - absent - leave).clamp(0, total);
 
-    final name = data.ulbName?.toString() ?? data.ulb?.toString() ?? '';
+    final name = data.ulb_name?.toString() ?? data.ulb?.toString() ?? '';
     final typeName = name.toLowerCase().contains('nigam')
         ? 'Nagar Nigam'
         : (name.toLowerCase().contains('panchayat')
@@ -152,57 +152,57 @@ AttendanceStatusList copyWith({  String? ulbid,
             : 'Nagar Palika');
 
     return AttendanceStatusList(
-      uLBName: name,
-      totalEmployee: total.toString(),
-      presentCount: present.toString(),
-      absentCount: absent.toString(),
-      leaveCount: leave.toString(),
-      notMarkedCount: notMarked.toString(),
-      uLBTypeName: typeName,
+      ulb_name: name,
+      total_employee: total.toString(),
+      present_count: present.toString(),
+      absent_count: absent.toString(),
+      leave_count: leave.toString(),
+      not_marked_count: notMarked.toString(),
+      ulb_type_name: typeName,
     );
   }
 
   /// Sample mock list for testing and offline fallback
   static List<AttendanceStatusList> get sampleList => [
         AttendanceStatusList(
-          ulbid: '248441',
-          uLBName: 'Nagar Nigam, Kanvnagri Kotdwar',
-          totalEmployee: '80',
-          presentCount: '62',
-          absentCount: '6',
-          leaveCount: '4',
-          notMarkedCount: '8',
-          uLBTypeName: 'Nagar Nigam',
+          ulb_id: '248441',
+          ulb_name: 'Nagar Nigam, Kanvnagri Kotdwar',
+          total_employee: '80',
+          present_count: '62',
+          absent_count: '6',
+          leave_count: '4',
+          not_marked_count: '8',
+          ulb_type_name: 'Nagar Nigam',
         ),
         AttendanceStatusList(
-          ulbid: '248459',
-          uLBName: 'Nagar Nigam, Haldwani',
-          totalEmployee: '152',
-          presentCount: '118',
-          absentCount: '12',
-          leaveCount: '8',
-          notMarkedCount: '14',
-          uLBTypeName: 'Nagar Nigam',
+          ulb_id: '248459',
+          ulb_name: 'Nagar Nigam, Haldwani',
+          total_employee: '152',
+          present_count: '118',
+          absent_count: '12',
+          leave_count: '8',
+          not_marked_count: '14',
+          ulb_type_name: 'Nagar Nigam',
         ),
         AttendanceStatusList(
-          ulbid: '248449',
-          uLBName: 'Nagar Palika Parishad, Almora',
-          totalEmployee: '130',
-          presentCount: '98',
-          absentCount: '12',
-          leaveCount: '5',
-          notMarkedCount: '15',
-          uLBTypeName: 'Nagar Palika',
+          ulb_id: '248449',
+          ulb_name: 'Nagar Palika Parishad, Almora',
+          total_employee: '130',
+          present_count: '98',
+          absent_count: '12',
+          leave_count: '5',
+          not_marked_count: '15',
+          ulb_type_name: 'Nagar Palika',
         ),
         AttendanceStatusList(
-          ulbid: '248485',
-          uLBName: 'Nagar Nigam, Haridwar',
-          totalEmployee: '544',
-          presentCount: '410',
-          absentCount: '44',
-          leaveCount: '25',
-          notMarkedCount: '65',
-          uLBTypeName: 'Nagar Nigam',
+          ulb_id: '248485',
+          ulb_name: 'Nagar Nigam, Haridwar',
+          total_employee: '544',
+          present_count: '410',
+          absent_count: '44',
+          leave_count: '25',
+          not_marked_count: '65',
+          ulb_type_name: 'Nagar Nigam',
         ),
       ];
 }

@@ -79,7 +79,7 @@ class AttendanceCardItem extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        record.ulbName,
+                        record.get_ulb_name,
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,

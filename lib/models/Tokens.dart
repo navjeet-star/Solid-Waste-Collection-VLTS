@@ -14,8 +14,9 @@ class Tokens {
 }
 
   Tokens.fromJson(dynamic json) {
-    _accessToken = json['AccessToken'];
-    _refreshToken = json['RefreshToken'];
+    if (json is! Map) return;
+    _accessToken = json['access_token'];
+    _refreshToken = json['refresh_token'];
   }
   String? _accessToken;
   String? _refreshToken;
@@ -29,8 +30,8 @@ Tokens copyWith({  String? accessToken,
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['AccessToken'] = _accessToken;
-    map['RefreshToken'] = _refreshToken;
+    map['access_token'] = _accessToken;
+    map['refresh_token'] = _refreshToken;
     return map;
   }
 

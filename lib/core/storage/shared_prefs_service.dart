@@ -3,8 +3,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vlts_swc/models/LoginModel.dart';
-import 'package:vlts_swc/models/ProfileDetail.dart';
-
+import 'package:vlts_swc/models/ProfileModel.dart';
 import 'secure_storage_service.dart';
 
 class SharedPrefsService {
@@ -67,12 +66,12 @@ class SharedPrefsService {
 
     // Save login response without duplicating tokens
     final responseJson = response.toJson();
-    responseJson.remove('Tokens');
+    responseJson.remove('tokens');
 
     final profileJson =
-    responseJson['ProfileDetail'] as Map<String, dynamic>?;
+    responseJson['profile_detail'] as Map<String, dynamic>?;
 
-    profileJson?.remove('RefreshToken');
+    profileJson?.remove('refresh_token');
 
     await _instance.setString(
       _loginResponseKey,
@@ -91,10 +90,10 @@ class SharedPrefsService {
   // ==========================================
 
   static Future<void> saveProfile(
-      ProfileDetail profile,
+      ProfileModel profile,
       ) async {
     final profileJson = profile.toJson()
-      ..remove('RefreshToken');
+      ..remove('refresh_token');
 
     await _instance.setString(
       _profileKey,
@@ -122,14 +121,14 @@ class SharedPrefsService {
   // GET COMPLETE PROFILE
   // ==========================================
 
-  static Future<ProfileDetail?> getProfile() async {
+  static Future<ProfileModel?> getProfile() async {
     final data = _instance.getString(_profileKey);
 
     if (data == null || data.isEmpty) {
       return null;
     }
 
-    return ProfileDetail.fromJson(
+    return ProfileModel.fromJson(
       jsonDecode(data) as Map<String, dynamic>,
     );
   }
