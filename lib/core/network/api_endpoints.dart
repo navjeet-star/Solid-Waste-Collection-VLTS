@@ -25,7 +25,7 @@ class ApiEndpoints {
   static const String mobileUserRegistration = "${authApi}MobileUserRegistration";
 
 
-  static const String uLBWiseProgressList = "${authApi}ULBWiseProgressList";
+  static const String getDashboardData = "${authApi}GetDashboardData";
   static const String regenerateAccessToken = "${authApi}RegenerateAccessToken";
   static const String getAttendanceStatus = "${authApi}GetAttendanceStatus";
   static const String uLBNameList = "${authApi}ULBNameList";

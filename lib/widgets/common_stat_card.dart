@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
+import 'package:vlts_swc/models/Items.dart';
 
 /// A reusable statistic / metric card displaying an accent top stripe,
 /// a prominent value/count, and a descriptive label below.
 class CommonStatCard extends StatelessWidget {
-  /// The main prominent number or text (e.g. "921", "1,184", "98.5%")
-  final String value;
-
-  /// The label or subtitle below the value (e.g. "Driver", "Total Wards")
-  final String title;
+  /// Optional dashboard [Items] model used to derive value and title directly
+  final Items? item;
 
   /// The accent color for the top stripe indicator (defaults to primary color)
   final Color? accentColor;
@@ -22,21 +20,16 @@ class CommonStatCard extends StatelessWidget {
   /// Optional fixed height
   final double? height;
 
-  /// Optional background color (defaults to surface)
-  final Color? backgroundColor;
-
   /// Custom inner padding
   final EdgeInsetsGeometry padding;
 
   const CommonStatCard({
     super.key,
-    required this.value,
-    required this.title,
+    this.item,
     this.accentColor,
     this.onTap,
     this.width,
     this.height,
-    this.backgroundColor,
     this.padding = const EdgeInsets.symmetric(horizontal: 2, vertical: 8),
   });
 
@@ -52,7 +45,6 @@ class CommonStatCard extends StatelessWidget {
       child: Card(
         elevation: 1,
         color: colorScheme.cardBg,
-        shadowColor: colorScheme.shadow,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(
@@ -72,7 +64,7 @@ class CommonStatCard extends StatelessWidget {
                   child: Column(
                     children: [
                       Text(
-                        value,
+                        item!.count.toString(),
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         style: TextStyle(
@@ -85,14 +77,13 @@ class CommonStatCard extends StatelessWidget {
                         height: 36,
                         child: Center(
                           child: Text(
-                            title,
+                            item!.name ?? '',
                             textAlign: TextAlign.center,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 13,
                               height: 1.25,
-                              fontWeight: FontWeight.w500,
                               color: colorScheme.textDesc,
                             ),
                           ),

@@ -1,6 +1,7 @@
 import 'package:either_dart/either.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
 import 'package:vlts_swc/models/AttendanceStatusModel.dart';
+import 'package:vlts_swc/models/DashboardModel.dart';
 import 'package:vlts_swc/models/UlbMasterModel.dart';
 import 'package:vlts_swc/models/UlbModel.dart';
 import '../../../../core/errors/failure.dart';
@@ -17,13 +18,20 @@ class HomeRepositoryImpl implements HomeRepository {
       : apiClient = apiClient ?? ApiClient.instance;
 
   @override
-  Future<Either<Failure, UlbModel>> getUlbWiseProgressList({
+  Future<Either<Failure, ApiResponse<List<DashboardModel>>>> getDashboardData({
     required Map<String, dynamic> requestBody,
   }) {
-    return apiClient.post<UlbModel>(
-      ApiEndpoints.uLBWiseProgressList,
+    return apiClient.post<ApiResponse<List<DashboardModel>>>(
+      ApiEndpoints.getDashboardData,
       data: requestBody,
-      fromJson: (json) => UlbModel.fromJson(json as Map<String, dynamic>),
+      fromJson: (json) => ApiResponse.fromJson(
+        json as Map<String, dynamic>,
+        (data) => (data is List)
+            ? data.map((e) => DashboardModel.fromJson(e)).toList()
+            : (data is Map
+                ? [DashboardModel.fromJson(data)]
+                : <DashboardModel>[]),
+      ),
     );
   }
 

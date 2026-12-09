@@ -1,10 +1,13 @@
 import 'package:get/get.dart';
 import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
+import 'package:vlts_swc/common_utils/common_constants.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/models/AttendanceStatusModel.dart';
+import 'package:vlts_swc/models/DashboardModel.dart';
+import 'package:vlts_swc/models/Items.dart';
 import 'package:vlts_swc/models/UlbMasterModel.dart';
 import 'package:vlts_swc/models/UlbModel.dart';
 import '../repositories/home_repository.dart';
@@ -23,13 +26,23 @@ class HomeViewModel extends BaseViewModel {
               : HomeRepositoryImpl());
 
   // Reactive UI States
-  final Rxn<UlbModel> ulbModel = Rxn<UlbModel>();
-  final RxList<UlbProgressData> ulbList = <UlbProgressData>[].obs;
+  final RxList<DashboardModel> dashboardDataList = <DashboardModel>[].obs;
   final RxList<AttendanceStatusList> attendanceStatusList = <AttendanceStatusList>[].obs;
   final RxList<UlbMasterModel> ulbMasterList = <UlbMasterModel>[].obs;
 
+  /// Derives ULB progress items from `type_id = 5` sections in [dashboardDataList].
+  List<UlbProgressData> get ulbList => dashboardDataList
+      .where(
+        (section) =>
+            section.typeId?.toInt() == CommonConstants.ulbPerformanceTypeId,
+      )
+      .expand((section) => section.items ?? const <Items>[])
+      .where((item) => item.details != null && item.details!.isNotEmpty)
+      .map((item) => UlbProgressData.fromJson(item.details!))
+      .toList();
+
   /// Fetches the ULB wise progress list using stored user credentials
-  Future<void> fetchUlbWiseProgress() async {
+  Future<void> fetchDashboardData() async {
     try {
       setLoading();
 
@@ -42,20 +55,12 @@ class HomeViewModel extends BaseViewModel {
       final encryptedLoginId = encryptionHelper.aesEncryption(
         plainText: profile?.loginId ?? '',
       );
-      final encryptedUlbId = encryptionHelper.aesEncryption(
-        plainText: profile?.ulbId ??'',
-      );
-      final encryptedRoleId = encryptionHelper.aesEncryption(
-        plainText: profile?.roleId ??'',
-      );
 
       final requestBody = {
         "LoginID": encryptedLoginId,
-        "ULBID": encryptedUlbId,
-        "RoleID": encryptedRoleId,
       };
 
-      final result = await repository.getUlbWiseProgressList(
+      final result = await repository.getDashboardData(
         requestBody: requestBody,
       );
 
@@ -63,14 +68,9 @@ class HomeViewModel extends BaseViewModel {
         (failure) {
           setError(failure.message);
         },
-        (data) {
+        (response) {
           setSuccess();
-          ulbModel.value = data;
-          Log.d(
-            "HomeViewModel",
-            "UlbModel fetched successfully: ${data.ulbWiseProgressList.length} items",
-          );
-          ulbList.assignAll(data.ulbWiseProgressList);
+          dashboardDataList.assignAll(response.data ?? <DashboardModel>[]);
         },
       );
     } catch (e) {

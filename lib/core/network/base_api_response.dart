@@ -4,10 +4,10 @@ import 'package:json_annotation/json_annotation.dart';
 /// Base response class for API models containing common fields:
 /// `Status` and `Message`.
 abstract class BaseApiResponse extends Equatable {
-  @JsonKey(name: 'Status')
+  @JsonKey(name: 'status')
   final int? status;
 
-  @JsonKey(name: 'Message')
+  @JsonKey(name: 'message')
   final String? message;
 
   const BaseApiResponse({
@@ -73,8 +73,6 @@ class ApiResponse<T> extends BaseApiResponse {
       rawData = json[dataKey];
     } else if (json.containsKey('data')) {
       rawData = json['data'];
-    } else if (json.containsKey('Data')) {
-      rawData = json['Data'];
     } else {
       for (final key in json.keys) {
         final lower = key.toLowerCase();
@@ -85,17 +83,16 @@ class ApiResponse<T> extends BaseApiResponse {
       }
     }
 
-    final rawStatus = json['Status'] ?? json['status'];
+    final rawStatus = json['status'];
     final int? parsedStatus = rawStatus is int
         ? rawStatus
         : int.tryParse(rawStatus?.toString() ?? '');
 
-    String? parsedMessage = json['Message']?.toString() ??
-        (json['message'] is String ? json['message'] as String : null);
+    String? parsedMessage = (json['message'] is String ? json['message'] as String : null);
 
     if (json['message'] is Map) {
       final msgMap = json['message'] as Map;
-      parsedMessage ??= msgMap['Message']?.toString() ?? msgMap['messageInfo']?.toString();
+      parsedMessage ??= msgMap['messageInfo']?.toString();
     }
 
     return ApiResponse<T>(

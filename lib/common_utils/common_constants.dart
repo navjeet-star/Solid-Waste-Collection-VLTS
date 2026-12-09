@@ -12,6 +12,13 @@ class CommonConstants {
   static const String successTitle = "Success";
   static const String errorTitle = "Error";
   static const String loginFailedTitle = "Login Failed";
+
+  /// Dashboard Section Type IDs
+  static const int dashboardSummaryTypeId = 1;
+  static const int dashboardModulesTypeId = 2;
+  static const int employeeTypeId = 3;
+  static const int vehicleTypeId = 4;
+  static const int ulbPerformanceTypeId = 5;
 }
 
 /// Top-level constant for direct access

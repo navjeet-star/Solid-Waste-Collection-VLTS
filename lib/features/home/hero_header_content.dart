@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
+import 'package:vlts_swc/models/DashboardModel.dart';
+import 'package:vlts_swc/models/Items.dart';
 import 'package:vlts_swc/models/ProfileModel.dart';
 
 /// Rich Hero Header with solid waste management background image,
@@ -10,6 +12,7 @@ class HeroHeaderContent extends StatelessWidget {
   final VoidCallback onNotificationTap;
   final ProfileModel? user;
   final String? userInitials;
+  final DashboardModel? summarySection;
 
   const HeroHeaderContent({
     super.key,
@@ -17,6 +20,7 @@ class HeroHeaderContent extends StatelessWidget {
     required this.onNotificationTap,
     this.user,
     this.userInitials,
+    this.summarySection,
   });
 
   @override
@@ -216,122 +220,8 @@ class HeroHeaderContent extends StatelessWidget {
 
                       const SizedBox(height: 15),
 
-                      // 3-Column Translucent Metric Card (ULBs, Wards, Registered Fleet)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 12,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.22),
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            // Metric 1: Total ULBs
-                            Expanded(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    strings.totalUlbs,
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      color: Colors.white.withValues(
-                                        alpha: 0.75,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  const Text(
-                                    '175',
-                                    style: TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                            // Vertical Divider
-                            Container(
-                              height: 38,
-                              width: 1,
-                              color: Colors.white.withValues(
-                                alpha: 0.2,
-                              ),
-                            ),
-
-                            // Metric 2: Total Wards
-                            Expanded(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    strings.totalWards,
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      color: Colors.white.withValues(
-                                        alpha: 0.75,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  const Text(
-                                    '1,184',
-                                    style: TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                            // Vertical Divider
-                            Container(
-                              height: 38,
-                              width: 1,
-                              color: Colors.white.withValues(
-                                alpha: 0.2,
-                              ),
-                            ),
-
-                            // Metric 3: Registered Fleet
-                            Expanded(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    strings.registeredFleet,
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      color: Colors.white.withValues(
-                                        alpha: 0.75,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  const Text(
-                                    '794',
-                                    style: TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                      // Metric Card (dynamic from summarySection when available)
+                      _buildSummaryCard(strings),
                       const SizedBox(height: 28),
                     ],
                   ),
@@ -344,4 +234,63 @@ class HeroHeaderContent extends StatelessWidget {
     ),
   );
 }
+
+  Widget _buildSummaryCard(dynamic strings) {
+    final items = summarySection?.items?.take(3).toList() ?? [];
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.22),
+        ),
+      ),
+      child: Row(
+        children: List.generate(items.length, (index) {
+          final item = items[index];
+
+          return Expanded(
+            child: Row(
+              children: [
+                if (index > 0)
+                  Container(
+                    height: 38,
+                    width: 1,
+                    color: Colors.white.withValues(alpha: 0.2),
+                  ),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        item.name ?? '',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.white.withValues(alpha: 0.75),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${item.count ?? 0}',
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+      ),
+    );
+  }
 }
