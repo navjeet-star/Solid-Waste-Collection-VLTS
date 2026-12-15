@@ -19,6 +19,10 @@ class CommonConstants {
   static const int employeeTypeId = 3;
   static const int vehicleTypeId = 4;
   static const int ulbPerformanceTypeId = 5;
+
+
+  static const int typeAttendence = 1;
+
 }
 
 /// Top-level constant for direct access

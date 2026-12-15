@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:vlts_swc/app/routes/app_pages.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
 import 'package:vlts_swc/features/home/hero_header_content.dart';
@@ -87,6 +88,12 @@ Widget _wrapApp(Widget home) {
     child: GetMaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      getPages: [
+        GetPage(
+          name: Routes.attendance,
+          page: () => const Scaffold(body: Text('Attendance Screen')),
+        ),
+      ],
       home: home,
     ),
   );
@@ -215,5 +222,24 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(Icon), findsOneWidget);
+  });
+
+  testWidgets('Tapping module item with id == 1 navigates to attendance',
+      (tester) async {
+    final section = _buildSampleSections()[1];
+
+    await tester.pumpWidget(
+      _wrapApp(
+        Scaffold(
+          body: DashboardModulesSection(section: section),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Attendance Module'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Attendance Screen'), findsOneWidget);
   });
 }
