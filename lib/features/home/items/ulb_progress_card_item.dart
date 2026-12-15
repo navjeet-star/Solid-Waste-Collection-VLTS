@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:vlts_swc/common_utils/decoration/common_decorations.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
-import 'package:vlts_swc/models/UlbModel.dart';
+import 'package:vlts_swc/models/UlbDetailsModel.dart';
 
 class UlbProgressListItem extends StatelessWidget {
-  final UlbProgressData item;
+  final UlbDetailsModel item;
   final int? rank;
   final VoidCallback? onTap;
 
@@ -20,6 +20,10 @@ class UlbProgressListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
+    final coverage = (item.routeCoveragePct ?? 0).toDouble();
+    final active = item.activeVehicles ?? 0;
+    final total = item.totalVehicles ?? 0;
+    final fleetActiveText = '$active/$total';
 
     return Card(
       margin: const EdgeInsets.fromLTRB(0, 8, 0, 8),
@@ -47,7 +51,7 @@ class UlbProgressListItem extends StatelessWidget {
                     // ULB Name
                     Expanded(
                       child: Text(
-                        item.ulbName,
+                        item.ulbName??'',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -79,7 +83,7 @@ class UlbProgressListItem extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            '${item.score}',
+                            '${item.score ?? 0}',
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w800,
@@ -90,6 +94,16 @@ class UlbProgressListItem extends StatelessWidget {
                       ),
                     ),
                   ],
+                ),
+                Text(
+                  item.ulbTypeName??'',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: colorScheme.textTitle,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
 
                 const SizedBox(height: 10),
@@ -110,7 +124,7 @@ class UlbProgressListItem extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '${item.routeCoverage.toStringAsFixed(1)}%',
+                          '${coverage.toStringAsFixed(1)}%',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
@@ -123,7 +137,7 @@ class UlbProgressListItem extends StatelessWidget {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(4),
                       child: LinearProgressIndicator(
-                        value: (item.routeCoverage / 100).clamp(0.0, 1.0),
+                        value: (coverage / 100).clamp(0.0, 1.0),
                         minHeight: 6,
                         backgroundColor: colorScheme.outline.withValues(
                           alpha: 0.12,
@@ -146,7 +160,7 @@ class UlbProgressListItem extends StatelessWidget {
                       flex: 4,
                       child: _MetricBox(
                         label: strings.active,
-                        value: item.fleetActive,
+                        value: fleetActiveText,
                         color: colorScheme.primary,
                         icon: Icons.local_shipping_outlined,
                       ),
@@ -158,7 +172,7 @@ class UlbProgressListItem extends StatelessWidget {
                       flex: 3,
                       child: _MetricBox(
                         label: strings.trips,
-                        value: '${item.tripsDone}',
+                        value: '${item.vehiclesReachedWard ?? 0}',
                         color: colorScheme.blue,
                         icon: Icons.alt_route_rounded,
                       ),
@@ -170,7 +184,7 @@ class UlbProgressListItem extends StatelessWidget {
                       flex: 3,
                       child: _MetricBox(
                         label: strings.notReporting,
-                        value: item.notReporting,
+                        value: '${item.notReporting ?? 0}',
                         color: colorScheme.red,
                         icon: Icons.wifi_off_rounded,
                       ),

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/features/home/items/ulb_details_item.dart';
-import 'package:vlts_swc/models/UlbDetailModel.dart';
+import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
+import 'package:vlts_swc/models/UlbDetailsModel.dart';
 import 'package:vlts_swc/models/UlbMasterModel.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
@@ -17,21 +18,31 @@ class UlbWiseReportScreen extends StatefulWidget {
 }
 
 class _UlbWiseReportScreenState extends State<UlbWiseReportScreen> {
+  late final HomeViewModel _homeViewModel;
   String? _selectedOption = 'all';
-  List<UlbDetailModel> _displayedList = [];
+  List<UlbDetailsModel> _displayedList = [];
 
   @override
   void initState() {
     super.initState();
-    // Initially populate with all sample items
-    _displayedList = UlbDetailModel.sampleList;
+    _homeViewModel = Get.isRegistered<HomeViewModel>()
+        ? Get.find<HomeViewModel>()
+        : Get.put(HomeViewModel());
+    _displayedList = _homeViewModel.ulbList;
   }
 
   /// Filters data dynamically when an option is selected from the dropdown
   void _onDropdownChanged(String? val) {
     setState(() {
       _selectedOption = val;
-      _displayedList = UlbDetailModel.filterByOption(val);
+      final all = _homeViewModel.ulbList;
+      if (val == null || val == 'all') {
+        _displayedList = all;
+      } else {
+        _displayedList = all
+            .where((item) => item.ulbTypeId?.toString() == val || item.ulbId?.toString() == val)
+            .toList();
+      }
     });
   }
 
@@ -114,7 +125,7 @@ class _UlbWiseReportScreenState extends State<UlbWiseReportScreen> {
                       onTap: () {
                         setState(() {
                           _selectedOption = 'all';
-                          _displayedList = UlbDetailModel.sampleList;
+                          _displayedList = _homeViewModel.ulbList;
                         });
                       },
                       child: Text(

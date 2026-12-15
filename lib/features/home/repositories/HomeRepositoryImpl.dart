@@ -1,9 +1,8 @@
 import 'package:either_dart/either.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
-import 'package:vlts_swc/models/AttendanceStatusModel.dart';
 import 'package:vlts_swc/models/DashboardModel.dart';
+import 'package:vlts_swc/models/UlbDetailsModel.dart';
 import 'package:vlts_swc/models/UlbMasterModel.dart';
-import 'package:vlts_swc/models/UlbModel.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_endpoints.dart';
@@ -36,18 +35,18 @@ class HomeRepositoryImpl implements HomeRepository {
   }
 
   @override
-  Future<Either<Failure, ApiResponse<List<AttendanceStatusList>>>>
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>>
       getAttendanceStatus({
     required Map<String, dynamic> requestBody,
   }) {
-    return apiClient.post<ApiResponse<List<AttendanceStatusList>>>(
+    return apiClient.post<ApiResponse<List<UlbDetailsModel>>>(
       ApiEndpoints.getAttendanceStatus,
       data: requestBody,
       fromJson: (json) => ApiResponse.fromJson(
         json as Map<String, dynamic>,
         (data) => (data is List)
-            ? data.map((e) => AttendanceStatusList.fromJson(e)).toList()
-            : <AttendanceStatusList>[],
+            ? data.map((e) => UlbDetailsModel.fromJson(e)).toList()
+            : <UlbDetailsModel>[],
         dataKey: 'attendance_status_list',
       ),
     );

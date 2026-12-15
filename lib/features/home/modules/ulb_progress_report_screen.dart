@@ -4,7 +4,7 @@ import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
 import 'package:vlts_swc/models/UlbMasterModel.dart';
-import 'package:vlts_swc/models/UlbModel.dart';
+import 'package:vlts_swc/models/UlbDetailsModel.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_button.dart';
 import 'package:vlts_swc/widgets/common_date_picker.dart';
@@ -86,15 +86,15 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
     );
   }
 
-  /// Finds the currently active [UlbProgressData] for the detailed card
-  UlbProgressData _getActiveUlbData(List<UlbProgressData> list) {
+  /// Finds the currently active [UlbDetailsModel] for the detailed card
+  UlbDetailsModel _getActiveUlbData(List<UlbDetailsModel> list) {
     if (list.isEmpty) {
-      return UlbProgressData.sampleList[2]; // Almora fallback
+      return UlbDetailsModel(ulbName: _selectedUlb);
     }
     final match = list.firstWhereOrNull(
       (e) =>
-          e.ulbName.toLowerCase().contains(_selectedUlb.toLowerCase()) ||
-          _selectedUlb.toLowerCase().contains(e.ulbName.toLowerCase()),
+          (e.ulbName ?? '').toLowerCase().contains(_selectedUlb.toLowerCase()) ||
+          _selectedUlb.toLowerCase().contains((e.ulbName ?? '').toLowerCase()),
     );
     return match ?? list.first;
   }
@@ -226,9 +226,9 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                           children: [
                             Expanded(
                               child: Text(
-                                activeItem.ulbName.contains(',')
-                                    ? activeItem.ulbName.split(',').last.trim()
-                                    : activeItem.ulbName,
+                                (activeItem.ulbName ?? '').contains(',')
+                                    ? (activeItem.ulbName ?? '').split(',').last.trim()
+                                    : (activeItem.ulbName ?? ''),
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -260,7 +260,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                                     ),
                                   ),
                                   Text(
-                                    '${activeItem.coverageDouble}%',
+                                    '${(activeItem.routeCoveragePct ?? 0).toDouble()}%',
                                     style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.bold,
@@ -273,7 +273,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(4),
                                 child: LinearProgressIndicator(
-                                  value: (activeItem.coverageDouble / 100)
+                                  value: ((activeItem.routeCoveragePct ?? 0).toDouble() / 100)
                                       .clamp(0.0, 1.0),
                                   minHeight: 6,
                                   backgroundColor: colorScheme.outline
@@ -296,7 +296,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: '${strings.wards} (Total)',
-                                value: '${activeItem.totalWardsInt}',
+                                value: '${activeItem.totalWards ?? 0}',
                                 icon: Icons.holiday_village_rounded,
                               ),
                             ),
@@ -305,7 +305,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.coveredWards,
-                                value: '${activeItem.coveredWardsCount}',
+                                value: '${activeItem.wardsCovered ?? 0}',
                                 icon: Icons.check_circle_outline_rounded,
                                 accentColor: const Color(0xFF2E7D32),
                               ),
@@ -321,7 +321,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.notCovered,
-                                value: '${activeItem.notCoveredWardsCount}',
+                                value: '${activeItem.wardsNotCovered ?? 0}',
                                 icon: Icons.highlight_off_rounded,
                                 accentColor: const Color(0xFFE65100),
                               ),
@@ -331,7 +331,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.totalVehicles,
-                                value: '${activeItem.totalVehiclesCount}',
+                                value: '${activeItem.totalVehicles ?? 0}',
                                 icon: Icons.local_shipping_outlined,
                                 accentColor: const Color(0xFF1565C0),
                               ),
@@ -347,7 +347,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.activeVehicles,
-                                value: '${activeItem.activeVehiclesCount}',
+                                value: '${activeItem.activeVehicles ?? 0}',
                                 icon: Icons.directions_car_filled_rounded,
                                 accentColor: const Color(0xFF2E7D32),
                               ),
@@ -357,7 +357,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.inactiveVehicles,
-                                value: '${activeItem.inactiveVehiclesCount}',
+                                value: '${activeItem.notReporting ?? 0}',
                                 icon: Icons.no_crash_rounded,
                                 accentColor: const Color(0xFFC62828),
                               ),
@@ -373,7 +373,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.neverSentData,
-                                value: '${activeItem.neverSentDataCount}',
+                                value: '${activeItem.vehiclesNeverSentData ?? 0}',
                                 icon: Icons.signal_cellular_connected_no_internet_0_bar_rounded,
                                 accentColor: const Color(0xFF546E7A),
                               ),
@@ -383,7 +383,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.reachedWard,
-                                value: '${activeItem.reachedWardCount}',
+                                value: '${activeItem.vehiclesReachedWard ?? 0}',
                                 icon: Icons.tour_rounded,
                                 accentColor: const Color(0xFF3949AB),
                               ),
@@ -399,7 +399,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.notReached,
-                                value: '${activeItem.notReachedCount}',
+                                value: '${activeItem.vehiclesNotReachedWard ?? 0}',
                                 icon: Icons.near_me_disabled_rounded,
                                 accentColor: const Color(0xFFD81B60),
                               ),
@@ -409,7 +409,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.assignedRoute,
-                                value: activeItem.assignedRouteKm.toStringAsFixed(2),
+                                value: (activeItem.totalAssignedRouteKm ?? 0).toStringAsFixed(2),
                                 icon: Icons.alt_route_rounded,
                                 accentColor: const Color(0xFF00838F),
                               ),
@@ -425,7 +425,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.matchedRoute,
-                                value: activeItem.matchedRouteKm.toStringAsFixed(2),
+                                value: (activeItem.totalMatchedRouteKm ?? 0).toStringAsFixed(2),
                                 icon: Icons.route_rounded,
                                 accentColor: const Color(0xFF2E7D32),
                               ),
@@ -435,7 +435,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.uncoveredRoute,
-                                value: activeItem.uncoveredRouteKm.toStringAsFixed(2),
+                                value: (activeItem.uncoveredRouteKm ?? 0).toStringAsFixed(2),
                                 icon: Icons.linear_scale_rounded,
                                 accentColor: const Color(0xFFEF6C00),
                               ),
@@ -451,7 +451,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.coveragePercent,
-                                value: activeItem.wardMappedCoverage.replaceAll('%', '').trim(),
+                                value: (activeItem.routeCoveragePct ?? 0).toStringAsFixed(2),
                                 icon: Icons.percent_rounded,
                                 accentColor: const Color(0xFF6A1B9A),
                               ),

@@ -1,7 +1,7 @@
 import 'package:either_dart/either.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
-import 'package:vlts_swc/models/AttendanceStatusModel.dart';
 import 'package:vlts_swc/models/DashboardModel.dart';
+import 'package:vlts_swc/models/UlbDetailsModel.dart';
 import 'package:vlts_swc/models/UlbMasterModel.dart';
 import '../../../../core/errors/failure.dart';
 
@@ -11,7 +11,7 @@ abstract class HomeRepository {
     required Map<String, dynamic> requestBody,
   });
 
-  Future<Either<Failure, ApiResponse<List<AttendanceStatusList>>>>
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>>
       getAttendanceStatus({
     required Map<String, dynamic> requestBody,
   });

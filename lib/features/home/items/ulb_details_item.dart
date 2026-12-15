@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
-import 'package:vlts_swc/models/UlbDetailModel.dart';
+import 'package:vlts_swc/models/UlbDetailsModel.dart';
 
 /// Reusable list item widget displaying a comprehensive, compact card for a ULB.
 /// Includes:
@@ -9,7 +9,7 @@ import 'package:vlts_swc/models/UlbDetailModel.dart';
 /// - Target vs Registered Metrics (Wards, Vehicles, D2D Vehicles)
 /// - Staffing & Personnel Breakdown (Sanitary Inspector, Env Inspector, Sanitary Worker, Driver, Helper, Employee)
 class UlbDetailsItem extends StatelessWidget {
-  final UlbDetailModel item;
+  final UlbDetailsModel item;
   final VoidCallback? onTap;
 
   const UlbDetailsItem({super.key, required this.item, this.onTap});
@@ -61,7 +61,7 @@ class UlbDetailsItem extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        item.ulbName,
+                        item.ulbName??"",
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
@@ -72,7 +72,7 @@ class UlbDetailsItem extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        item.ulbType,
+                        item.ulbTypeName??"",
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
@@ -114,8 +114,8 @@ class UlbDetailsItem extends StatelessWidget {
                     child: _buildTargetMetricCell(
                       context: context,
                       title: strings.wards,
-                      registered: item.wardsRegistered,
-                      target: item.wardsTarget,
+                      registered: (item.wardsRegistered ?? 0).toInt(),
+                      target: (item.wardTarget ?? 0).toInt(),
                       icon: Icons.grid_view_rounded,
                       color: colorScheme.primary,
                     ),
@@ -129,8 +129,8 @@ class UlbDetailsItem extends StatelessWidget {
                     child: _buildTargetMetricCell(
                       context: context,
                       title: strings.vehiclesRegistered,
-                      registered: item.vehiclesRegistered,
-                      target: item.vehiclesTarget,
+                      registered: (item.totalVehicles ?? 0).toInt(),
+                      target: (item.totalVehicleTarget ?? 0).toInt(),
                       icon: Icons.directions_bus_rounded,
                       color: colorScheme.tertiary,
                     ),
@@ -144,8 +144,8 @@ class UlbDetailsItem extends StatelessWidget {
                     child: _buildTargetMetricCell(
                       context: context,
                       title: strings.d2dVehicles,
-                      registered: item.d2dVehiclesRegistered,
-                      target: item.d2dVehiclesTarget,
+                      registered: (item.d2dVehiclesRegistered ?? 0).toInt(),
+                      target: (item.d2dVehicleTarget ?? 0).toInt(),
                       icon: Icons.local_shipping_rounded,
                       color: colorScheme.tertiary,
                     ),
@@ -178,7 +178,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.sanitaryInspector,
-                          count: item.sanitaryInspector,
+                          count: (item.sanitaryInspectorCount ?? 0).toInt(),
                           icon: Icons.health_and_safety_outlined,
                         ),
                       ),
@@ -187,7 +187,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.environmentInspector,
-                          count: item.environmentInspector,
+                          count: (item.environmentSupervisorCount ?? 0).toInt(),
                           icon: Icons.eco_outlined,
                         ),
                       ),
@@ -200,7 +200,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.sanitaryWorker,
-                          count: item.sanitaryWorker,
+                          count: (item.sanitaryWorkerCount ?? 0).toInt(),
                           icon: Icons.cleaning_services_outlined,
                         ),
                       ),
@@ -209,7 +209,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.driver,
-                          count: item.driver,
+                          count: (item.driverCount ?? 0).toInt(),
                           icon: Icons.drive_eta_outlined,
                         ),
                       ),
@@ -222,7 +222,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.helper,
-                          count: item.helper,
+                          count: (item.helperCount ?? 0).toInt(),
                           icon: Icons.support_outlined,
                         ),
                       ),
@@ -231,7 +231,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.employee,
-                          count: item.employee,
+                          count: (item.totalEmployees ?? 0).toInt(),
                           icon: Icons.badge_outlined,
                           isHighlight: false,
                         ),

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
-import 'package:vlts_swc/models/AttendanceStatusModel.dart';
+import 'package:vlts_swc/models/Attendance.dart';
+import 'package:vlts_swc/models/UlbDetailsModel.dart';
 
 class AttendanceCardItem extends StatelessWidget {
-  final AttendanceStatusList record;
+  final UlbDetailsModel record;
   final VoidCallback? onTap;
 
   const AttendanceCardItem({
@@ -13,16 +14,22 @@ class AttendanceCardItem extends StatelessWidget {
     this.onTap,
   });
 
-  /// Convenient factory to construct from an [AttendanceStatusList] API model
+  /// Convenient factory to construct from an [Attendance] API model
   factory AttendanceCardItem.fromStatus({
     Key? key,
-    required AttendanceStatusList status,
+    required Attendance status,
+    String ulbName = '',
+    num totalEmployees = 0,
     VoidCallback? onTap,
     DateTime? date,
   }) {
     return AttendanceCardItem(
       key: key,
-      record: status,
+      record: UlbDetailsModel(
+        ulbName: ulbName,
+        totalEmployees: totalEmployees,
+        attendance: [status],
+      ),
       onTap: onTap,
     );
   }
@@ -39,6 +46,9 @@ class AttendanceCardItem extends StatelessWidget {
     final Color redColor = colorScheme.red;
     final Color orangeColor = colorScheme.yellow;
     final Color greyColor = colorScheme.textDesc;
+    final att = (record.attendance != null && record.attendance!.isNotEmpty)
+        ? record.attendance!.first
+        : null;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
@@ -79,7 +89,7 @@ class AttendanceCardItem extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        record.get_ulb_name,
+                        record.ulbName ?? '',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
@@ -97,7 +107,7 @@ class AttendanceCardItem extends StatelessWidget {
                         vertical: 3,
                       ),
                       child: Text(
-                        '${strings.totalStaff}: ${record.totalStaff}',
+                        '${strings.totalStaff}: ${record.totalEmployees ?? 0}',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -121,7 +131,7 @@ class AttendanceCardItem extends StatelessWidget {
                         Expanded(
                           child: _buildStatusIndicator(
                             label: strings.present,
-                            count: record.present,
+                            count: int.tryParse(att?.presentCount ?? '0') ?? 0,
                             color: greenColor,
                             isDark: isDark,
                           ),
@@ -130,7 +140,7 @@ class AttendanceCardItem extends StatelessWidget {
                         Expanded(
                           child: _buildStatusIndicator(
                             label: strings.absent,
-                            count: record.absent,
+                            count: int.tryParse(att?.absentCount ?? '0') ?? 0,
                             color: redColor,
                             isDark: isDark,
                           ),
@@ -139,7 +149,7 @@ class AttendanceCardItem extends StatelessWidget {
                         Expanded(
                           child: _buildStatusIndicator(
                             label: strings.leave,
-                            count: record.leave,
+                            count: int.tryParse(att?.leaveCount ?? '0') ?? 0,
                             color: orangeColor,
                             isDark: isDark,
                           ),
@@ -148,7 +158,8 @@ class AttendanceCardItem extends StatelessWidget {
                         Expanded(
                           child: _buildStatusIndicator(
                             label: strings.notMarked,
-                            count: record.notMarked,
+                            count:
+                                int.tryParse(att?.notMarkedCount ?? '0') ?? 0,
                             color: greyColor,
                             isDark: isDark,
                           ),

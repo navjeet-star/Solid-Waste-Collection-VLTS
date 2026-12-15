@@ -4,7 +4,7 @@ import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/widgets/common_shimmer.dart';
 import 'package:vlts_swc/features/home/items/attendance_card_item.dart';
 import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
-import 'package:vlts_swc/models/AttendanceStatusModel.dart';
+import 'package:vlts_swc/models/UlbDetailsModel.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_date_picker.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
@@ -71,11 +71,12 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   }
 
   /// Filters the attendance list according to selected category and search text
-  List<AttendanceStatusList> _filterRecords(List<AttendanceStatusList> records) {
+  List<UlbDetailsModel> _filterRecords(List<UlbDetailsModel> records) {
     return records.where((item) {
       // 1. Search Query filter
       if (_searchQuery.isNotEmpty) {
-        final matchesQuery = item.get_ulb_name.toLowerCase().contains(_searchQuery.toLowerCase());
+        final matchesQuery =
+            (item.ulbName ?? '').toLowerCase().contains(_searchQuery.toLowerCase());
         if (!matchesQuery) return false;
       }
       return true;
@@ -180,7 +181,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                 }
 
                 final apiList = _homeViewModel.attendanceStatusList;
-                final List<AttendanceStatusList> allRecords = (_homeViewModel.isError) ? AttendanceStatusList.sampleList : apiList.toList();
+                final List<UlbDetailsModel> allRecords = apiList.toList();
 
                 final filteredList = _filterRecords(allRecords);
 

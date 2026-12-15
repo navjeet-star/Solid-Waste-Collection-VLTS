@@ -6,7 +6,7 @@ import 'package:vlts_swc/features/home/items/ulb_progress_card_item.dart';
 import 'package:vlts_swc/features/home/widgets/dashboard_section_header.dart';
 import 'package:vlts_swc/models/DashboardModel.dart';
 import 'package:vlts_swc/models/Items.dart';
-import 'package:vlts_swc/models/UlbModel.dart';
+import 'package:vlts_swc/models/UlbDetailsModel.dart';
 
 /// Renders `type_id = 5` (ULB Performance) in a vertical list using [UlbProgressListItem].
 class UlbPerformanceSection extends StatelessWidget {
@@ -16,7 +16,9 @@ class UlbPerformanceSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = section.items ?? const <Items>[];
+    final items = (section.items ?? const <Items>[])
+        .map((item) => UlbDetailsModel.fromJson(item.toJson()))
+        .toList();
     if (items.isEmpty) return const SizedBox.shrink();
 
     final strings = context.l10n;
@@ -38,32 +40,18 @@ class UlbPerformanceSection extends StatelessWidget {
           padding: EdgeInsets.zero,
           itemCount: items.length,
           itemBuilder: (context, index) {
-            final item = items[index];
-            final ulbData = _toUlbProgressData(item);
+            final ulb = items[index];
             return UlbProgressListItem(
-              item: ulbData,
+              item: ulb,
               rank: index + 1,
               onTap: () => Get.toNamed(
                 Routes.ulb_progress_Report,
-                arguments: ulbData,
+                arguments: ulb,
               ),
             );
           },
         ),
       ],
     );
-  }
-
-  UlbProgressData _toUlbProgressData(Items item) {
-    final details = item.details;
-    if (details != null && details.isNotEmpty) {
-      final parsed = UlbProgressData.fromJson(details);
-      if (parsed.ulb.isNotEmpty) return parsed;
-      return UlbProgressData.fromJson({
-        ...details,
-        'ULB': item.name ?? '',
-      });
-    }
-    return UlbProgressData(ulb: item.name ?? '');
   }
 }

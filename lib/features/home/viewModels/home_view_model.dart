@@ -5,11 +5,11 @@ import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
-import 'package:vlts_swc/models/AttendanceStatusModel.dart';
+import 'package:vlts_swc/models/Attendance.dart';
 import 'package:vlts_swc/models/DashboardModel.dart';
 import 'package:vlts_swc/models/Items.dart';
+import 'package:vlts_swc/models/UlbDetailsModel.dart';
 import 'package:vlts_swc/models/UlbMasterModel.dart';
-import 'package:vlts_swc/models/UlbModel.dart';
 import '../repositories/home_repository.dart';
 import '../repositories/HomeRepositoryImpl.dart';
 
@@ -27,18 +27,17 @@ class HomeViewModel extends BaseViewModel {
 
   // Reactive UI States
   final RxList<DashboardModel> dashboardDataList = <DashboardModel>[].obs;
-  final RxList<AttendanceStatusList> attendanceStatusList = <AttendanceStatusList>[].obs;
+  final RxList<UlbDetailsModel> attendanceStatusList = <UlbDetailsModel>[].obs;
   final RxList<UlbMasterModel> ulbMasterList = <UlbMasterModel>[].obs;
 
   /// Derives ULB progress items from `type_id = 5` sections in [dashboardDataList].
-  List<UlbProgressData> get ulbList => dashboardDataList
+  List<UlbDetailsModel> get ulbList => dashboardDataList
       .where(
         (section) =>
             section.typeId?.toInt() == CommonConstants.ulbPerformanceTypeId,
       )
       .expand((section) => section.items ?? const <Items>[])
-      .where((item) => item.details != null && item.details!.isNotEmpty)
-      .map((item) => UlbProgressData.fromJson(item.details!))
+      .map((item) => UlbDetailsModel.fromJson(item.toJson()))
       .toList();
 
   /// Fetches the ULB wise progress list using stored user credentials
@@ -118,17 +117,15 @@ class HomeViewModel extends BaseViewModel {
       result.fold(
         (failure) {
           setError(failure.message);
-          attendanceStatusList.assignAll(AttendanceStatusList.sampleList);
         },
         (response) {
           setSuccess();
-          final items = response.data ?? <AttendanceStatusList>[];
+          final items = response.data ?? <UlbDetailsModel>[];
           attendanceStatusList.assignAll(items);
         },
       );
     } catch (e) {
       setError(e.toString());
-      attendanceStatusList.assignAll(AttendanceStatusList.sampleList);
     } finally {
       if (isLoading.value && !isError && !isSuccess) {
         resetState();

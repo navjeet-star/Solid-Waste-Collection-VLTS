@@ -56,16 +56,19 @@ List<DashboardModel> _buildSampleSections() {
       'type_id': 5,
       'items': [
         {
-          'id': 10,
-          'name': 'Dehradun',
-          'details': {
-            'ULB': 'Dehradun',
-            'TotalWards': 100,
-            'TotalWardMapped': 95,
-            'WardMappedCoverage': 95,
-            'NumberOfVehicles': 120,
-            'DataReceiving': 110,
-          },
+          'ulb_id': 248409,
+          'ulb_name': 'Barkot',
+          'ulb_type_id': 5,
+          'ulb_type_name': 'Nagar Palika Parishad',
+          'score': 0,
+          'route_coverage_pct': 0.00,
+          'total_assigned_route_km': 0.00,
+          'total_matched_route_km': 0.00,
+          'uncovered_route_km': 0.00,
+          'total_vehicles': 0,
+          'active_vehicles': 0,
+          'not_reporting': 0,
+          'vehicles_never_sent_data': 0,
         },
       ],
     }),
@@ -104,8 +107,7 @@ void main() {
     final sections = _buildSampleSections();
     expect(sections[0].typeId, 1);
     expect(sections[0].items?.length, 3);
-    expect(sections[4].items?.first.id, 10);
-    expect(sections[4].items?.first.details?['ULB'], 'Dehradun');
+    expect(sections[4].items?.first.toJson()['ulb_name'], 'Barkot');
     expect(sections[5].items, isNull);
 
     final envelope = ApiResponse<List<DashboardModel>>.fromJson(
@@ -188,7 +190,7 @@ void main() {
     expect(find.text('623'), findsOneWidget);
 
     expect(find.byType(UlbProgressListItem), findsOneWidget);
-    expect(find.text('Dehradun'), findsOneWidget);
+    expect(find.text('Barkot'), findsOneWidget);
 
     expect(find.text('Empty Section'), findsNothing);
   });
