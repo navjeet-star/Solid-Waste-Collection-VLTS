@@ -13,6 +13,8 @@ import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
 import 'package:vlts_swc/models/DashboardModel.dart';
 import 'package:vlts_swc/models/ProfileModel.dart';
 import 'package:vlts_swc/features/home/hero_header_content.dart';
+import 'package:vlts_swc/widgets/common_empty_view.dart';
+import 'package:vlts_swc/widgets/common_shimmer.dart';
 import 'package:vlts_swc/widgets/side_menu.dart';
 import 'package:vlts_swc/widgets/common_bottom_nav_bar.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
@@ -42,7 +44,10 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     _fetchPreferences();
     _loadUserProfile();
-    homeViewModel.fetchDashboardData();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      homeViewModel.fetchDashboardData();
+    });
   }
 
   /// Fetches preferences synchronously on screen load without await
@@ -195,10 +200,22 @@ class _HomeBodyContentState extends State<_HomeBodyContent> {
     return Obx(() {
       final sections = homeViewModel.dashboardDataList;
 
-      if (homeViewModel.isLoading.value && sections.isEmpty) {
+      if (homeViewModel.isLoading.value) {
+          return const SizedBox(
+            width: double.infinity,
+            child: CommonShimmer(
+              itemCount: 8,
+              spacing: 14,
+              padding: EdgeInsets.zero,
+              shrinkWrap: true,
+            ),
+          );
+      }
+
+      if (homeViewModel.isError && homeViewModel.dashboardDataList.isEmpty) {
         return const Padding(
-          padding: EdgeInsets.symmetric(vertical: 48),
-          child: Center(child: CircularProgressIndicator()),
+          padding: EdgeInsets.only(top: 40),
+          child: CommonEmptyView(),
         );
       }
 

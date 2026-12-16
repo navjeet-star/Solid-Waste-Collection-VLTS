@@ -7,6 +7,7 @@ class CommonShimmer extends StatelessWidget {
   final double spacing;
   final EdgeInsetsGeometry padding;
   final double borderRadius;
+  final bool shrinkWrap;
 
   const CommonShimmer({
     super.key,
@@ -14,6 +15,7 @@ class CommonShimmer extends StatelessWidget {
     this.spacing = 12,
     this.padding = const EdgeInsets.all(16),
     this.borderRadius = 14,
+    this.shrinkWrap = false,
   });
 
   @override
@@ -29,14 +31,14 @@ class CommonShimmer extends StatelessWidget {
         ? Colors.grey.shade700
         : Colors.grey.shade100;
 
-    return SizedBox.expand(
-      child: Shimmer.fromColors(
-        baseColor: baseColor,
-        highlightColor: highlightColor,
-        child: ListView.separated(
-          padding: padding,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: itemCount,
+    final shimmer = Shimmer.fromColors(
+      baseColor: baseColor,
+      highlightColor: highlightColor,
+      child: ListView.separated(
+        shrinkWrap: shrinkWrap,
+        padding: padding,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: itemCount,
           separatorBuilder: (_, _) => Divider(
             height: 1,
             thickness: 1,
@@ -103,7 +105,8 @@ class CommonShimmer extends StatelessWidget {
             );
           },
         ),
-      ),
-    );
+      );
+
+    return shrinkWrap ? shimmer : SizedBox.expand(child: shimmer);
   }
 }

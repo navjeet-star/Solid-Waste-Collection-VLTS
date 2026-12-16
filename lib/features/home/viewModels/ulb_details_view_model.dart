@@ -39,11 +39,10 @@ class UlbDetailsViewModel extends BaseViewModel {
       final encryptedLoginId = encryptionHelper.aesEncryption(
         plainText: profile?.loginId ?? '',
       );
-      final trimmedUlbId = ulbId?.trim() ?? '';
       final requestBody = <String, dynamic>{
         'LoginID': encryptedLoginId,
-        if (trimmedUlbId.isNotEmpty)
-          'ULBID': encryptionHelper.aesEncryption(plainText: trimmedUlbId),
+        if (ulbId != null && ulbId.isNotEmpty)
+          'ULBID': encryptionHelper.aesEncryption(plainText: ulbId),
       };
 
       final result = await repository.getUlbWiseDetails(

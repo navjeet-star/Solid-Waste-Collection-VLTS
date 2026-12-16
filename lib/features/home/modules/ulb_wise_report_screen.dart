@@ -28,7 +28,10 @@ class _UlbWiseReportScreenState extends State<UlbWiseReportScreen> {
         ? Get.find<UlbDetailsViewModel>()
         : Get.put(UlbDetailsViewModel());
 
-    _ulbDetailsViewModel.fetchUlbWiseDetails(ulbId: _selectedUlbId);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _ulbDetailsViewModel.fetchUlbWiseDetails(ulbId: _selectedUlbId);
+    });
 
   }
 
@@ -37,7 +40,10 @@ class _UlbWiseReportScreenState extends State<UlbWiseReportScreen> {
     setState(() {
       _selectedUlbId = (option == null || option == CommonConstants.all) ? '' : option;
     });
-    _ulbDetailsViewModel.fetchUlbWiseDetails(ulbId: _selectedUlbId);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _ulbDetailsViewModel.fetchUlbWiseDetails(ulbId: _selectedUlbId);
+    });
   }
 
 
