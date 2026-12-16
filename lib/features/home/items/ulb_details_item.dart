@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
+import 'package:vlts_swc/extensions/Extensions.dart';
 import 'package:vlts_swc/models/UlbDetailsModel.dart';
 
 /// Reusable list item widget displaying a comprehensive, compact card for a ULB.
@@ -114,8 +115,8 @@ class UlbDetailsItem extends StatelessWidget {
                     child: _buildTargetMetricCell(
                       context: context,
                       title: strings.wards,
-                      registered: (item.wardsRegistered ?? 0).toInt(),
-                      target: (item.wardTarget ?? 0).toInt(),
+                      registered: item.wardsRegistered.toInt(),
+                      target: item.wardTarget.toInt(),
                       icon: Icons.grid_view_rounded,
                       color: colorScheme.primary,
                     ),
@@ -129,8 +130,8 @@ class UlbDetailsItem extends StatelessWidget {
                     child: _buildTargetMetricCell(
                       context: context,
                       title: strings.vehiclesRegistered,
-                      registered: (item.totalVehicles ?? 0).toInt(),
-                      target: (item.totalVehicleTarget ?? 0).toInt(),
+                      registered: item.totalVehicles.toInt(),
+                      target: item.totalVehicleTarget.toInt(),
                       icon: Icons.directions_bus_rounded,
                       color: colorScheme.tertiary,
                     ),
@@ -144,8 +145,8 @@ class UlbDetailsItem extends StatelessWidget {
                     child: _buildTargetMetricCell(
                       context: context,
                       title: strings.d2dVehicles,
-                      registered: (item.d2dVehiclesRegistered ?? 0).toInt(),
-                      target: (item.d2dVehicleTarget ?? 0).toInt(),
+                      registered: item.d2dVehiclesRegistered.toInt(),
+                      target: item.d2dVehicleTarget.toInt(),
                       icon: Icons.local_shipping_rounded,
                       color: colorScheme.tertiary,
                     ),
@@ -178,7 +179,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.sanitaryInspector,
-                          count: (item.sanitaryInspectorCount ?? 0).toInt(),
+                          count: item.sanitaryInspectorCount.toInt(),
                           icon: Icons.health_and_safety_outlined,
                         ),
                       ),
@@ -187,7 +188,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.environmentInspector,
-                          count: (item.environmentSupervisorCount ?? 0).toInt(),
+                          count: item.environmentSupervisorCount.toInt(),
                           icon: Icons.eco_outlined,
                         ),
                       ),
@@ -200,7 +201,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.sanitaryWorker,
-                          count: (item.sanitaryWorkerCount ?? 0).toInt(),
+                          count: item.sanitaryWorkerCount.toInt(),
                           icon: Icons.cleaning_services_outlined,
                         ),
                       ),
@@ -209,7 +210,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.driver,
-                          count: (item.driverCount ?? 0).toInt(),
+                          count: item.driverCount.toInt(),
                           icon: Icons.drive_eta_outlined,
                         ),
                       ),
@@ -222,7 +223,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.helper,
-                          count: (item.helperCount ?? 0).toInt(),
+                          count: item.helperCount.toInt(),
                           icon: Icons.support_outlined,
                         ),
                       ),
@@ -231,7 +232,7 @@ class UlbDetailsItem extends StatelessWidget {
                         child: _buildStaffItem(
                           context: context,
                           label: strings.employee,
-                          count: (item.totalEmployees ?? 0).toInt(),
+                          count: item.totalEmployees.toInt(),
                           icon: Icons.badge_outlined,
                           isHighlight: false,
                         ),

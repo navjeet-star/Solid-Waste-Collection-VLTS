@@ -37,4 +37,20 @@ void main() {
       expect(''.getInitials(fallback: 'EX'), 'EX');
     });
   });
+
+  group('Int parsing extensions', () {
+    test('parses valid integer strings and trims whitespace', () {
+      expect('42'.toInt(), 42);
+      expect(' 130 '.toIntOrNull(), 130);
+    });
+
+    test('handles null and invalid strings safely', () {
+      const String? nullString = null;
+      expect(nullString.toInt(), 0);
+      expect(nullString.toInt(fallback: -1), -1);
+      expect(nullString.toIntOrNull(), isNull);
+      expect('abc'.toInt(), 0);
+      expect('abc'.toIntOrNull(), isNull);
+    });
+  });
 }

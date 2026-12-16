@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:vlts_swc/extensions/Extensions.dart';
 
 /// Base response class for API models containing common fields:
 /// `Status` and `Message`.
@@ -86,7 +87,7 @@ class ApiResponse<T> extends BaseApiResponse {
     final rawStatus = json['status'];
     final int? parsedStatus = rawStatus is int
         ? rawStatus
-        : int.tryParse(rawStatus?.toString() ?? '');
+        : rawStatus?.toString().toIntOrNull();
 
     String? parsedMessage = (json['message'] is String ? json['message'] as String : null);
 

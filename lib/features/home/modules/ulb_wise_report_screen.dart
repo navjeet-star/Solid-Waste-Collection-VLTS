@@ -55,22 +55,22 @@ class _UlbWiseReportScreenState extends State<UlbWiseReportScreen> {
     final strings = context.l10n;
 
     return [
-      UlbMasterModel(isHeader: false, uLBId: 'all', uLBName: strings.allUlb, uLBType: ''),
-      UlbMasterModel(isHeader: true, uLBType: strings.nagarNigam, uLBTypeID: '4'),
-      UlbMasterModel(isHeader: false, uLBId: 'nn_1', uLBName: '1', uLBType: strings.nagarNigam, uLBTypeID: '4'),
-      UlbMasterModel(isHeader: false, uLBId: 'nn_2', uLBName: '2', uLBType: strings.nagarNigam, uLBTypeID: '4'),
-      UlbMasterModel(isHeader: false, uLBId: 'nn_3', uLBName: '3', uLBType: strings.nagarNigam, uLBTypeID: '4'),
-      UlbMasterModel(isHeader: false, uLBId: 'nn_4', uLBName: '4', uLBType: strings.nagarNigam, uLBTypeID: '4'),
-      UlbMasterModel(isHeader: true, uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
-      UlbMasterModel(isHeader: false, uLBId: 'npp_1', uLBName: '1', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
-      UlbMasterModel(isHeader: false, uLBId: 'npp_2', uLBName: '2', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
-      UlbMasterModel(isHeader: false, uLBId: 'npp_3', uLBName: '3', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
-      UlbMasterModel(isHeader: false, uLBId: 'npp_4', uLBName: '4', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
-      UlbMasterModel(isHeader: true, uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
-      UlbMasterModel(isHeader: false, uLBId: 'np_1', uLBName: '1', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
-      UlbMasterModel(isHeader: false, uLBId: 'np_2', uLBName: '2', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
-      UlbMasterModel(isHeader: false, uLBId: 'np_3', uLBName: '3', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
-      UlbMasterModel(isHeader: false, uLBId: 'np_4', uLBName: '4', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
+      UlbMasterModel(isHeader: false, ulbId: '', ulbName: strings.allUlb, ulbType: ''),
+      UlbMasterModel(isHeader: true, ulbType: strings.nagarNigam, ulbTypeId: ''),
+      // UlbMasterModel(isHeader: false, ulbId: 'nn_1', ulbName: '1', ulbType: strings.nagarNigam, ulbTypeId: '4'),
+      // UlbMasterModel(isHeader: false, ulbId: 'nn_2', ulbName: '2', ulbType: strings.nagarNigam, ulbTypeId: '4'),
+      // UlbMasterModel(isHeader: false, ulbId: 'nn_3', ulbName: '3', ulbType: strings.nagarNigam, ulbTypeId: '4'),
+      // UlbMasterModel(isHeader: false, ulbId: 'nn_4', ulbName: '4', ulbType: strings.nagarNigam, ulbTypeId: '4'),
+      // UlbMasterModel(isHeader: true, ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
+      // UlbMasterModel(isHeader: false, ulbId: 'npp_1', ulbName: '1', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
+      // UlbMasterModel(isHeader: false, ulbId: 'npp_2', ulbName: '2', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
+      // UlbMasterModel(isHeader: false, ulbId: 'npp_3', ulbName: '3', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
+      // UlbMasterModel(isHeader: false, ulbId: 'npp_4', ulbName: '4', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
+      // UlbMasterModel(isHeader: true, ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
+      // UlbMasterModel(isHeader: false, ulbId: 'np_1', ulbName: '1', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
+      // UlbMasterModel(isHeader: false, ulbId: 'np_2', ulbName: '2', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
+      // UlbMasterModel(isHeader: false, ulbId: 'np_3', ulbName: '3', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
+      // UlbMasterModel(isHeader: false, ulbId: 'np_4', ulbName: '4', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
     ];
   }
 

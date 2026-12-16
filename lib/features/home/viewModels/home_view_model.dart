@@ -158,15 +158,11 @@ class HomeViewModel extends BaseViewModel {
           final list = response.data ?? <UlbMasterModel>[];
           if (list.isNotEmpty) {
             ulbMasterList.assignAll(list);
-          } else if (ulbMasterList.isEmpty) {
-           ulbMasterList.assignAll(UlbMasterModel.sampleList);
           }
         },
       );
     } catch (e) {
-      if (ulbMasterList.isEmpty) {
-        ulbMasterList.assignAll(UlbMasterModel.sampleList);
-      }
+      showToast(e.toString());
     }
   }
 }

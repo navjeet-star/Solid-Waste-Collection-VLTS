@@ -23,6 +23,12 @@ extension StringExtensions on String {
 
   /// Convenience getter alias for [getInitials].
   String get initials => getInitials();
+
+  /// Safely parses this string into an [int], or returns `null` if invalid.
+  int? toIntOrNull() => int.tryParse(trim());
+
+  /// Safely parses this string into an [int], returning [fallback] (`0`) if invalid.
+  int toInt({int fallback = 0}) => toIntOrNull() ?? fallback;
 }
 
 /// Extensions on nullable [String?] to handle null-safe initials.
@@ -36,4 +42,14 @@ extension NullableStringExtensions on String? {
 
   /// Convenience getter alias for [getInitialsOrFallback].
   String get initialsOrFallback => getInitialsOrFallback();
+
+  /// Safely parses a nullable string into an [int], or returns `null` if null/invalid.
+  int? toIntOrNull() {
+    final str = this;
+    if (str == null) return null;
+    return int.tryParse(str.trim());
+  }
+
+  /// Safely parses a nullable string into an [int], returning [fallback] (`0`) if null/invalid.
+  int toInt({int fallback = 0}) => toIntOrNull() ?? fallback;
 }

@@ -1,9 +1,14 @@
 import 'dart:convert';
 
 import 'package:vlts_swc/core/network/base_api_response.dart';
+import 'package:vlts_swc/extensions/Extensions.dart';
 import 'package:vlts_swc/models/ProfileModel.dart';
 import 'Tokens.dart';
 
+/// Status : 200
+/// Message : "User authenticated successfully."
+/// Tokens : {"AccessToken":"...","RefreshToken":"..."}
+/// ProfileDetail : {...}
 
 LoginModel loginModelFromJson(String str) =>
     LoginModel.fromJson(json.decode(str));
@@ -25,7 +30,7 @@ class LoginModel extends BaseApiResponse {
     final rawStatus = json['status'];
     final parsedStatus = rawStatus is int
         ? rawStatus
-        : int.tryParse(rawStatus?.toString() ?? '');
+        : rawStatus?.toString().toIntOrNull();
     final rawTokens = json['tokens'];
     final rawProfile = json['profile_detail'];
     return LoginModel(
@@ -41,7 +46,7 @@ class LoginModel extends BaseApiResponse {
     int? status,
     String? message,
     Tokens? tokens,
-    ProfileModel? profileModel,
+    ProfileModel? profileDetail,
   }) =>
       LoginModel(
         status: status ?? this.status,

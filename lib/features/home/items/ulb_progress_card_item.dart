@@ -20,7 +20,7 @@ class UlbProgressListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
-    final coverage = (item.routeCoveragePct ?? 0).toDouble();
+    final coverage = double.tryParse(item.routeCoveragePct ?? '0') ?? 0.0;
     final active = item.activeVehicles ?? 0;
     final total = item.totalVehicles ?? 0;
     final fleetActiveText = '$active/$total';

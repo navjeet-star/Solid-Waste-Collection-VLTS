@@ -42,28 +42,14 @@ class _CommonGroupedDropdownState<T> extends State<CommonGroupedDropdown<T>> {
     return Obx(() => _buildDropdown(context, _resolveItems(context)));
   }
 
-  IconData _headerIcon(UlbMasterModel item) {
-    final typeId = (item.uLBTypeID ?? '').trim();
-    if (typeId == '4' ) {
-      return Icons.account_balance_rounded;
-    }
-    if (typeId == '5' ) {
-      return Icons.domain_rounded;
-    }
-    if (typeId == '7' ) {
-      return Icons.holiday_village_rounded;
-    }
-    return Icons.location_city_rounded;
-  }
-
   List<UlbMasterModel> _resolveItems(BuildContext context) {
     final strings = context.l10n;
     return [
         UlbMasterModel(
           isHeader: false,
-          uLBId: 'all',
-          uLBName: strings.allUlb,
-          uLBType: '',
+          ulbId: '',
+          ulbName: strings.allUlb,
+          ulbType: '',
         ),
       ..._homeViewModel.ulbMasterList,
     ];
@@ -75,7 +61,7 @@ class _CommonGroupedDropdownState<T> extends State<CommonGroupedDropdown<T>> {
     final effectiveRadius = BorderRadius.circular(12);
 
     final hasMatchingValue = widget.value != null &&
-        items.any((item) => item.isHeader != true && item.uLBId == widget.value);
+        items.any((item) => item.isHeader != true && item.ulbId == widget.value);
     final T? effectiveValue = hasMatchingValue ? widget.value : null;
 
     return Container(
@@ -99,24 +85,18 @@ class _CommonGroupedDropdownState<T> extends State<CommonGroupedDropdown<T>> {
             color: colorScheme.onSurfaceVariant,
             size: 22,
           ),
-          hint: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  widget.hintText,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
+          hint: Text(
+            widget.hintText,
+            style: TextStyle(
+              fontSize: 14,
+              color: colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
+            ),
+            overflow: TextOverflow.ellipsis,
           ),
           // Custom closed-box display: shows Option label
           selectedItemBuilder: (context) {
             return items.map((item) {
-              final optionLabel = item.uLBName ?? '';
+              final optionLabel = item.ulbName ?? '';
               return Row(
                 children: [
                   Expanded(
@@ -138,7 +118,7 @@ class _CommonGroupedDropdownState<T> extends State<CommonGroupedDropdown<T>> {
           items: items.map((item) {
             if (item.isHeader == true) {
               // ---------------- Non-selectable Category Header ----------------
-              final headerTitle = (item.uLBType ?? '').trim();
+              final headerTitle = (item.ulbType ?? '').trim();
               return DropdownMenuItem<T>(
                 enabled: false,
                 value: null,
@@ -148,7 +128,7 @@ class _CommonGroupedDropdownState<T> extends State<CommonGroupedDropdown<T>> {
                   child: Row(
                     children: [
                       Icon(
-                        _headerIcon(item),
+                        Icons.location_city_rounded,
                         size: 15,
                         color: colorScheme.primary,
                       ),
@@ -172,8 +152,8 @@ class _CommonGroupedDropdownState<T> extends State<CommonGroupedDropdown<T>> {
             }
 
             // ---------------- Selectable Option Item ----------------
-            final optionValue = (item.uLBId ?? '') as T;
-            final optionLabel = item.uLBName ?? '';
+            final optionValue = (item.ulbId ?? '') as T;
+            final optionLabel = item.ulbName ?? '';
 
             return DropdownMenuItem<T>(
               value: optionValue,

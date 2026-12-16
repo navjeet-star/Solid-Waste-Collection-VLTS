@@ -21,7 +21,8 @@ class CommonConstants {
   static const int ulbPerformanceTypeId = 5;
 
 
-  static const int typeAttendence = 1;
+  static const String typeAttendence ="1";
+  static const String all = 'all';
 
 }
 

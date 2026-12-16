@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart' hide Response;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:vlts_swc/core/aes_encypt.dart';
+import 'package:vlts_swc/extensions/Extensions.dart';
 import 'package:vlts_swc/models/Tokens.dart';
 import '../../app/routes/app_pages.dart';
 import '../../common_utils/common_functions.dart';
@@ -137,7 +138,7 @@ class ApiClient {
     final rawStatus = data['Status'] ?? data['status'];
     final status = rawStatus is int
         ? rawStatus
-        : int.tryParse(rawStatus?.toString() ?? '');
+        : rawStatus?.toString().toIntOrNull();
     return status == 401;
   }
 
@@ -204,7 +205,7 @@ class ApiClient {
         final rawStatus = data['Status'] ?? data['status'];
         final status = rawStatus is int
             ? rawStatus
-            : int.tryParse(rawStatus?.toString() ?? '');
+            : rawStatus?.toString().toIntOrNull();
         final isSuccess = status != null && status >= 200 && status <= 299;
 
         if (isSuccess) {

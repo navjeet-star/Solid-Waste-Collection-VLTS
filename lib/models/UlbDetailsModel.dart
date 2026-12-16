@@ -1,107 +1,109 @@
 import 'Attendance.dart';
 import 'dart:convert';
 
-/// ulb_id : 248449
-/// ulb_name : "Almora"
-/// ulb_type_id : 4
-/// ulb_type_name : "Nagar Nigam"
-/// score : 0
-/// route_coverage_pct : 0.00
-/// total_assigned_route_km : 0.00
-/// total_matched_route_km : 0.00
-/// uncovered_route_km : 0.00
-/// wards_registered : 40
-/// ward_target : 40
-/// total_wards : 40
-/// wards_covered : 0
-/// wards_not_covered : 0
-/// vehicles_reached_ward : 0
-/// vehicles_not_reached_ward : 0
-/// d2d_vehicles_registered : 6
-/// d2d_vehicle_target : 8
-/// total_vehicles : 7
-/// total_vehicle_target : 8
-/// active_vehicles : 0
-/// not_reporting : 7
-/// vehicles_never_sent_data : 0
-/// total_employees : 141
-/// sanitary_inspector_count : 1
-/// sanitary_inspectors_registered : 1
-/// sanitary_inspector_target : 1
-/// environment_supervisor_count : 10
-/// environment_supervisors_registered : 10
-/// environment_supervisor_target : 10
-/// sanitary_worker_count : 119
-/// sanitary_workers_registered : 119
-/// sanitary_worker_target : 130
-/// driver_count : 7
-/// drivers_registered : 7
-/// driver_target : 7
-/// helper_count : 4
-/// helpers_registered : 4
-/// helper_target : 14
-/// attendance : [{"present_count":"0","absent_count":"0","leave_count":"0","not_marked_count":"130","present_percentage":"0.00","absent_percentage":"0.00","leave_percentage":"0.00","not_marked_percentage":"100.00"}]
+/// ulb_id : ""
+/// ulb_name : ""
+/// ulb_type_id : ""
+/// ulb_type_name : ""
+/// score : ""
+/// total_wards : ""
+/// wards_registered : ""
+/// ward_target : ""
+/// wards_covered : ""
+/// wards_not_covered : ""
+/// vehicles_reached_ward : ""
+/// vehicles_not_reached_ward : ""
+/// route_coverage_pct : ""
+/// total_assigned_route_km : ""
+/// total_matched_route_km : ""
+/// uncovered_route_km : ""
+/// d2d_vehicles_registered : ""
+/// d2d_vehicle_target : ""
+/// total_vehicles : ""
+/// total_vehicle_target : ""
+/// active_vehicles : ""
+/// not_reporting : ""
+/// vehicles_never_sent_data : ""
+/// total_employee : ""
+/// total_employees : ""
+/// sanitary_inspector_count : ""
+/// sanitary_inspectors_registered : ""
+/// sanitary_inspector_target : ""
+/// environment_supervisor_count : ""
+/// environment_supervisors_registered : ""
+/// environment_supervisor_target : ""
+/// sanitary_worker_count : ""
+/// sanitary_workers_registered : ""
+/// sanitary_worker_target : ""
+/// driver_count : ""
+/// drivers_registered : ""
+/// driver_target : ""
+/// helper_count : ""
+/// helpers_registered : ""
+/// helper_target : ""
+/// attendance : [{"present_count":"","absent_count":"","leave_count":"","not_marked_count":"","present_percentage":"","absent_percentage":"","leave_percentage":"","not_marked_percentage":""}]
 
 UlbDetailsModel ulbDetailsModelFromJson(String str) => UlbDetailsModel.fromJson(json.decode(str));
 String ulbDetailsModelToJson(UlbDetailsModel data) => json.encode(data.toJson());
 class UlbDetailsModel {
   UlbDetailsModel({
-      num? ulbId, 
+      String? ulbId, 
       String? ulbName, 
-      num? ulbTypeId, 
+      String? ulbTypeId, 
       String? ulbTypeName, 
-      num? score, 
-      num? routeCoveragePct, 
-      num? totalAssignedRouteKm, 
-      num? totalMatchedRouteKm, 
-      num? uncoveredRouteKm, 
-      num? wardsRegistered, 
-      num? wardTarget, 
-      num? totalWards, 
-      num? wardsCovered, 
-      num? wardsNotCovered, 
-      num? vehiclesReachedWard, 
-      num? vehiclesNotReachedWard, 
-      num? d2dVehiclesRegistered, 
-      num? d2dVehicleTarget, 
-      num? totalVehicles, 
-      num? totalVehicleTarget, 
-      num? activeVehicles, 
-      num? notReporting, 
-      num? vehiclesNeverSentData, 
-      num? totalEmployees, 
-      num? sanitaryInspectorCount, 
-      num? sanitaryInspectorsRegistered, 
-      num? sanitaryInspectorTarget, 
-      num? environmentSupervisorCount, 
-      num? environmentSupervisorsRegistered, 
-      num? environmentSupervisorTarget, 
-      num? sanitaryWorkerCount, 
-      num? sanitaryWorkersRegistered, 
-      num? sanitaryWorkerTarget, 
-      num? driverCount, 
-      num? driversRegistered, 
-      num? driverTarget, 
-      num? helperCount, 
-      num? helpersRegistered, 
-      num? helperTarget, 
+      String? score, 
+      String? totalWards, 
+      String? wardsRegistered, 
+      String? wardTarget, 
+      String? wardsCovered, 
+      String? wardsNotCovered, 
+      String? vehiclesReachedWard, 
+      String? vehiclesNotReachedWard, 
+      String? routeCoveragePct, 
+      String? totalAssignedRouteKm, 
+      String? totalMatchedRouteKm, 
+      String? uncoveredRouteKm, 
+      String? d2dVehiclesRegistered, 
+      String? d2dVehicleTarget, 
+      String? totalVehicles, 
+      String? totalVehicleTarget, 
+      String? activeVehicles, 
+      String? notReporting, 
+      String? vehiclesNeverSentData, 
+      String? totalEmployee, 
+      String? totalEmployees, 
+      String? sanitaryInspectorCount, 
+      String? sanitaryInspectorsRegistered, 
+      String? sanitaryInspectorTarget, 
+      String? environmentSupervisorCount, 
+      String? environmentSupervisorsRegistered, 
+      String? environmentSupervisorTarget, 
+      String? sanitaryWorkerCount, 
+      String? sanitaryWorkersRegistered, 
+      String? sanitaryWorkerTarget, 
+      String? driverCount, 
+      String? driversRegistered, 
+      String? driverTarget, 
+      String? helperCount, 
+      String? helpersRegistered, 
+      String? helperTarget, 
       List<Attendance>? attendance,}){
     _ulbId = ulbId;
     _ulbName = ulbName;
     _ulbTypeId = ulbTypeId;
     _ulbTypeName = ulbTypeName;
     _score = score;
-    _routeCoveragePct = routeCoveragePct;
-    _totalAssignedRouteKm = totalAssignedRouteKm;
-    _totalMatchedRouteKm = totalMatchedRouteKm;
-    _uncoveredRouteKm = uncoveredRouteKm;
+    _totalWards = totalWards;
     _wardsRegistered = wardsRegistered;
     _wardTarget = wardTarget;
-    _totalWards = totalWards;
     _wardsCovered = wardsCovered;
     _wardsNotCovered = wardsNotCovered;
     _vehiclesReachedWard = vehiclesReachedWard;
     _vehiclesNotReachedWard = vehiclesNotReachedWard;
+    _routeCoveragePct = routeCoveragePct;
+    _totalAssignedRouteKm = totalAssignedRouteKm;
+    _totalMatchedRouteKm = totalMatchedRouteKm;
+    _uncoveredRouteKm = uncoveredRouteKm;
     _d2dVehiclesRegistered = d2dVehiclesRegistered;
     _d2dVehicleTarget = d2dVehicleTarget;
     _totalVehicles = totalVehicles;
@@ -109,6 +111,7 @@ class UlbDetailsModel {
     _activeVehicles = activeVehicles;
     _notReporting = notReporting;
     _vehiclesNeverSentData = vehiclesNeverSentData;
+    _totalEmployee = totalEmployee;
     _totalEmployees = totalEmployees;
     _sanitaryInspectorCount = sanitaryInspectorCount;
     _sanitaryInspectorsRegistered = sanitaryInspectorsRegistered;
@@ -129,23 +132,22 @@ class UlbDetailsModel {
 }
 
   UlbDetailsModel.fromJson(dynamic json) {
-    if (json is! Map) return;
     _ulbId = json['ulb_id'];
-    _ulbName = json['ulb_name']?.toString();
+    _ulbName = json['ulb_name'];
     _ulbTypeId = json['ulb_type_id'];
     _ulbTypeName = json['ulb_type_name'];
     _score = json['score'];
-    _routeCoveragePct = json['route_coverage_pct'];
-    _totalAssignedRouteKm = json['total_assigned_route_km'];
-    _totalMatchedRouteKm = json['total_matched_route_km'];
-    _uncoveredRouteKm = json['uncovered_route_km'];
+    _totalWards = json['total_wards'];
     _wardsRegistered = json['wards_registered'];
     _wardTarget = json['ward_target'];
-    _totalWards = json['total_wards'];
     _wardsCovered = json['wards_covered'];
     _wardsNotCovered = json['wards_not_covered'];
     _vehiclesReachedWard = json['vehicles_reached_ward'];
     _vehiclesNotReachedWard = json['vehicles_not_reached_ward'];
+    _routeCoveragePct = json['route_coverage_pct'];
+    _totalAssignedRouteKm = json['total_assigned_route_km'];
+    _totalMatchedRouteKm = json['total_matched_route_km'];
+    _uncoveredRouteKm = json['uncovered_route_km'];
     _d2dVehiclesRegistered = json['d2d_vehicles_registered'];
     _d2dVehicleTarget = json['d2d_vehicle_target'];
     _totalVehicles = json['total_vehicles'];
@@ -153,6 +155,7 @@ class UlbDetailsModel {
     _activeVehicles = json['active_vehicles'];
     _notReporting = json['not_reporting'];
     _vehiclesNeverSentData = json['vehicles_never_sent_data'];
+    _totalEmployee = json['total_employee'];
     _totalEmployees = json['total_employees'];
     _sanitaryInspectorCount = json['sanitary_inspector_count'];
     _sanitaryInspectorsRegistered = json['sanitary_inspectors_registered'];
@@ -176,102 +179,104 @@ class UlbDetailsModel {
       });
     }
   }
-  num? _ulbId;
+  String? _ulbId;
   String? _ulbName;
-  num? _ulbTypeId;
+  String? _ulbTypeId;
   String? _ulbTypeName;
-  num? _score;
-  num? _routeCoveragePct;
-  num? _totalAssignedRouteKm;
-  num? _totalMatchedRouteKm;
-  num? _uncoveredRouteKm;
-  num? _wardsRegistered;
-  num? _wardTarget;
-  num? _totalWards;
-  num? _wardsCovered;
-  num? _wardsNotCovered;
-  num? _vehiclesReachedWard;
-  num? _vehiclesNotReachedWard;
-  num? _d2dVehiclesRegistered;
-  num? _d2dVehicleTarget;
-  num? _totalVehicles;
-  num? _totalVehicleTarget;
-  num? _activeVehicles;
-  num? _notReporting;
-  num? _vehiclesNeverSentData;
-  num? _totalEmployees;
-  num? _sanitaryInspectorCount;
-  num? _sanitaryInspectorsRegistered;
-  num? _sanitaryInspectorTarget;
-  num? _environmentSupervisorCount;
-  num? _environmentSupervisorsRegistered;
-  num? _environmentSupervisorTarget;
-  num? _sanitaryWorkerCount;
-  num? _sanitaryWorkersRegistered;
-  num? _sanitaryWorkerTarget;
-  num? _driverCount;
-  num? _driversRegistered;
-  num? _driverTarget;
-  num? _helperCount;
-  num? _helpersRegistered;
-  num? _helperTarget;
+  String? _score;
+  String? _totalWards;
+  String? _wardsRegistered;
+  String? _wardTarget;
+  String? _wardsCovered;
+  String? _wardsNotCovered;
+  String? _vehiclesReachedWard;
+  String? _vehiclesNotReachedWard;
+  String? _routeCoveragePct;
+  String? _totalAssignedRouteKm;
+  String? _totalMatchedRouteKm;
+  String? _uncoveredRouteKm;
+  String? _d2dVehiclesRegistered;
+  String? _d2dVehicleTarget;
+  String? _totalVehicles;
+  String? _totalVehicleTarget;
+  String? _activeVehicles;
+  String? _notReporting;
+  String? _vehiclesNeverSentData;
+  String? _totalEmployee;
+  String? _totalEmployees;
+  String? _sanitaryInspectorCount;
+  String? _sanitaryInspectorsRegistered;
+  String? _sanitaryInspectorTarget;
+  String? _environmentSupervisorCount;
+  String? _environmentSupervisorsRegistered;
+  String? _environmentSupervisorTarget;
+  String? _sanitaryWorkerCount;
+  String? _sanitaryWorkersRegistered;
+  String? _sanitaryWorkerTarget;
+  String? _driverCount;
+  String? _driversRegistered;
+  String? _driverTarget;
+  String? _helperCount;
+  String? _helpersRegistered;
+  String? _helperTarget;
   List<Attendance>? _attendance;
-UlbDetailsModel copyWith({  num? ulbId,
+UlbDetailsModel copyWith({  String? ulbId,
   String? ulbName,
-  num? ulbTypeId,
+  String? ulbTypeId,
   String? ulbTypeName,
-  num? score,
-  num? routeCoveragePct,
-  num? totalAssignedRouteKm,
-  num? totalMatchedRouteKm,
-  num? uncoveredRouteKm,
-  num? wardsRegistered,
-  num? wardTarget,
-  num? totalWards,
-  num? wardsCovered,
-  num? wardsNotCovered,
-  num? vehiclesReachedWard,
-  num? vehiclesNotReachedWard,
-  num? d2dVehiclesRegistered,
-  num? d2dVehicleTarget,
-  num? totalVehicles,
-  num? totalVehicleTarget,
-  num? activeVehicles,
-  num? notReporting,
-  num? vehiclesNeverSentData,
-  num? totalEmployees,
-  num? sanitaryInspectorCount,
-  num? sanitaryInspectorsRegistered,
-  num? sanitaryInspectorTarget,
-  num? environmentSupervisorCount,
-  num? environmentSupervisorsRegistered,
-  num? environmentSupervisorTarget,
-  num? sanitaryWorkerCount,
-  num? sanitaryWorkersRegistered,
-  num? sanitaryWorkerTarget,
-  num? driverCount,
-  num? driversRegistered,
-  num? driverTarget,
-  num? helperCount,
-  num? helpersRegistered,
-  num? helperTarget,
+  String? score,
+  String? totalWards,
+  String? wardsRegistered,
+  String? wardTarget,
+  String? wardsCovered,
+  String? wardsNotCovered,
+  String? vehiclesReachedWard,
+  String? vehiclesNotReachedWard,
+  String? routeCoveragePct,
+  String? totalAssignedRouteKm,
+  String? totalMatchedRouteKm,
+  String? uncoveredRouteKm,
+  String? d2dVehiclesRegistered,
+  String? d2dVehicleTarget,
+  String? totalVehicles,
+  String? totalVehicleTarget,
+  String? activeVehicles,
+  String? notReporting,
+  String? vehiclesNeverSentData,
+  String? totalEmployee,
+  String? totalEmployees,
+  String? sanitaryInspectorCount,
+  String? sanitaryInspectorsRegistered,
+  String? sanitaryInspectorTarget,
+  String? environmentSupervisorCount,
+  String? environmentSupervisorsRegistered,
+  String? environmentSupervisorTarget,
+  String? sanitaryWorkerCount,
+  String? sanitaryWorkersRegistered,
+  String? sanitaryWorkerTarget,
+  String? driverCount,
+  String? driversRegistered,
+  String? driverTarget,
+  String? helperCount,
+  String? helpersRegistered,
+  String? helperTarget,
   List<Attendance>? attendance,
 }) => UlbDetailsModel(  ulbId: ulbId ?? _ulbId,
   ulbName: ulbName ?? _ulbName,
   ulbTypeId: ulbTypeId ?? _ulbTypeId,
   ulbTypeName: ulbTypeName ?? _ulbTypeName,
   score: score ?? _score,
-  routeCoveragePct: routeCoveragePct ?? _routeCoveragePct,
-  totalAssignedRouteKm: totalAssignedRouteKm ?? _totalAssignedRouteKm,
-  totalMatchedRouteKm: totalMatchedRouteKm ?? _totalMatchedRouteKm,
-  uncoveredRouteKm: uncoveredRouteKm ?? _uncoveredRouteKm,
+  totalWards: totalWards ?? _totalWards,
   wardsRegistered: wardsRegistered ?? _wardsRegistered,
   wardTarget: wardTarget ?? _wardTarget,
-  totalWards: totalWards ?? _totalWards,
   wardsCovered: wardsCovered ?? _wardsCovered,
   wardsNotCovered: wardsNotCovered ?? _wardsNotCovered,
   vehiclesReachedWard: vehiclesReachedWard ?? _vehiclesReachedWard,
   vehiclesNotReachedWard: vehiclesNotReachedWard ?? _vehiclesNotReachedWard,
+  routeCoveragePct: routeCoveragePct ?? _routeCoveragePct,
+  totalAssignedRouteKm: totalAssignedRouteKm ?? _totalAssignedRouteKm,
+  totalMatchedRouteKm: totalMatchedRouteKm ?? _totalMatchedRouteKm,
+  uncoveredRouteKm: uncoveredRouteKm ?? _uncoveredRouteKm,
   d2dVehiclesRegistered: d2dVehiclesRegistered ?? _d2dVehiclesRegistered,
   d2dVehicleTarget: d2dVehicleTarget ?? _d2dVehicleTarget,
   totalVehicles: totalVehicles ?? _totalVehicles,
@@ -279,6 +284,7 @@ UlbDetailsModel copyWith({  num? ulbId,
   activeVehicles: activeVehicles ?? _activeVehicles,
   notReporting: notReporting ?? _notReporting,
   vehiclesNeverSentData: vehiclesNeverSentData ?? _vehiclesNeverSentData,
+  totalEmployee: totalEmployee ?? _totalEmployee,
   totalEmployees: totalEmployees ?? _totalEmployees,
   sanitaryInspectorCount: sanitaryInspectorCount ?? _sanitaryInspectorCount,
   sanitaryInspectorsRegistered: sanitaryInspectorsRegistered ?? _sanitaryInspectorsRegistered,
@@ -297,45 +303,46 @@ UlbDetailsModel copyWith({  num? ulbId,
   helperTarget: helperTarget ?? _helperTarget,
   attendance: attendance ?? _attendance,
 );
-  num? get ulbId => _ulbId;
+  String? get ulbId => _ulbId;
   String? get ulbName => _ulbName;
-  num? get ulbTypeId => _ulbTypeId;
+  String? get ulbTypeId => _ulbTypeId;
   String? get ulbTypeName => _ulbTypeName;
-  num? get score => _score;
-  num? get routeCoveragePct => _routeCoveragePct;
-  num? get totalAssignedRouteKm => _totalAssignedRouteKm;
-  num? get totalMatchedRouteKm => _totalMatchedRouteKm;
-  num? get uncoveredRouteKm => _uncoveredRouteKm;
-  num? get wardsRegistered => _wardsRegistered;
-  num? get wardTarget => _wardTarget;
-  num? get totalWards => _totalWards;
-  num? get wardsCovered => _wardsCovered;
-  num? get wardsNotCovered => _wardsNotCovered;
-  num? get vehiclesReachedWard => _vehiclesReachedWard;
-  num? get vehiclesNotReachedWard => _vehiclesNotReachedWard;
-  num? get d2dVehiclesRegistered => _d2dVehiclesRegistered;
-  num? get d2dVehicleTarget => _d2dVehicleTarget;
-  num? get totalVehicles => _totalVehicles;
-  num? get totalVehicleTarget => _totalVehicleTarget;
-  num? get activeVehicles => _activeVehicles;
-  num? get notReporting => _notReporting;
-  num? get vehiclesNeverSentData => _vehiclesNeverSentData;
-  num? get totalEmployees => _totalEmployees;
-  num? get sanitaryInspectorCount => _sanitaryInspectorCount;
-  num? get sanitaryInspectorsRegistered => _sanitaryInspectorsRegistered;
-  num? get sanitaryInspectorTarget => _sanitaryInspectorTarget;
-  num? get environmentSupervisorCount => _environmentSupervisorCount;
-  num? get environmentSupervisorsRegistered => _environmentSupervisorsRegistered;
-  num? get environmentSupervisorTarget => _environmentSupervisorTarget;
-  num? get sanitaryWorkerCount => _sanitaryWorkerCount;
-  num? get sanitaryWorkersRegistered => _sanitaryWorkersRegistered;
-  num? get sanitaryWorkerTarget => _sanitaryWorkerTarget;
-  num? get driverCount => _driverCount;
-  num? get driversRegistered => _driversRegistered;
-  num? get driverTarget => _driverTarget;
-  num? get helperCount => _helperCount;
-  num? get helpersRegistered => _helpersRegistered;
-  num? get helperTarget => _helperTarget;
+  String? get score => _score;
+  String? get totalWards => _totalWards;
+  String? get wardsRegistered => _wardsRegistered;
+  String? get wardTarget => _wardTarget;
+  String? get wardsCovered => _wardsCovered;
+  String? get wardsNotCovered => _wardsNotCovered;
+  String? get vehiclesReachedWard => _vehiclesReachedWard;
+  String? get vehiclesNotReachedWard => _vehiclesNotReachedWard;
+  String? get routeCoveragePct => _routeCoveragePct;
+  String? get totalAssignedRouteKm => _totalAssignedRouteKm;
+  String? get totalMatchedRouteKm => _totalMatchedRouteKm;
+  String? get uncoveredRouteKm => _uncoveredRouteKm;
+  String? get d2dVehiclesRegistered => _d2dVehiclesRegistered;
+  String? get d2dVehicleTarget => _d2dVehicleTarget;
+  String? get totalVehicles => _totalVehicles;
+  String? get totalVehicleTarget => _totalVehicleTarget;
+  String? get activeVehicles => _activeVehicles;
+  String? get notReporting => _notReporting;
+  String? get vehiclesNeverSentData => _vehiclesNeverSentData;
+  String? get totalEmployee => _totalEmployee;
+  String? get totalEmployees => _totalEmployees;
+  String? get sanitaryInspectorCount => _sanitaryInspectorCount;
+  String? get sanitaryInspectorsRegistered => _sanitaryInspectorsRegistered;
+  String? get sanitaryInspectorTarget => _sanitaryInspectorTarget;
+  String? get environmentSupervisorCount => _environmentSupervisorCount;
+  String? get environmentSupervisorsRegistered => _environmentSupervisorsRegistered;
+  String? get environmentSupervisorTarget => _environmentSupervisorTarget;
+  String? get sanitaryWorkerCount => _sanitaryWorkerCount;
+  String? get sanitaryWorkersRegistered => _sanitaryWorkersRegistered;
+  String? get sanitaryWorkerTarget => _sanitaryWorkerTarget;
+  String? get driverCount => _driverCount;
+  String? get driversRegistered => _driversRegistered;
+  String? get driverTarget => _driverTarget;
+  String? get helperCount => _helperCount;
+  String? get helpersRegistered => _helpersRegistered;
+  String? get helperTarget => _helperTarget;
   List<Attendance>? get attendance => _attendance;
 
   Map<String, dynamic> toJson() {
@@ -345,17 +352,17 @@ UlbDetailsModel copyWith({  num? ulbId,
     map['ulb_type_id'] = _ulbTypeId;
     map['ulb_type_name'] = _ulbTypeName;
     map['score'] = _score;
-    map['route_coverage_pct'] = _routeCoveragePct;
-    map['total_assigned_route_km'] = _totalAssignedRouteKm;
-    map['total_matched_route_km'] = _totalMatchedRouteKm;
-    map['uncovered_route_km'] = _uncoveredRouteKm;
+    map['total_wards'] = _totalWards;
     map['wards_registered'] = _wardsRegistered;
     map['ward_target'] = _wardTarget;
-    map['total_wards'] = _totalWards;
     map['wards_covered'] = _wardsCovered;
     map['wards_not_covered'] = _wardsNotCovered;
     map['vehicles_reached_ward'] = _vehiclesReachedWard;
     map['vehicles_not_reached_ward'] = _vehiclesNotReachedWard;
+    map['route_coverage_pct'] = _routeCoveragePct;
+    map['total_assigned_route_km'] = _totalAssignedRouteKm;
+    map['total_matched_route_km'] = _totalMatchedRouteKm;
+    map['uncovered_route_km'] = _uncoveredRouteKm;
     map['d2d_vehicles_registered'] = _d2dVehiclesRegistered;
     map['d2d_vehicle_target'] = _d2dVehicleTarget;
     map['total_vehicles'] = _totalVehicles;
@@ -363,6 +370,7 @@ UlbDetailsModel copyWith({  num? ulbId,
     map['active_vehicles'] = _activeVehicles;
     map['not_reporting'] = _notReporting;
     map['vehicles_never_sent_data'] = _vehiclesNeverSentData;
+    map['total_employee'] = _totalEmployee;
     map['total_employees'] = _totalEmployees;
     map['sanitary_inspector_count'] = _sanitaryInspectorCount;
     map['sanitary_inspectors_registered'] = _sanitaryInspectorsRegistered;

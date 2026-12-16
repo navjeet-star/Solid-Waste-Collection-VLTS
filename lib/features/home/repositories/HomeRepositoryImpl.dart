@@ -47,7 +47,7 @@ class HomeRepositoryImpl implements HomeRepository {
         (data) => (data is List)
             ? data.map((e) => UlbDetailsModel.fromJson(e)).toList()
             : <UlbDetailsModel>[],
-        dataKey: 'attendance_status_list',
+        dataKey: 'data',
       ),
     );
   }
@@ -62,7 +62,7 @@ class HomeRepositoryImpl implements HomeRepository {
         (data) => (data is List)
             ? data.map((e) => UlbMasterModel.fromJson(e)).toList()
             : <UlbMasterModel>[],
-        dataKey: 'ULBNameList',
+        dataKey: 'ulb_name_list',
       ),
     );
   }

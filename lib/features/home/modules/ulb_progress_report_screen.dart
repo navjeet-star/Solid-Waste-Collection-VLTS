@@ -54,22 +54,22 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
     final strings = context.l10n;
 
     return [
-      UlbMasterModel(isHeader: false, uLBId: 'all', uLBName: strings.allUlb, uLBType: ''),
-      UlbMasterModel(isHeader: true, uLBType: strings.nagarNigam, uLBTypeID: '4'),
-      UlbMasterModel(isHeader: false, uLBId: 'nn_1', uLBName: '1', uLBType: strings.nagarNigam, uLBTypeID: '4'),
-      UlbMasterModel(isHeader: false, uLBId: 'nn_2', uLBName: '2', uLBType: strings.nagarNigam, uLBTypeID: '4'),
-      UlbMasterModel(isHeader: false, uLBId: 'nn_3', uLBName: '3', uLBType: strings.nagarNigam, uLBTypeID: '4'),
-      UlbMasterModel(isHeader: false, uLBId: 'nn_4', uLBName: '4', uLBType: strings.nagarNigam, uLBTypeID: '4'),
-      UlbMasterModel(isHeader: true, uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
-      UlbMasterModel(isHeader: false, uLBId: 'npp_1', uLBName: '1', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
-      UlbMasterModel(isHeader: false, uLBId: 'npp_2', uLBName: '2', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
-      UlbMasterModel(isHeader: false, uLBId: 'npp_3', uLBName: '3', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
-      UlbMasterModel(isHeader: false, uLBId: 'npp_4', uLBName: '4', uLBType: strings.nagarPalikaParishad, uLBTypeID: '5'),
-      UlbMasterModel(isHeader: true, uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
-      UlbMasterModel(isHeader: false, uLBId: 'np_1', uLBName: '1', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
-      UlbMasterModel(isHeader: false, uLBId: 'np_2', uLBName: '2', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
-      UlbMasterModel(isHeader: false, uLBId: 'np_3', uLBName: '3', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
-      UlbMasterModel(isHeader: false, uLBId: 'np_4', uLBName: '4', uLBType: strings.nagarPanchayat, uLBTypeID: '7'),
+      UlbMasterModel(isHeader: false, ulbId: '', ulbName: strings.allUlb, ulbType: ''),
+      UlbMasterModel(isHeader: true, ulbType: strings.nagarNigam, ulbTypeId: ''),
+      // UlbMasterModel(isHeader: false, ulbId: 'nn_1', ulbName: '1', ulbType: strings.nagarNigam, ulbTypeId: '4'),
+      // UlbMasterModel(isHeader: false, ulbId: 'nn_2', ulbName: '2', ulbType: strings.nagarNigam, ulbTypeId: '4'),
+      // UlbMasterModel(isHeader: false, ulbId: 'nn_3', ulbName: '3', ulbType: strings.nagarNigam, ulbTypeId: '4'),
+      // UlbMasterModel(isHeader: false, ulbId: 'nn_4', ulbName: '4', ulbType: strings.nagarNigam, ulbTypeId: '4'),
+      // UlbMasterModel(isHeader: true, ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
+      // UlbMasterModel(isHeader: false, ulbId: 'npp_1', ulbName: '1', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
+      // UlbMasterModel(isHeader: false, ulbId: 'npp_2', ulbName: '2', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
+      // UlbMasterModel(isHeader: false, ulbId: 'npp_3', ulbName: '3', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
+      // UlbMasterModel(isHeader: false, ulbId: 'npp_4', ulbName: '4', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
+      // UlbMasterModel(isHeader: true, ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
+      // UlbMasterModel(isHeader: false, ulbId: 'np_1', ulbName: '1', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
+      // UlbMasterModel(isHeader: false, ulbId: 'np_2', ulbName: '2', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
+      // UlbMasterModel(isHeader: false, ulbId: 'np_3', ulbName: '3', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
+      // UlbMasterModel(isHeader: false, ulbId: 'np_4', ulbName: '4', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
     ];
   }
 
@@ -260,7 +260,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                                     ),
                                   ),
                                   Text(
-                                    '${(activeItem.routeCoveragePct ?? 0).toDouble()}%',
+                                    '${double.tryParse(activeItem.routeCoveragePct ?? '0') ?? 0}%',
                                     style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.bold,
@@ -273,7 +273,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(4),
                                 child: LinearProgressIndicator(
-                                  value: ((activeItem.routeCoveragePct ?? 0).toDouble() / 100)
+                                  value:((double.tryParse(activeItem.routeCoveragePct ?? '0') ?? 0.0) / 100)
                                       .clamp(0.0, 1.0),
                                   minHeight: 6,
                                   backgroundColor: colorScheme.outline
@@ -409,7 +409,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.assignedRoute,
-                                value: (activeItem.totalAssignedRouteKm ?? 0).toStringAsFixed(2),
+                                value: (double.tryParse(activeItem.totalAssignedRouteKm ?? '0') ?? 0.0).toStringAsFixed(2),
                                 icon: Icons.alt_route_rounded,
                                 accentColor: const Color(0xFF00838F),
                               ),
@@ -425,7 +425,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.matchedRoute,
-                                value: (activeItem.totalMatchedRouteKm ?? 0).toStringAsFixed(2),
+                                value: (double.tryParse(activeItem.totalMatchedRouteKm ?? '0') ?? 0.0).toStringAsFixed(2),
                                 icon: Icons.route_rounded,
                                 accentColor: const Color(0xFF2E7D32),
                               ),
@@ -435,7 +435,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.uncoveredRoute,
-                                value: (activeItem.uncoveredRouteKm ?? 0).toStringAsFixed(2),
+                                value: (double.tryParse(activeItem.uncoveredRouteKm ?? '0') ?? 0.0).toStringAsFixed(2),
                                 icon: Icons.linear_scale_rounded,
                                 accentColor: const Color(0xFFEF6C00),
                               ),
@@ -451,7 +451,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                               child: _buildMetricTile(
                                 context: context,
                                 title: strings.coveragePercent,
-                                value: (activeItem.routeCoveragePct ?? 0).toStringAsFixed(2),
+                                value: (double.tryParse(activeItem.routeCoveragePct ?? '0') ?? 0.0).toStringAsFixed(2),
                                 icon: Icons.percent_rounded,
                                 accentColor: const Color(0xFF6A1B9A),
                               ),

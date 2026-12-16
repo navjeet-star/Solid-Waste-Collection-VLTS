@@ -1,13 +1,13 @@
 import 'dart:convert';
 
-/// present_count : "0"
-/// absent_count : "0"
-/// leave_count : "0"
-/// not_marked_count : "130"
-/// present_percentage : "0.00"
-/// absent_percentage : "0.00"
-/// leave_percentage : "0.00"
-/// not_marked_percentage : "100.00"
+/// present_count : ""
+/// absent_count : ""
+/// leave_count : ""
+/// not_marked_count : ""
+/// present_percentage : ""
+/// absent_percentage : ""
+/// leave_percentage : ""
+/// not_marked_percentage : ""
 
 Attendance attendanceFromJson(String str) => Attendance.fromJson(json.decode(str));
 String attendanceToJson(Attendance data) => json.encode(data.toJson());

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:vlts_swc/common_utils/common_constants.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/widgets/common_shimmer.dart';
 import 'package:vlts_swc/features/home/items/attendance_card_item.dart';
@@ -24,7 +25,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   final TextEditingController _searchController = TextEditingController();
 
   DateTime _selectedDate = DateTime.now();
-  String? _selectedOption = 'all';
+  String? _selectedOption = CommonConstants.all;
   String _selectedUlbId = '';
   String _searchQuery = '';
 
@@ -36,10 +37,13 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         ? Get.find<HomeViewModel>()
         : Get.put(HomeViewModel());
 
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       _homeViewModel.fetchAttendanceStatus(
         date: _selectedDate,
         ulbId: _selectedUlbId,
       );
+    });
   }
 
   void _onDateChanged(DateTime newDate) {
@@ -55,7 +59,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   void _onUlbChanged(String? ulbId) {
     setState(() {
       _selectedOption = ulbId;
-      _selectedUlbId = (ulbId == null || ulbId == 'all') ? '' : ulbId;
+      _selectedUlbId =
+          (ulbId == null || ulbId == CommonConstants.all) ? '' : ulbId;
     });
 
     _homeViewModel.fetchAttendanceStatus(
@@ -186,76 +191,77 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                 final filteredList = _filterRecords(allRecords);
 
 
-                return ListView(
+                return ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(
                     parent: BouncingScrollPhysics(),
                   ),
                   padding: const EdgeInsets.only(top: 10, bottom: 24),
-                  children: [
-                    // B. Active Results Count Bar
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 4),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            '${filteredList.length} ${strings.allUlbs}',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                          if (_selectedOption != 'all' ||
-                              _searchQuery.isNotEmpty ||
-                              _selectedDate.year != DateTime.now().year ||
-                              _selectedDate.month != DateTime.now().month ||
-                              _selectedDate.day != DateTime.now().day)
-                            InkWell(
-                              onTap: () {
-                                final currentDate = DateTime.now();
-                                setState(() {
-                                  _selectedOption = 'all';
-                                  _selectedUlbId = '';
-                                  _selectedDate = currentDate;
-                                  _searchController.clear();
-                                  _searchQuery = '';
-                                });
-                                _homeViewModel.fetchAttendanceStatus(
-                                  date: currentDate,
-                                  ulbId: '',
-                                );
-                              },
-                              child: Text(
-                                strings.resetFilters,
-                                style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: colorScheme.primary,
-                                ),
+                  itemCount: filteredList.length + 1,
+                  itemBuilder: (context, index) {
+                    if (index == 0) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 4,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              '${filteredList.length} ${strings.allUlbs}',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: colorScheme.onSurfaceVariant,
                               ),
                             ),
-                        ],
-                      ),
-                    ),
+                            if (_selectedOption != CommonConstants.all ||
+                                _searchQuery.isNotEmpty ||
+                                _selectedDate.year != DateTime.now().year ||
+                                _selectedDate.month != DateTime.now().month ||
+                                _selectedDate.day != DateTime.now().day)
+                              InkWell(
+                                onTap: () {
+                                  final currentDate = DateTime.now();
+                                  setState(() {
+                                    _selectedOption = CommonConstants.all;
+                                    _selectedUlbId = '';
+                                    _selectedDate = currentDate;
+                                    _searchController.clear();
+                                    _searchQuery = '';
+                                  });
+                                  _homeViewModel.fetchAttendanceStatus(
+                                    date: currentDate,
+                                    ulbId: '',
+                                  );
+                                },
+                                child: Text(
+                                  strings.resetFilters,
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: colorScheme.primary,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      );
+                    }
 
-                    // C. Empty View or List of Attendance Cards
-                    if (filteredList.isEmpty)
-                      const Padding(
+                    if (filteredList.isEmpty) {
+                      return const Padding(
                         padding: EdgeInsets.only(top: 40),
                         child: CommonEmptyView(),
-                      )
-                    else
-                      ...filteredList.map(
-                        (item) => AttendanceCardItem(
-                          record: item,
-                          onTap: () {
+                      );
+                    }
 
-                          },
-                        ),
-                      ),
-                  ],
+                    final item = filteredList[index - 1];
+                    return AttendanceCardItem(
+                      record: item,
+                      onTap: () {},
+                    );
+                  },
                 );
               }),
             ),
