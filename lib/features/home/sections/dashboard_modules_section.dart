@@ -32,8 +32,14 @@ class DashboardModulesSection extends StatelessWidget {
             return DashboardCardItem(
               item: item,
               onTap: () {
-                if (item.id == CommonConstants.typeAttendence) {
+                if (item.id == CommonConstants.typeAttendance) {
                   Get.toNamed(Routes.attendance);
+                }else if (item.id == CommonConstants.typeUlbwiseReport) {
+                  Get.toNamed(Routes.ulb_wise_Report);
+                }else if (item.id == CommonConstants.typeUlbwiseProgressReport) {
+                  Get.toNamed(Routes.ulb_progress_Report);
+                }else if (item.id == CommonConstants.typeSwachhtaAppComplaints) {
+                  Get.toNamed(Routes.complaints);
                 }
               },
             );

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:vlts_swc/common_utils/common_constants.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/features/home/items/ulb_details_item.dart';
-import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
-import 'package:vlts_swc/models/UlbDetailsModel.dart';
-import 'package:vlts_swc/models/UlbMasterModel.dart';
+import 'package:vlts_swc/features/home/viewModels/ulb_details_view_model.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
 import 'package:vlts_swc/widgets/common_grouped_dropdown.dart';
+import 'package:vlts_swc/widgets/common_shimmer.dart';
 
 class UlbWiseReportScreen extends StatefulWidget {
   final VoidCallback? onMenuTap;
@@ -18,69 +18,34 @@ class UlbWiseReportScreen extends StatefulWidget {
 }
 
 class _UlbWiseReportScreenState extends State<UlbWiseReportScreen> {
-  late final HomeViewModel _homeViewModel;
-  String? _selectedOption = 'all';
-  List<UlbDetailsModel> _displayedList = [];
+  late final UlbDetailsViewModel _ulbDetailsViewModel;
+  String _selectedUlbId = '';
 
   @override
   void initState() {
     super.initState();
-    _homeViewModel = Get.isRegistered<HomeViewModel>()
-        ? Get.find<HomeViewModel>()
-        : Get.put(HomeViewModel());
-    _displayedList = _homeViewModel.ulbList;
+    _ulbDetailsViewModel = Get.isRegistered<UlbDetailsViewModel>()
+        ? Get.find<UlbDetailsViewModel>()
+        : Get.put(UlbDetailsViewModel());
+
+    _ulbDetailsViewModel.fetchUlbWiseDetails(ulbId: _selectedUlbId);
+
   }
 
-  /// Filters data dynamically when an option is selected from the dropdown
-  void _onDropdownChanged(String? val) {
+  /// Fetches filtered data from the API when an option is selected from the dropdown
+  void _onDropdownChanged(String? option) {
     setState(() {
-      _selectedOption = val;
-      final all = _homeViewModel.ulbList;
-      if (val == null || val == 'all') {
-        _displayedList = all;
-      } else {
-        _displayedList = all
-            .where((item) => item.ulbTypeId?.toString() == val || item.ulbId?.toString() == val)
-            .toList();
-      }
+      _selectedUlbId = (option == null || option == CommonConstants.all) ? '' : option;
     });
+    _ulbDetailsViewModel.fetchUlbWiseDetails(ulbId: _selectedUlbId);
   }
 
-  /// Builds the grouped dropdown options matching the prompt specifications:
-  /// - All ULB
-  /// - Nagar Nigam: 1, 2, 3, 4
-  /// - Nagar Palika Parishad: 1, 2, 3, 4
-  /// - Nagar Panchayat: 1, 2, 3, 4
-  List<UlbMasterModel> _buildDropdownItems(BuildContext context) {
-    final strings = context.l10n;
-
-    return [
-      UlbMasterModel(isHeader: false, ulbId: '', ulbName: strings.allUlb, ulbType: ''),
-      UlbMasterModel(isHeader: true, ulbType: strings.nagarNigam, ulbTypeId: ''),
-      // UlbMasterModel(isHeader: false, ulbId: 'nn_1', ulbName: '1', ulbType: strings.nagarNigam, ulbTypeId: '4'),
-      // UlbMasterModel(isHeader: false, ulbId: 'nn_2', ulbName: '2', ulbType: strings.nagarNigam, ulbTypeId: '4'),
-      // UlbMasterModel(isHeader: false, ulbId: 'nn_3', ulbName: '3', ulbType: strings.nagarNigam, ulbTypeId: '4'),
-      // UlbMasterModel(isHeader: false, ulbId: 'nn_4', ulbName: '4', ulbType: strings.nagarNigam, ulbTypeId: '4'),
-      // UlbMasterModel(isHeader: true, ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
-      // UlbMasterModel(isHeader: false, ulbId: 'npp_1', ulbName: '1', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
-      // UlbMasterModel(isHeader: false, ulbId: 'npp_2', ulbName: '2', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
-      // UlbMasterModel(isHeader: false, ulbId: 'npp_3', ulbName: '3', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
-      // UlbMasterModel(isHeader: false, ulbId: 'npp_4', ulbName: '4', ulbType: strings.nagarPalikaParishad, ulbTypeId: '5'),
-      // UlbMasterModel(isHeader: true, ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
-      // UlbMasterModel(isHeader: false, ulbId: 'np_1', ulbName: '1', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
-      // UlbMasterModel(isHeader: false, ulbId: 'np_2', ulbName: '2', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
-      // UlbMasterModel(isHeader: false, ulbId: 'np_3', ulbName: '3', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
-      // UlbMasterModel(isHeader: false, ulbId: 'np_4', ulbName: '4', ulbType: strings.nagarPanchayat, ulbTypeId: '7'),
-    ];
-  }
 
   @override
   Widget build(BuildContext context) {
     final strings = context.l10n;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-
-    final dropdownItems = _buildDropdownItems(context);
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
@@ -98,73 +63,99 @@ class _UlbWiseReportScreenState extends State<UlbWiseReportScreen> {
             Container(
               margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: CommonGroupedDropdown<String>(
-                value: _selectedOption,
+                value: _selectedUlbId,
                 hintText: strings.selectUlb,
                 onChanged: _onDropdownChanged,
               ),
             ),
 
             // =========================================================
-            // Results Counter Bar
-            // =========================================================
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    '${_displayedList.length} ${strings.allUlbs}',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  if (_selectedOption != null && _selectedOption != 'all')
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          _selectedOption = 'all';
-                          _displayedList = _homeViewModel.ulbList;
-                        });
-                      },
-                      child: Text(
-                        strings.resetFilters,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: colorScheme.primary,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 4),
-
-            // =========================================================
-            // 3. Scrollable ULB Details Listing
+            // Results Counter Bar & Scrollable ULB Details Listing
             // =========================================================
             Expanded(
-              child:_displayedList.isEmpty
-                      ? const CommonEmptyView()
-                      : ListView.builder(
-                        padding: const EdgeInsets.only(top: 4, bottom: 20),
-                        physics: const AlwaysScrollableScrollPhysics(
-                          parent: BouncingScrollPhysics(),
-                        ),
-                        itemCount: _displayedList.length,
-                        itemBuilder: (context, index) {
-                          final item = _displayedList[index];
-                          return UlbDetailsItem(
-                            item: item,
-                            onTap: () {
-                              // Can show quick details or snackbar
-                            },
-                          );
-                        },
+              child: Obx(() {
+                if (_ulbDetailsViewModel.isLoading.value) {
+                  return const CommonShimmer(
+                    itemCount: 8,
+                    spacing: 14,
+                  );
+                }
+
+                if (_ulbDetailsViewModel.isError && _ulbDetailsViewModel.ulbDetailsList.isEmpty) {
+                  return const Padding(
+                    padding: EdgeInsets.only(top: 40),
+                    child: CommonEmptyView(),
+                  );
+                }
+
+                final ulbList = _ulbDetailsViewModel.ulbDetailsList;
+
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 4,
                       ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            '${ulbList.length} ${strings.allUlbs}',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          if (_selectedUlbId.isNotEmpty)
+                            InkWell(
+                              onTap: () {
+                                setState(() {
+                                  _selectedUlbId = '';
+                                });
+                                _ulbDetailsViewModel.fetchUlbWiseDetails(
+                                  ulbId: '',
+                                );
+                              },
+                              child: Text(
+                                strings.resetFilters,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: colorScheme.primary,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Expanded(
+                      child: RefreshIndicator(
+                        onRefresh: () => _ulbDetailsViewModel
+                            .fetchUlbWiseDetails(ulbId: _selectedUlbId),
+                        child: ListView.builder(
+                                padding: const EdgeInsets.only(top: 4, bottom: 20,),
+                                physics: const AlwaysScrollableScrollPhysics(
+                                  parent: BouncingScrollPhysics(),
+                                ),
+                                itemCount: ulbList.length,
+                                itemBuilder: (context, index) {
+                                  final item = ulbList[index];
+                                  return UlbDetailsItem(
+                                    item: item,
+                                    onTap: () {
+                                      // Can show quick details or snackbar
+                                    },
+                                  );
+                                },
+                              ),
+                      ),
+                    ),
+                  ],
+                );
+              }),
             ),
           ],
         ),

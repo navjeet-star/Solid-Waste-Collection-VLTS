@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vlts_swc/core/app_locale.dart';
-import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
+import 'package:vlts_swc/features/home/viewModels/ulb_details_view_model.dart';
 import 'package:vlts_swc/models/UlbMasterModel.dart';
 
 
@@ -23,17 +23,20 @@ class CommonGroupedDropdown<T> extends StatefulWidget {
 }
 
 class _CommonGroupedDropdownState<T> extends State<CommonGroupedDropdown<T>> {
-  late final HomeViewModel _homeViewModel;
+  late final UlbDetailsViewModel _ulbDetailsViewModel;
 
   @override
   void initState() {
     super.initState();
-    _homeViewModel = Get.isRegistered<HomeViewModel>()
-        ? Get.find<HomeViewModel>()
-        : Get.put(HomeViewModel());
+    _ulbDetailsViewModel = Get.isRegistered<UlbDetailsViewModel>()
+        ? Get.find<UlbDetailsViewModel>()
+        : Get.put(UlbDetailsViewModel());
 
-    if ( _homeViewModel.ulbMasterList.isEmpty) {
-      _homeViewModel.fetchUlbNameList();
+    if (_ulbDetailsViewModel.ulbMasterList.isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _ulbDetailsViewModel.fetchUlbNameList();
+      });
     }
   }
 
@@ -51,7 +54,7 @@ class _CommonGroupedDropdownState<T> extends State<CommonGroupedDropdown<T>> {
           ulbName: strings.allUlb,
           ulbType: '',
         ),
-      ..._homeViewModel.ulbMasterList,
+      ..._ulbDetailsViewModel.ulbMasterList,
     ];
   }
 

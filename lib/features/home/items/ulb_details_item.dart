@@ -22,14 +22,14 @@ class UlbDetailsItem extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       elevation: 0,
       color: colorScheme.cardBg,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(
-          color: colorScheme.outline.withValues(alpha: 0.25),
-          width: 1,
+          color: colorScheme.outline.withValues(alpha: 0.45),
+          width: 2,
         ),
       ),
       child: Padding(
@@ -88,12 +88,8 @@ class UlbDetailsItem extends StatelessWidget {
               ],
             ),
 
-            const SizedBox(height: 12),
-            Divider(
-              height: 1,
-              color: colorScheme.outline.withValues(alpha: 0.12),
-            ),
-            const SizedBox(height: 12),
+
+            const SizedBox(height: 25),
 
             // =======================================================
             // 2. Registered / Target Metrics (Wards, Vehicles, D2D)
@@ -101,12 +97,9 @@ class UlbDetailsItem extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
               decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest.withValues(
-                  alpha: 0.35,
-                ),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: colorScheme.outline.withValues(alpha: 0.1),
+                  color: colorScheme.outline.withValues(alpha: 0.45),
                 ),
               ),
               child: Row(
@@ -161,16 +154,7 @@ class UlbDetailsItem extends StatelessWidget {
             // 3. Staffing Breakdown (Sanitary, Env, Workers, Drivers, Helpers, Employees)
             // =======================================================
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest.withValues(
-                  alpha: 0.25,
-                ),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: colorScheme.outline.withValues(alpha: 0.1),
-                ),
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
               child: Column(
                 children: [
                   Row(
@@ -274,7 +258,7 @@ class UlbDetailsItem extends StatelessWidget {
                 child: Text(
                   title,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: colorScheme.onSurfaceVariant,
                   ),
@@ -290,7 +274,7 @@ class UlbDetailsItem extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               color: colorScheme.onSurface,
             ),
@@ -299,7 +283,7 @@ class UlbDetailsItem extends StatelessWidget {
           Text(
             'Reg / Target',
             style: TextStyle(
-              fontSize: 9,
+              fontSize: 12,
               color: colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
             ),
             maxLines: 1,
@@ -323,31 +307,36 @@ class UlbDetailsItem extends StatelessWidget {
 
     return Row(
       children: [
-        Icon(icon, size: 14, color: color),
+        Icon(icon, size: 15, color: color),
         const SizedBox(width: 6),
         Expanded(
-          child: Text.rich(
-            TextSpan(
-              text: '$label: ',
-              style: TextStyle(
-                fontSize: 11,
-                color: colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w500,
-              ),
-              children: [
-                TextSpan(
-                  text: '$count',
+          child: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  '$label:',
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: isHighlight
-                        ? colorScheme.primary
-                        : colorScheme.onSurface,
+                    fontSize: 12,
+                    color: colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w500,
                   ),
+                  overflow: TextOverflow.ellipsis,
                 ),
-              ],
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(width: 5),
+              Text(
+                '$count',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  color: isHighlight
+                      ? colorScheme.primary
+                      : colorScheme.onSurface,
+                ),
+                maxLines: 1,
+                softWrap: false,
+              ),
+            ],
           ),
         ),
       ],

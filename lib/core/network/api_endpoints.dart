@@ -29,6 +29,7 @@ class ApiEndpoints {
   static const String regenerateAccessToken = "${authApi}RegenerateAccessToken";
   static const String getAttendanceStatus = "${authApi}GetAttendanceStatus";
   static const String uLBNameList = "${authApi}ULBNameList";
+  static const String getUlbWiseDetails = "${authApi}GetULBWiseDetails";
 
 
   // -------------------------------------------------------------

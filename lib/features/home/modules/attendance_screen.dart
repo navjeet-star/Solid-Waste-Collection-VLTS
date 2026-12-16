@@ -4,7 +4,7 @@ import 'package:vlts_swc/common_utils/common_constants.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/widgets/common_shimmer.dart';
 import 'package:vlts_swc/features/home/items/attendance_card_item.dart';
-import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
+import 'package:vlts_swc/features/home/viewModels/ulb_details_view_model.dart';
 import 'package:vlts_swc/models/UlbDetailsModel.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_date_picker.dart';
@@ -21,11 +21,10 @@ class AttendanceScreen extends StatefulWidget {
 }
 
 class _AttendanceScreenState extends State<AttendanceScreen> {
-  late final HomeViewModel _homeViewModel;
+  late final UlbDetailsViewModel _ulbDetailsViewModel;
   final TextEditingController _searchController = TextEditingController();
 
   DateTime _selectedDate = DateTime.now();
-  String? _selectedOption = CommonConstants.all;
   String _selectedUlbId = '';
   String _searchQuery = '';
 
@@ -33,13 +32,13 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   @override
   void initState() {
     super.initState();
-    _homeViewModel = Get.isRegistered<HomeViewModel>()
-        ? Get.find<HomeViewModel>()
-        : Get.put(HomeViewModel());
+    _ulbDetailsViewModel = Get.isRegistered<UlbDetailsViewModel>()
+        ? Get.find<UlbDetailsViewModel>()
+        : Get.put(UlbDetailsViewModel());
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _homeViewModel.fetchAttendanceStatus(
+      _ulbDetailsViewModel.fetchAttendanceStatus(
         date: _selectedDate,
         ulbId: _selectedUlbId,
       );
@@ -50,7 +49,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     setState(() {
       _selectedDate = newDate;
     });
-    _homeViewModel.fetchAttendanceStatus(
+    _ulbDetailsViewModel.fetchAttendanceStatus(
       date: newDate,
       ulbId: _selectedUlbId,
     );
@@ -58,12 +57,11 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
 
   void _onUlbChanged(String? ulbId) {
     setState(() {
-      _selectedOption = ulbId;
       _selectedUlbId =
           (ulbId == null || ulbId == CommonConstants.all) ? '' : ulbId;
     });
 
-    _homeViewModel.fetchAttendanceStatus(
+    _ulbDetailsViewModel.fetchAttendanceStatus(
       date: _selectedDate,
       ulbId: _selectedUlbId,
     );
@@ -126,7 +124,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                       Expanded(
                         flex: 5,
                         child: CommonGroupedDropdown<String>(
-                          value: _selectedOption,
+                          value: _selectedUlbId,
                           hintText: strings.selectUlb,
                           onChanged: _onUlbChanged,
                         ),
@@ -178,90 +176,92 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
             // =========================================================
             Expanded(
               child: Obx(() {
-                if (_homeViewModel.isLoading.value) {
+                if (_ulbDetailsViewModel.isLoading.value) {
                   return const CommonShimmer(
                     itemCount: 12,
                     spacing: 14,
                   );
                 }
 
-                final apiList = _homeViewModel.attendanceStatusList;
+
+                final apiList = _ulbDetailsViewModel.attendanceStatusList;
                 final List<UlbDetailsModel> allRecords = apiList.toList();
 
                 final filteredList = _filterRecords(allRecords);
 
+                if (_ulbDetailsViewModel.isError && filteredList.isEmpty) {
+                  return const Padding(
+                    padding: EdgeInsets.only(top: 40),
+                    child: CommonEmptyView(),
+                  );
+                }
 
-                return ListView.builder(
-                  physics: const AlwaysScrollableScrollPhysics(
-                    parent: BouncingScrollPhysics(),
-                  ),
-                  padding: const EdgeInsets.only(top: 10, bottom: 24),
-                  itemCount: filteredList.length + 1,
-                  itemBuilder: (context, index) {
-                    if (index == 0) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 4,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              '${filteredList.length} ${strings.allUlbs}',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                                color: colorScheme.onSurfaceVariant,
-                              ),
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 4,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            '${filteredList.length} ${strings.allUlbs}',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: colorScheme.onSurfaceVariant,
                             ),
-                            if (_selectedOption != CommonConstants.all ||
-                                _searchQuery.isNotEmpty ||
-                                _selectedDate.year != DateTime.now().year ||
-                                _selectedDate.month != DateTime.now().month ||
-                                _selectedDate.day != DateTime.now().day)
-                              InkWell(
-                                onTap: () {
-                                  final currentDate = DateTime.now();
-                                  setState(() {
-                                    _selectedOption = CommonConstants.all;
-                                    _selectedUlbId = '';
-                                    _selectedDate = currentDate;
-                                    _searchController.clear();
-                                    _searchQuery = '';
-                                  });
-                                  _homeViewModel.fetchAttendanceStatus(
-                                    date: currentDate,
-                                    ulbId: '',
-                                  );
-                                },
-                                child: Text(
-                                  strings.resetFilters,
-                                  style: TextStyle(
-                                    fontSize: 11.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: colorScheme.primary,
-                                  ),
+                          ),
+                          if (_selectedUlbId.isNotEmpty ||
+                              _searchQuery.isNotEmpty ||
+                              _selectedDate.year != DateTime.now().year ||
+                              _selectedDate.month != DateTime.now().month ||
+                              _selectedDate.day != DateTime.now().day)
+                            InkWell(
+                              onTap: () {
+                                final currentDate = DateTime.now();
+                                setState(() {
+                                  _selectedUlbId = '';
+                                  _selectedDate = currentDate;
+                                  _searchController.clear();
+                                  _searchQuery = '';
+                                });
+                                _ulbDetailsViewModel.fetchAttendanceStatus(
+                                  date: currentDate,
+                                  ulbId: '',
+                                );
+                              },
+                              child: Text(
+                                strings.resetFilters,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: colorScheme.primary,
                                 ),
                               ),
-                          ],
+                            ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: ListView.builder(
+                        physics: const AlwaysScrollableScrollPhysics(
+                          parent: BouncingScrollPhysics(),
                         ),
-                      );
-                    }
-
-                    if (filteredList.isEmpty) {
-                      return const Padding(
-                        padding: EdgeInsets.only(top: 40),
-                        child: CommonEmptyView(),
-                      );
-                    }
-
-                    final item = filteredList[index - 1];
-                    return AttendanceCardItem(
-                      record: item,
-                      onTap: () {},
-                    );
-                  },
+                        padding: const EdgeInsets.only(top: 10, bottom: 24),
+                        itemCount: filteredList.length,
+                        itemBuilder: (context, index) {
+                          final item = filteredList[index];
+                          return AttendanceCardItem(
+                            record: item,
+                            onTap: () {},
+                          );
+                        },
+                      ),
+                    ),
+                  ],
                 );
               }),
             ),

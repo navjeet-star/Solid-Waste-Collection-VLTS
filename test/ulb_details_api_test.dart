@@ -1,0 +1,339 @@
+import 'dart:convert';
+
+import 'package:either_dart/either.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vlts_swc/core/aes_encypt.dart';
+import 'package:vlts_swc/core/errors/failure.dart';
+import 'package:vlts_swc/core/network/base_api_response.dart';
+import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
+import 'package:vlts_swc/features/home/items/ulb_details_item.dart';
+import 'package:vlts_swc/features/home/modules/ulb_wise_report_screen.dart';
+import 'package:vlts_swc/features/home/repositories/home_repository.dart';
+import 'package:vlts_swc/features/home/repositories/ulb_details_repository.dart';
+import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
+import 'package:vlts_swc/features/home/viewModels/ulb_details_view_model.dart';
+import 'package:vlts_swc/l10n/app_localizations.dart';
+import 'package:vlts_swc/models/DashboardModel.dart';
+import 'package:vlts_swc/models/UlbDetailsModel.dart';
+import 'package:vlts_swc/models/UlbMasterModel.dart';
+import 'package:vlts_swc/widgets/common_empty_view.dart';
+import 'package:vlts_swc/widgets/common_shimmer.dart';
+
+class _FakeHomeRepository implements HomeRepository {
+  @override
+  Future<Either<Failure, ApiResponse<List<DashboardModel>>>> getDashboardData({
+    required Map<String, dynamic> requestBody,
+  }) async =>
+      Right(ApiResponse<List<DashboardModel>>(status: 200, data: const []));
+
+  @override
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>>
+      getAttendanceStatus({
+    required Map<String, dynamic> requestBody,
+  }) async =>
+          Right(ApiResponse<List<UlbDetailsModel>>(status: 200, data: const []));
+
+  @override
+  Future<Either<Failure, ApiResponse<List<UlbMasterModel>>>> getUlbNameList({
+    required Map<String, dynamic> requestBody,
+  }) async =>
+      Right(ApiResponse<List<UlbMasterModel>>(status: 200, data: const []));
+}
+
+void _registerFakeHomeViewModel() {
+  final homeVm = HomeViewModel(repository: _FakeHomeRepository());
+  homeVm.ulbMasterList.assignAll([
+    UlbMasterModel(
+      isHeader: false,
+      ulbId: '248449',
+      ulbName: 'Almora',
+      ulbTypeId: '4',
+    ),
+  ]);
+  Get.put<HomeViewModel>(homeVm);
+}
+
+class _FakeUlbDetailsRepository implements UlbDetailsRepository {
+  Map<String, dynamic>? lastRequestBody;
+  Either<Failure, ApiResponse<List<UlbDetailsModel>>>? nextResult;
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>> Function()?
+      onFetch;
+
+  @override
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>> getUlbWiseDetails({
+    required Map<String, dynamic> requestBody,
+  }) async {
+    lastRequestBody = requestBody;
+    if (onFetch != null) {
+      return onFetch!();
+    }
+    return nextResult ??
+        Right(
+          ApiResponse<List<UlbDetailsModel>>(
+            status: 200,
+            message: 'OK',
+            data: const <UlbDetailsModel>[],
+          ),
+        );
+  }
+
+  @override
+  Future<Either<Failure, ApiResponse<List<UlbMasterModel>>>> getUlbNameList({
+    required Map<String, dynamic> requestBody,
+  }) async {
+    return Right(
+      ApiResponse<List<UlbMasterModel>>(
+        status: 200,
+        message: 'OK',
+        data: [
+          UlbMasterModel(
+            isHeader: false,
+            ulbId: '248449',
+            ulbName: 'Almora',
+            ulbTypeId: '4',
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>>
+      getAttendanceStatus({
+    required Map<String, dynamic> requestBody,
+  }) async {
+    return Right(
+      ApiResponse<List<UlbDetailsModel>>(
+        status: 200,
+        message: 'OK',
+        data: const <UlbDetailsModel>[],
+      ),
+    );
+  }
+}
+
+Map<String, dynamic> _sampleUlbJson() => {
+      'ulb_id': '248449',
+      'ulb_name': 'Almora',
+      'ulb_type_id': '4',
+      'ulb_type_name': 'Nagar Nigam',
+      'score': '0',
+      'wards_registered': '40',
+      'ward_target': '40',
+      'total_wards': '40',
+      'd2d_vehicles_registered': '6',
+      'd2d_vehicle_target': '8',
+      'total_vehicles': '7',
+      'total_vehicle_target': '8',
+      'active_vehicles': '0',
+      'not_reporting': '7',
+      'vehicles_never_sent_data': '0',
+      'total_employees': '141',
+      'sanitary_inspector_count': '1',
+      'sanitary_inspectors_registered': '1',
+      'sanitary_inspector_target': '1',
+      'environment_supervisor_count': '10',
+      'environment_supervisors_registered': '10',
+      'environment_supervisor_target': '10',
+      'sanitary_worker_count': '119',
+      'sanitary_workers_registered': '119',
+      'sanitary_worker_target': '130',
+      'driver_count': '7',
+      'drivers_registered': '7',
+      'driver_target': '7',
+      'helper_count': '4',
+      'helpers_registered': '4',
+      'helper_target': '14',
+    };
+
+Widget _wrapWithApp(Widget child) {
+  return GetMaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    locale: const Locale('en'),
+    home: child,
+  );
+}
+
+void main() {
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({
+      'user_profile': jsonEncode({'login_id': 'super-admin'}),
+    });
+    await SharedPrefsService.init();
+    Get.reset();
+    Get.testMode = true;
+  });
+
+  tearDown(() {
+    Get.reset();
+  });
+
+  group('UlbDetailsModel', () {
+    test('parses sample JSON with string-encoded numeric values', () {
+      final model = UlbDetailsModel.fromJson(_sampleUlbJson());
+
+      expect(model.ulbId, '248449');
+      expect(model.ulbName, 'Almora');
+      expect(model.ulbTypeId, '4');
+      expect(model.ulbTypeName, 'Nagar Nigam');
+      expect(model.score, '0');
+      expect(model.wardsRegistered, '40');
+      expect(model.wardTarget, '40');
+      expect(model.totalWards, '40');
+      expect(model.d2dVehiclesRegistered, '6');
+      expect(model.d2dVehicleTarget, '8');
+      expect(model.totalVehicles, '7');
+      expect(model.totalVehicleTarget, '8');
+      expect(model.activeVehicles, '0');
+      expect(model.notReporting, '7');
+      expect(model.vehiclesNeverSentData, '0');
+      expect(model.totalEmployees, '141');
+      expect(model.sanitaryInspectorCount, '1');
+      expect(model.sanitaryWorkerCount, '119');
+      expect(model.driverCount, '7');
+      expect(model.helperCount, '4');
+      expect(model.helperTarget, '14');
+    });
+  });
+
+  group('UlbDetailsViewModel', () {
+    test('encrypts LoginID and populates list on success', () async {
+      final repo = _FakeUlbDetailsRepository();
+      final item = UlbDetailsModel.fromJson(_sampleUlbJson());
+      repo.nextResult = Right(
+        ApiResponse<List<UlbDetailsModel>>(
+          status: 200,
+          message: 'ULB-wise details fetched successfully',
+          data: [item],
+        ),
+      );
+
+      final vm = UlbDetailsViewModel(repository: repo);
+      await vm.fetchUlbWiseDetails();
+
+      final expectedEncrypted = AESENCRYPTION().aesEncryption(
+        plainText: 'super-admin',
+      );
+      expect(repo.lastRequestBody, {
+        'LoginID': expectedEncrypted,
+      });
+      expect(vm.isLoading.value, isFalse);
+      expect(vm.isSuccess, isTrue);
+      expect(vm.isError, isFalse);
+      expect(vm.isEmpty.value, isFalse);
+      expect(vm.ulbDetailsList.length, 1);
+      expect(vm.ulbDetailsList.first.ulbName, 'Almora');
+
+      await vm.fetchUlbWiseDetails(ulbId: '248449');
+      final expectedEncryptedUlbId = AESENCRYPTION().aesEncryption(
+        plainText: '248449',
+      );
+      expect(repo.lastRequestBody, {
+        'LoginID': expectedEncrypted,
+        'ULBID': expectedEncryptedUlbId,
+      });
+    });
+
+    test('sets isEmpty true when API returns an empty list', () async {
+      final repo = _FakeUlbDetailsRepository()
+        ..nextResult = Right(
+          ApiResponse<List<UlbDetailsModel>>(
+            status: 200,
+            message: 'No data',
+            data: const <UlbDetailsModel>[],
+          ),
+        );
+
+      final vm = UlbDetailsViewModel(repository: repo);
+      await vm.fetchUlbWiseDetails();
+
+      expect(vm.isLoading.value, isFalse);
+      expect(vm.isSuccess, isTrue);
+      expect(vm.isEmpty.value, isTrue);
+      expect(vm.ulbDetailsList, isEmpty);
+    });
+
+    test('sets error state when repository returns Failure', () async {
+      final repo = _FakeUlbDetailsRepository()
+        ..nextResult = Left(ServerFailure(message: 'Server error'));
+
+      final vm = UlbDetailsViewModel(repository: repo);
+      await vm.fetchUlbWiseDetails();
+
+      expect(vm.isLoading.value, isFalse);
+      expect(vm.isError, isTrue);
+      expect(vm.errorMessage, 'Server error');
+    });
+  });
+
+  group('UlbWiseReportScreen', () {
+    testWidgets('shows loading shimmer while fetching', (tester) async {
+      final repo = _FakeUlbDetailsRepository()
+        ..onFetch = () => Future<
+            Either<Failure, ApiResponse<List<UlbDetailsModel>>>>.delayed(
+              const Duration(milliseconds: 200),
+              () => Right(
+                ApiResponse<List<UlbDetailsModel>>(
+                  status: 200,
+                  message: 'OK',
+                  data: const <UlbDetailsModel>[],
+                ),
+              ),
+            );
+
+      _registerFakeHomeViewModel();
+      final vm = UlbDetailsViewModel(repository: repo);
+      Get.put<UlbDetailsViewModel>(vm);
+
+      await tester.pumpWidget(_wrapWithApp(const UlbWiseReportScreen()));
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.byType(CommonShimmer), findsOneWidget);
+
+      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('shows 0 count when API returns empty list',
+        (tester) async {
+      final repo = _FakeUlbDetailsRepository()
+        ..nextResult = Right(
+          ApiResponse<List<UlbDetailsModel>>(
+            status: 200,
+            message: 'Empty',
+            data: const <UlbDetailsModel>[],
+          ),
+        );
+
+      _registerFakeHomeViewModel();
+      final vm = UlbDetailsViewModel(repository: repo);
+      Get.put<UlbDetailsViewModel>(vm);
+
+      await tester.pumpWidget(_wrapWithApp(const UlbWiseReportScreen()));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(UlbDetailsItem), findsNothing);
+      expect(find.textContaining('0 '), findsOneWidget);
+    });
+
+    testWidgets('shows CommonEmptyView when repository returns Failure',
+        (tester) async {
+      final repo = _FakeUlbDetailsRepository()
+        ..nextResult = Left(ServerFailure(message: 'Network error'));
+
+      _registerFakeHomeViewModel();
+      final vm = UlbDetailsViewModel(repository: repo);
+      Get.put<UlbDetailsViewModel>(vm);
+
+      await tester.pumpWidget(_wrapWithApp(const UlbWiseReportScreen()));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(CommonEmptyView), findsOneWidget);
+    });
+  });
+}

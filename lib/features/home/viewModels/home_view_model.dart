@@ -1,11 +1,8 @@
 import 'package:get/get.dart';
-import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
 import 'package:vlts_swc/common_utils/common_constants.dart';
-import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
-import 'package:vlts_swc/models/Attendance.dart';
 import 'package:vlts_swc/models/DashboardModel.dart';
 import 'package:vlts_swc/models/Items.dart';
 import 'package:vlts_swc/models/UlbDetailsModel.dart';
@@ -27,7 +24,6 @@ class HomeViewModel extends BaseViewModel {
 
   // Reactive UI States
   final RxList<DashboardModel> dashboardDataList = <DashboardModel>[].obs;
-  final RxList<UlbDetailsModel> attendanceStatusList = <UlbDetailsModel>[].obs;
   final RxList<UlbMasterModel> ulbMasterList = <UlbMasterModel>[].obs;
 
   /// Derives ULB progress items from `type_id = 5` sections in [dashboardDataList].
@@ -78,91 +74,6 @@ class HomeViewModel extends BaseViewModel {
       if (isLoading.value && !isError && !isSuccess) {
         resetState();
       }
-    }
-  }
-
-  /// Fetches the attendance status list using the GetAttendanceStatus API
-  /// Accepts [loginId], [ulbId], and [date] (or formatted [attendanceDate])
-  Future<void> fetchAttendanceStatus({
-    String? ulbId,
-    DateTime? date,
-  }) async {
-    try {
-      setLoading();
-
-      final profile = await SharedPrefsService.getProfile();
-      final encryptionHelper = AESENCRYPTION();
-
-      final encryptedLoginId = encryptionHelper.aesEncryption(plainText:  profile?.loginId??'',);
-      final encryptedUlbID = encryptionHelper.aesEncryption(plainText: ulbId?? '');
-
-      // Encrypt AttendanceDate in yyyy/MM/dd format if date is provided; otherwise pass empty string
-      final String encryptedDate;
-      if (date != null) {
-        final formattedDate = DateTimeUtils.formatApiDate(date);
-        encryptedDate = encryptionHelper.aesEncryption(plainText: formattedDate);
-      } else {
-        encryptedDate = '';
-      }
-
-      final requestBody = {
-       "LoginID": encryptedLoginId,
-        "ULBID": encryptedUlbID,
-        "AttendanceDate": encryptedDate,
-      };
-      final result = await repository.getAttendanceStatus(
-        requestBody: requestBody,
-      );
-
-      result.fold(
-        (failure) {
-          setError(failure.message);
-        },
-        (response) {
-          setSuccess();
-          final items = response.data ?? <UlbDetailsModel>[];
-          attendanceStatusList.assignAll(items);
-        },
-      );
-    } catch (e) {
-      setError(e.toString());
-    } finally {
-      if (isLoading.value && !isError && !isSuccess) {
-        resetState();
-      }
-    }
-  }
-
-  /// Fetches the ULB Master list (grouped by ULBType) from ULBNameList API
-  Future<void> fetchUlbNameList() async {
-    try {
-
-      final profile = await SharedPrefsService.getProfile();
-      final encryptionHelper = AESENCRYPTION();
-
-      final encryptedLoginId = encryptionHelper.aesEncryption(plainText:  profile?.loginId??'',);
-      final requestBody = {
-        "LoginID": encryptedLoginId,
-      };
-
-      Log.d("HomeViewModel", "UlbModel fetched successfully: ${requestBody} items",);
-
-      final result = await repository.getUlbNameList(
-        requestBody: requestBody,
-      );
-
-      result.fold(
-        (failure) {
-          },
-        (response) {
-          final list = response.data ?? <UlbMasterModel>[];
-          if (list.isNotEmpty) {
-            ulbMasterList.assignAll(list);
-          }
-        },
-      );
-    } catch (e) {
-      showToast(e.toString());
     }
   }
 }

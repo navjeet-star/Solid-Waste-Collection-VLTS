@@ -4,6 +4,9 @@ import 'package:vlts_swc/features/auth/repositories/AuthRepositoryImpl.dart';
 import 'package:vlts_swc/features/auth/repositories/auth_repository.dart';
 import 'package:vlts_swc/features/home/repositories/HomeRepositoryImpl.dart';
 import 'package:vlts_swc/features/home/repositories/home_repository.dart';
+import 'package:vlts_swc/features/home/repositories/ulb_details_repository.dart';
+import 'package:vlts_swc/features/home/repositories/ulb_details_repository_impl.dart';
+import 'package:vlts_swc/features/home/viewModels/ulb_details_view_model.dart';
 
 
 class InitialBinding extends Bindings {
@@ -24,5 +27,12 @@ class InitialBinding extends Bindings {
       () => HomeRepositoryImpl(apiClient: Get.find<ApiClient>()),
       fenix: true,
     );
+
+    // Global UlbDetailsRepository & UlbDetailsViewModel instances
+    Get.lazyPut<UlbDetailsRepository>(
+      () => UlbDetailsRepositoryImpl(apiClient: Get.find<ApiClient>()),
+      fenix: true,
+    );
+
   }
 }
