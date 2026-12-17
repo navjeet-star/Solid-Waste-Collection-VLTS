@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:vlts_swc/common_utils/decoration/common_decorations.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
+import 'package:vlts_swc/extensions/Extensions.dart';
 import 'package:vlts_swc/models/UlbDetailsModel.dart';
 
 class UlbProgressListItem extends StatelessWidget {
@@ -20,10 +21,11 @@ class UlbProgressListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
-    final coverage = double.tryParse(item.routeCoveragePct ?? '0') ?? 0.0;
-    final active = item.activeVehicles ?? 0;
-    final total = item.totalVehicles ?? 0;
-    final fleetActiveText = '$active/$total';
+    final coverage = item.routeCoveragePct.toDouble();
+    final active = item.activeVehicles.toInt();
+    final total = item.totalVehicles.toInt();
+    final activePct = total > 0 ? ((active / total) * 100).round() : 0;
+    final fleetActiveText = '$active/$total ($activePct%)';
 
     return Card(
       margin: const EdgeInsets.fromLTRB(0, 8, 0, 8),
@@ -51,7 +53,9 @@ class UlbProgressListItem extends StatelessWidget {
                     // ULB Name
                     Expanded(
                       child: Text(
-                        item.ulbName??'',
+                        (item.ulbName?.trim().isNotEmpty ?? false)
+                            ? item.ulbName!.trim()
+                            : (item.ulbTypeName ?? ''),
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -94,16 +98,6 @@ class UlbProgressListItem extends StatelessWidget {
                       ),
                     ),
                   ],
-                ),
-                Text(
-                  item.ulbTypeName??'',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                    color: colorScheme.textTitle,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
 
                 const SizedBox(height: 10),

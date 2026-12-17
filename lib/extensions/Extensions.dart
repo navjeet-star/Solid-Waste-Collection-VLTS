@@ -29,6 +29,12 @@ extension StringExtensions on String {
 
   /// Safely parses this string into an [int], returning [fallback] (`0`) if invalid.
   int toInt({int fallback = 0}) => toIntOrNull() ?? fallback;
+
+  /// Safely parses this string into a [double], or returns `null` if invalid.
+  double? toDoubleOrNull() => double.tryParse(trim());
+
+  /// Safely parses this string into a [double], returning [fallback] (`0.0`) if invalid.
+  double toDouble({double fallback = 0.0}) => toDoubleOrNull() ?? fallback;
 }
 
 /// Extensions on nullable [String?] to handle null-safe initials.
@@ -52,4 +58,14 @@ extension NullableStringExtensions on String? {
 
   /// Safely parses a nullable string into an [int], returning [fallback] (`0`) if null/invalid.
   int toInt({int fallback = 0}) => toIntOrNull() ?? fallback;
+
+  /// Safely parses a nullable string into a [double], or returns `null` if null/invalid.
+  double? toDoubleOrNull() {
+    final str = this;
+    if (str == null) return null;
+    return double.tryParse(str.trim());
+  }
+
+  /// Safely parses a nullable string into a [double], returning [fallback] (`0.0`) if null/invalid.
+  double toDouble({double fallback = 0.0}) => toDoubleOrNull() ?? fallback;
 }

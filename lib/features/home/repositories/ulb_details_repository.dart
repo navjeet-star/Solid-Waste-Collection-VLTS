@@ -18,4 +18,9 @@ abstract class UlbDetailsRepository {
       getAttendanceStatus({
     required Map<String, dynamic> requestBody,
   });
+
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>>
+      getUlbWiseProgressSummary({
+    required Map<String, dynamic> requestBody,
+  });
 }

@@ -5,11 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
 import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/errors/failure.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/features/home/items/ulb_details_item.dart';
+import 'package:vlts_swc/features/home/modules/ulb_progress_report_screen.dart';
 import 'package:vlts_swc/features/home/modules/ulb_wise_report_screen.dart';
 import 'package:vlts_swc/features/home/repositories/home_repository.dart';
 import 'package:vlts_swc/features/home/repositories/ulb_details_repository.dart';
@@ -58,9 +60,13 @@ void _registerFakeHomeViewModel() {
 
 class _FakeUlbDetailsRepository implements UlbDetailsRepository {
   Map<String, dynamic>? lastRequestBody;
+  Map<String, dynamic>? lastProgressRequestBody;
   Either<Failure, ApiResponse<List<UlbDetailsModel>>>? nextResult;
+  Either<Failure, ApiResponse<List<UlbDetailsModel>>>? nextProgressResult;
   Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>> Function()?
       onFetch;
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>> Function()?
+      onFetchProgress;
 
   @override
   Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>> getUlbWiseDetails({
@@ -113,7 +119,47 @@ class _FakeUlbDetailsRepository implements UlbDetailsRepository {
       ),
     );
   }
+
+  @override
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>>
+      getUlbWiseProgressSummary({
+    required Map<String, dynamic> requestBody,
+  }) async {
+    lastProgressRequestBody = requestBody;
+    if (onFetchProgress != null) {
+      return onFetchProgress!();
+    }
+    return nextProgressResult ??
+        Right(
+          ApiResponse<List<UlbDetailsModel>>(
+            status: 200,
+            message: 'OK',
+            data: const <UlbDetailsModel>[],
+          ),
+        );
+  }
 }
+
+Map<String, dynamic> _sampleProgressJson() => {
+      'ulb_id': '248409',
+      'ulb_name': 'Barkot',
+      'ulb_type_id': '5',
+      'ulb_type_name': 'Nagar Palika Parishad',
+      'score': '0',
+      'total_wards': '7',
+      'wards_covered': '0',
+      'wards_not_covered': '7',
+      'vehicles_reached_ward': '0',
+      'vehicles_not_reached_ward': '0',
+      'route_coverage_pct': '0.00',
+      'total_assigned_route_km': '0.00',
+      'total_matched_route_km': '0.00',
+      'uncovered_route_km': '0.00',
+      'total_vehicles': '0',
+      'active_vehicles': '0',
+      'not_reporting': '0',
+      'vehicles_never_sent_data': '0',
+    };
 
 Map<String, dynamic> _sampleUlbJson() => {
       'ulb_id': '248449',
@@ -334,6 +380,83 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(CommonEmptyView), findsOneWidget);
+    });
+  });
+
+  group('GetULBWiseProgressSummary', () {
+    test('UlbDetailsModel parses progress summary fields safely', () {
+      final model = UlbDetailsModel.fromJson(_sampleProgressJson());
+
+      expect(model.ulbId, '248409');
+      expect(model.ulbName, 'Barkot');
+      expect(model.totalWards, '7');
+      expect(model.wardsCovered, '0');
+      expect(model.wardsNotCovered, '7');
+      expect(model.vehiclesReachedWard, '0');
+      expect(model.vehiclesNotReachedWard, '0');
+      expect(model.routeCoveragePct, '0.00');
+      expect(model.totalAssignedRouteKm, '0.00');
+      expect(model.totalMatchedRouteKm, '0.00');
+      expect(model.uncoveredRouteKm, '0.00');
+      expect(model.totalVehicles, '0');
+      expect(model.activeVehicles, '0');
+      expect(model.notReporting, '0');
+      expect(model.vehiclesNeverSentData, '0');
+    });
+
+    test('fetchUlbWiseProgressSummary encrypts LoginID, ULBID, AttendanceDate',
+        () async {
+      final repo = _FakeUlbDetailsRepository()
+        ..nextProgressResult = Right(
+          ApiResponse<List<UlbDetailsModel>>(
+            status: 200,
+            message: 'OK',
+            data: [UlbDetailsModel.fromJson(_sampleProgressJson())],
+          ),
+        );
+
+      final vm = UlbDetailsViewModel(repository: repo);
+      final date = DateTime(2026, 12, 17);
+      await vm.fetchUlbWiseProgressSummary(ulbId: '248409', date: date);
+
+      final enc = AESENCRYPTION();
+      expect(repo.lastProgressRequestBody, {
+        'LoginID': enc.aesEncryption(plainText: 'super-admin'),
+        'ULBID': enc.aesEncryption(plainText: '248409'),
+        'AttendanceDate': enc.aesEncryption(
+          plainText: DateTimeUtils.formatApiDate(date),
+        ),
+      });
+      expect(vm.isSuccess, isTrue);
+      expect(vm.ulbProgressSummaryList.length, 1);
+      expect(vm.ulbProgressSummaryList.first.ulbName, 'Barkot');
+
+      await vm.fetchUlbWiseProgressSummary(ulbId: '');
+      expect(repo.lastProgressRequestBody, {
+        'LoginID': enc.aesEncryption(plainText: 'super-admin'),
+      });
+    });
+
+    testWidgets('UlbProgressReportScreen renders telemetry from API',
+        (tester) async {
+      final repo = _FakeUlbDetailsRepository()
+        ..nextProgressResult = Right(
+          ApiResponse<List<UlbDetailsModel>>(
+            status: 200,
+            message: 'OK',
+            data: [UlbDetailsModel.fromJson(_sampleProgressJson())],
+          ),
+        );
+
+      _registerFakeHomeViewModel();
+      final vm = UlbDetailsViewModel(repository: repo);
+      Get.put<UlbDetailsViewModel>(vm);
+
+      await tester.pumpWidget(_wrapWithApp(const UlbProgressReportScreen()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Barkot'), findsOneWidget);
+      expect(find.text('7'), findsNWidgets(2));
     });
   });
 }

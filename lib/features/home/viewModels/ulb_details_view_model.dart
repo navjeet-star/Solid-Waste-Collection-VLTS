@@ -21,6 +21,7 @@ class UlbDetailsViewModel extends BaseViewModel {
 
   final RxList<UlbDetailsModel> ulbDetailsList = <UlbDetailsModel>[].obs;
   final RxList<UlbDetailsModel> attendanceStatusList = <UlbDetailsModel>[].obs;
+  final RxList<UlbDetailsModel> ulbProgressSummaryList = <UlbDetailsModel>[].obs;
   final RxList<UlbMasterModel> ulbMasterList = <UlbMasterModel>[].obs;
   final RxBool isEmpty = false.obs;
 
@@ -149,6 +150,54 @@ class UlbDetailsViewModel extends BaseViewModel {
           setSuccess();
           final items = response.data ?? <UlbDetailsModel>[];
           attendanceStatusList.assignAll(items);
+        },
+      );
+    } catch (e) {
+      setError(e.toString());
+    } finally {
+      if (isLoading.value && !isError && !isSuccess) {
+        resetState();
+      }
+    }
+  }
+
+  /// Fetches ULB-wise progress summary using the GetULBWiseProgressSummary API.
+  Future<void> fetchUlbWiseProgressSummary({
+    String? ulbId,
+    DateTime? date,
+  }) async {
+    try {
+      setLoading();
+
+      final profile = await SharedPrefsService.getProfile();
+      final encryptionHelper = AESENCRYPTION();
+
+      final encryptedLoginId = encryptionHelper.aesEncryption(
+        plainText: profile?.loginId ?? '',
+      );
+      final requestBody = <String, dynamic>{
+        'LoginID': encryptedLoginId,
+        if (ulbId != null && ulbId.isNotEmpty)
+          'ULBID': encryptionHelper.aesEncryption(plainText: ulbId),
+        if (date != null)
+          'AttendanceDate': encryptionHelper.aesEncryption(
+            plainText: DateTimeUtils.formatApiDate(date),
+          ),
+      };
+
+      final result = await repository.getUlbWiseProgressSummary(
+        requestBody: requestBody,
+      );
+
+      result.fold(
+        (failure) {
+          ulbProgressSummaryList.clear();
+          setError(failure.message);
+        },
+        (response) {
+          setSuccess();
+          final items = response.data ?? <UlbDetailsModel>[];
+          ulbProgressSummaryList.assignAll(items);
         },
       );
     } catch (e) {
