@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:vlts_swc/common_utils/common_constants.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
@@ -38,6 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool isLoggedIn = false;
   int _currentIndex = 0;
   ProfileModel? _userProfile;
+  DateTime? _lastBackPressTime;
 
   @override
   void initState() {
@@ -73,7 +75,36 @@ class _HomeScreenState extends State<HomeScreen> {
     final colorScheme = Theme.of(context).colorScheme;
     const overlap = 24.0;
 
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+
+        if (_scaffoldKey.currentState?.isDrawerOpen ?? false) {
+          _scaffoldKey.currentState?.closeDrawer();
+          return;
+        }
+
+        if (_currentIndex != 0) {
+          setState(() {
+            _currentIndex = 0;
+          });
+          return;
+        }
+
+        final now = DateTime.now();
+        if (_lastBackPressTime == null ||
+            now.difference(_lastBackPressTime!) > const Duration(seconds: 2)) {
+          _lastBackPressTime = now;
+          CommonFunctions.showToast(
+            strings.pressBackAgainToExit,
+            isError: true,
+          );
+        } else {
+          SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
       key: _scaffoldKey,
       drawer: SideMenu(user: _userProfile),
       backgroundColor: colorScheme.surface,
@@ -177,6 +208,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onMenuTap: () => _scaffoldKey.currentState?.openDrawer(),
           ),
         ],
+      ),
       ),
     );
   }

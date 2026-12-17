@@ -47,9 +47,9 @@ class ApiEndpoints {
   static const String getBinCategories = "${masterApi}GetBinCategories";
 
   // Timeouts (milliseconds)
-  static const int connectTimeout = 30000;
-  static const int receiveTimeout = 30000;
-  static const int sendTimeout = 30000;
+  static const int connectTimeout = 60000;
+  static const int receiveTimeout = 60000;
+  static const int sendTimeout = 60000;
 
   // Backwards-compatibility alias for previous references
   static const String appBaseUrl = serverBaseUrl;

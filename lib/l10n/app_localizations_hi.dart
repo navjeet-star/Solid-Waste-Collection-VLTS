@@ -640,4 +640,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String otpResentSuccess(String mobile) {
     return '+91 $mobile पर ओटीपी पुनः भेजा गया';
   }
+
+  @override
+  String get pressBackAgainToExit => 'बाहर निकलने के लिए फिर से बैक दबाएं';
 }

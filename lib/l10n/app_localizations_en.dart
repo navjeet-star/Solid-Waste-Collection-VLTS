@@ -643,4 +643,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String otpResentSuccess(String mobile) {
     return 'OTP resent to +91 $mobile';
   }
+
+  @override
+  String get pressBackAgainToExit => 'Press back again to exit';
 }

@@ -215,5 +215,6 @@
   "enterCompleteOtp": "कृपया 4 अंकों का ओटीपी दर्ज करें।",
   "invalidOtpError": "अमान्य ओटीपी। कृपया 1234 दर्ज करें।",
   "otpVerifiedSuccess": "ओटीपी सफलतापूर्वक सत्यापित हो गया।",
-  "otpResentSuccess": "+91 {mobile} पर ओटीपी पुनः भेजा गया"
+  "otpResentSuccess": "+91 {mobile} पर ओटीपी पुनः भेजा गया",
+  "pressBackAgainToExit": "बाहर निकलने के लिए फिर से बैक दबाएं"
 }

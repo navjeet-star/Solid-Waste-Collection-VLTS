@@ -19,9 +19,11 @@ class UlbDetailsViewModel extends BaseViewModel {
                 ? Get.find<UlbDetailsRepository>()
                 : UlbDetailsRepositoryImpl());
 
-  final RxList<UlbDetailsModel> ulbWiseReportList = <UlbDetailsModel>[].obs;
+  final RxList<UlbDetailsModel> ulbDetailsList = <UlbDetailsModel>[].obs;
+  RxList<UlbDetailsModel> get ulbWiseReportList => ulbDetailsList;
   final RxList<UlbDetailsModel> attendanceStatusList = <UlbDetailsModel>[].obs;
-  final RxList<UlbDetailsModel> ulbProgressReportList = <UlbDetailsModel>[].obs;
+  final RxList<UlbDetailsModel> ulbProgressSummaryList = <UlbDetailsModel>[].obs;
+  RxList<UlbDetailsModel> get ulbProgressReportList => ulbProgressSummaryList;
   final RxList<UlbDetailsModel> allUlbProgressList = <UlbDetailsModel>[].obs;
   final RxList<UlbMasterModel> ulbMasterList = <UlbMasterModel>[].obs;
   final RxBool isEmpty = false.obs;
@@ -57,7 +59,7 @@ class UlbDetailsViewModel extends BaseViewModel {
         },
         (response) {
           final items = response.data ?? <UlbDetailsModel>[];
-          ulbWiseReportList.assignAll(items);
+          ulbDetailsList.assignAll(items);
           isEmpty.value = items.isEmpty;
           setSuccess();
         },
@@ -192,13 +194,13 @@ class UlbDetailsViewModel extends BaseViewModel {
 
       result.fold(
         (failure) {
-          ulbProgressReportList.clear();
+          ulbProgressSummaryList.clear();
           setError(failure.message);
         },
         (response) {
           setSuccess();
           final items = response.data ?? <UlbDetailsModel>[];
-          ulbProgressReportList.assignAll(items);
+          ulbProgressSummaryList.assignAll(items);
         },
       );
     } catch (e) {
