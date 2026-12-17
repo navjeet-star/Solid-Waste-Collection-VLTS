@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:vlts_swc/common_utils/common_constants.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
+import 'package:vlts_swc/core/animations/hero_header_scroll_animation.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/features/home/modules/ulb_wise_report_screen.dart';
@@ -40,16 +41,29 @@ class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
   ProfileModel? _userProfile;
   DateTime? _lastBackPressTime;
+  late final ScrollController _homeScrollController;
+  late final HeroHeaderScrollController _heroScrollAnimation;
 
   @override
   void initState() {
     super.initState();
+    _homeScrollController = ScrollController();
+    _heroScrollAnimation = HeroHeaderScrollController(
+      scrollController: _homeScrollController,
+    );
     _fetchPreferences();
     _loadUserProfile();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       homeViewModel.fetchDashboardData();
     });
+  }
+
+  @override
+  void dispose() {
+    _heroScrollAnimation.dispose();
+    _homeScrollController.dispose();
+    super.dispose();
   }
 
   /// Fetches preferences synchronously on screen load without await
@@ -73,7 +87,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final strings = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
-    const overlap = 24.0;
 
     return PopScope(
       canPop: false,
@@ -96,10 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (_lastBackPressTime == null ||
             now.difference(_lastBackPressTime!) > const Duration(seconds: 2)) {
           _lastBackPressTime = now;
-          CommonFunctions.showToast(
-            strings.pressBackAgainToExit,
-            isError: true,
-          );
+          CommonFunctions.showToast(strings.pressBackAgainToExit, isError: true,);
         } else {
           SystemNavigator.pop();
         }
@@ -122,72 +132,140 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           LayoutBuilder(
             builder: (context, constraints) {
-              return SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: BouncingScrollPhysics(),
-                ),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: constraints.maxHeight,
-                  ),
-                  child: Column(
+              const toolbarContentHeight = 66.0;
+              final stickyToolbarHeight = MediaQuery.paddingOf(context).top + toolbarContentHeight;
+
+              return Stack(
+                children: [
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // Layer 1: Natural-height Hero Header at the top (type_id = 1)
-                      Obx(() {
-                        DashboardModel? summarySection;
-                        for (final section in homeViewModel.dashboardDataList) {
-                          if (section.typeId?.toInt() == CommonConstants.dashboardSummaryTypeId) {
-                            summarySection = section;
-                            break;
+                      // Layer 1: Scroll-collapsible Hero Header at the top (type_id = 1)
+                      HeroHeaderScrollAnimation(
+                        controller: _heroScrollAnimation,
+                        child: Obx(() {
+                          DashboardModel? summarySection;
+                          for (final section in homeViewModel.dashboardDataList) {
+                            if (section.typeId?.toInt() == CommonConstants.dashboardSummaryTypeId) {
+                              summarySection = section;
+                              break;
+                            }
                           }
-                        }
-                        return HeroHeaderContent(
-                          onProfileTap: () => _scaffoldKey.currentState?.openDrawer(),
-                          onNotificationTap: () => CommonFunctions.showSnackBar(context, strings.notificationsClicked,),
-                          user: _userProfile,
-                          userInitials: _userProfile?.name?.getInitials(),
-                          summarySection: summarySection,
-                        );
-                      }),
-
-                      // Layer 2: Body card placed ON TOP of header with top curve,
-                      // overlap, elevation shadow, and filling all remaining height
-                      Transform.translate(
-                        offset: const Offset(0, -overlap),
-                        child: Container(
-                          width: double.infinity,
-                          constraints: BoxConstraints(
-                            minHeight: constraints.maxHeight * 0.6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: colorScheme.surface,
-                            borderRadius: const BorderRadius.vertical(
-                              top: Radius.circular(32),
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: colorScheme.shadow.withValues(
-                                  alpha: 0.12,
-                                ),
-                                blurRadius: 18,
-                                offset: const Offset(0, -6),
-                              ),
-                            ],
-                          ),
-                          padding: const EdgeInsets.fromLTRB(18, 20, 18, 96),
-                          child: _HomeBodyContent(
-                            onViewAllCategories: () =>
+                          return HeroHeaderContent(
+                            onProfileTap: () => _scaffoldKey.currentState?.openDrawer(),
+                            onNotificationTap: () =>
                                 CommonFunctions.showSnackBar(
                                   context,
-                                  strings.categories,
+                                  strings.notificationsClicked,
                                 ),
+                            user: _userProfile,
+                            userInitials: _userProfile?.name?.getInitials(),
+                            summarySection: summarySection,
+                          );
+                        }),
+                      ),
+
+                      // Layer 2: Body card placed ON TOP of header with top curve,
+                      // overlap, elevation shadow, and natural scrolling
+                      Expanded(
+                        child: AnimatedBuilder(
+                          animation: _heroScrollAnimation,
+                          child: SingleChildScrollView(
+                            controller: _homeScrollController,
+                            physics: const AlwaysScrollableScrollPhysics(
+                              parent: BouncingScrollPhysics(),
+                            ),
+                            child: Container(
+                              width: double.infinity,
+                              constraints: BoxConstraints(
+                                minHeight: constraints.maxHeight * 0.6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colorScheme.surface,
+                                borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(32),
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: colorScheme.shadow.withValues(
+                                      alpha: 0.12,
+                                    ),
+                                    blurRadius: 18,
+                                    offset: const Offset(0, -6),
+                                  ),
+                                ],
+                              ),
+                              padding: const EdgeInsets.fromLTRB(18, 20, 18, 96,),
+                              child: _HomeBodyContent(
+                                onViewAllCategories: () =>
+                                    CommonFunctions.showSnackBar(context, strings.categories),
+                              ),
+                            ),
                           ),
+                          builder: (context, scrollChild) {
+                            return Padding(
+                              padding: EdgeInsets.only(
+                                top: _heroScrollAnimation.bodyTopInset(
+                                  stickyToolbarHeight,
+                                ),
+                              ),
+                              child: Transform.translate(
+                                offset: Offset(0, -_heroScrollAnimation.overlapOffset,),
+                                child: scrollChild,
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ],
                   ),
-                ),
+
+                  // Layer 3: Fixed Sticky Toolbar that gradually reveals its background
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: StickyHeroToolbar(
+                      controller: _heroScrollAnimation,
+                      backgroundColor: colorScheme.surface,
+                      shadowColor: colorScheme.shadow,
+                      expandedForegroundColor: Colors.white,
+                      collapsedForegroundColor: colorScheme.onSurface,
+                      builder: (context, bgOpacity, fgColor) {
+                        if (bgOpacity <= 0.02) {
+                          return const IgnorePointer(
+                            child: SizedBox(height: toolbarContentHeight),
+                          );
+                        }
+                        return Opacity(
+                          opacity: bgOpacity,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 18,
+                              vertical: 8,
+                            ),
+                            child: SizedBox(
+                              height: 50,
+                              child: Center(
+                                child: Text(
+                                  strings.appTitle,
+                                  style: TextStyle(
+                                    color: fgColor,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 0.3,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               );
             },
           ),

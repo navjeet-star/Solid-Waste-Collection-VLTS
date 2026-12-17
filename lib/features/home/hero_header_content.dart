@@ -37,17 +37,20 @@ class HeroHeaderContent extends StatelessWidget {
         color: colorScheme.primary,
       ),
       child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          // Background JPEG image related to solid waste management
+          // Background JPEG image extended slightly below the curved body card
           Positioned.fill(
+            bottom: -32,
             child: Image.asset(
               'assets/images/waste_management_bg.jpg',
               fit: BoxFit.cover,
             ),
           ),
 
-          // Semi-transparent black overlay on top of the image
+          // Semi-transparent black overlay matching the extended background
           Positioned.fill(
+            bottom: -32,
             child: Container(
               color: Colors.black.withValues(alpha: 0.55),
             ),
