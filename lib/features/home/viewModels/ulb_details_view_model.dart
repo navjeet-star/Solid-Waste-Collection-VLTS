@@ -19,9 +19,10 @@ class UlbDetailsViewModel extends BaseViewModel {
                 ? Get.find<UlbDetailsRepository>()
                 : UlbDetailsRepositoryImpl());
 
-  final RxList<UlbDetailsModel> ulbDetailsList = <UlbDetailsModel>[].obs;
+  final RxList<UlbDetailsModel> ulbWiseReportList = <UlbDetailsModel>[].obs;
   final RxList<UlbDetailsModel> attendanceStatusList = <UlbDetailsModel>[].obs;
-  final RxList<UlbDetailsModel> ulbProgressSummaryList = <UlbDetailsModel>[].obs;
+  final RxList<UlbDetailsModel> ulbProgressReportList = <UlbDetailsModel>[].obs;
+  final RxList<UlbDetailsModel> allUlbProgressList = <UlbDetailsModel>[].obs;
   final RxList<UlbMasterModel> ulbMasterList = <UlbMasterModel>[].obs;
   final RxBool isEmpty = false.obs;
 
@@ -56,7 +57,7 @@ class UlbDetailsViewModel extends BaseViewModel {
         },
         (response) {
           final items = response.data ?? <UlbDetailsModel>[];
-          ulbDetailsList.assignAll(items);
+          ulbWiseReportList.assignAll(items);
           isEmpty.value = items.isEmpty;
           setSuccess();
         },
@@ -191,16 +192,58 @@ class UlbDetailsViewModel extends BaseViewModel {
 
       result.fold(
         (failure) {
-          ulbProgressSummaryList.clear();
+          ulbProgressReportList.clear();
           setError(failure.message);
         },
         (response) {
           setSuccess();
           final items = response.data ?? <UlbDetailsModel>[];
-          ulbProgressSummaryList.assignAll(items);
+          ulbProgressReportList.assignAll(items);
         },
       );
     } catch (e) {
+      setError(e.toString());
+    } finally {
+      if (isLoading.value && !isError && !isSuccess) {
+        resetState();
+      }
+    }
+  }
+
+  /// Fetches all ULB performance records using the GetAllULBProgressList API.
+  Future<void> fetchAllUlbProgressList({String? ulbId}) async {
+    try {
+      setLoading();
+
+      final profile = await SharedPrefsService.getProfile();
+      final encryptionHelper = AESENCRYPTION();
+      final encryptedLoginId = encryptionHelper.aesEncryption(
+        plainText: profile?.loginId ?? '',
+      );
+
+      final requestBody = <String, dynamic>{
+        'LoginID': encryptedLoginId,
+        if (ulbId != null && ulbId.isNotEmpty)
+          'ULBID': encryptionHelper.aesEncryption(plainText: ulbId),
+      };
+
+      final result = await repository.getAllUlbProgressList(
+        requestBody: requestBody,
+      );
+
+      result.fold(
+        (failure) {
+          allUlbProgressList.clear();
+          setError(failure.message);
+        },
+        (response) {
+          setSuccess();
+          final items = response.data ?? <UlbDetailsModel>[];
+          allUlbProgressList.assignAll(items);
+        },
+      );
+    } catch (e) {
+      allUlbProgressList.clear();
       setError(e.toString());
     } finally {
       if (isLoading.value && !isError && !isSuccess) {

@@ -84,4 +84,22 @@ class UlbDetailsRepositoryImpl implements UlbDetailsRepository {
       ),
     );
   }
+
+  @override
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>>
+      getAllUlbProgressList({
+    required Map<String, dynamic> requestBody,
+  }) {
+    return apiClient.post<ApiResponse<List<UlbDetailsModel>>>(
+      ApiEndpoints.getAllUlbProgressList,
+      data: requestBody,
+      fromJson: (json) => ApiResponse.fromJson(
+        json as Map<String, dynamic>,
+        (data) => (data is List)
+            ? data.map((e) => UlbDetailsModel.fromJson(e)).toList()
+            : <UlbDetailsModel>[],
+        dataKey: 'data',
+      ),
+    );
+  }
 }

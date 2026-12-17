@@ -87,14 +87,14 @@ class _UlbWiseReportScreenState extends State<UlbWiseReportScreen> {
                   );
                 }
 
-                if (_ulbDetailsViewModel.isError && _ulbDetailsViewModel.ulbDetailsList.isEmpty) {
+                if (_ulbDetailsViewModel.isError && _ulbDetailsViewModel.ulbWiseReportList.isEmpty) {
                   return const Padding(
                     padding: EdgeInsets.only(top: 40),
                     child: CommonEmptyView(),
                   );
                 }
 
-                final ulbList = _ulbDetailsViewModel.ulbDetailsList;
+                final ulbList = _ulbDetailsViewModel.ulbWiseReportList;
 
                 return Column(
                   children: [

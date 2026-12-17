@@ -31,6 +31,7 @@ class ApiEndpoints {
   static const String uLBNameList = "${authApi}ULBNameList";
   static const String getUlbWiseDetails = "${authApi}GetULBWiseDetails";
   static const String getUlbWiseProgressSummary = "${authApi}GetULBWiseProgressSummary";
+  static const String getAllUlbProgressList = "${authApi}GetAllULBProgressList";
 
 
   // -------------------------------------------------------------

@@ -23,4 +23,9 @@ abstract class UlbDetailsRepository {
       getUlbWiseProgressSummary({
     required Map<String, dynamic> requestBody,
   });
+
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>>
+      getAllUlbProgressList({
+    required Map<String, dynamic> requestBody,
+  });
 }

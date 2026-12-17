@@ -1,13 +1,10 @@
 import 'package:get/get.dart';
-import 'package:vlts_swc/core/network/api_client.dart';
 import 'package:vlts_swc/features/home/modules/attendance_screen.dart';
-import 'package:vlts_swc/features/home/repositories/ulb_details_repository.dart';
-import 'package:vlts_swc/features/home/repositories/ulb_details_repository_impl.dart';
 import 'package:vlts_swc/features/home/tabs/complaints_tab.dart';
-import 'package:vlts_swc/features/home/viewModels/ulb_details_view_model.dart';
 import 'package:vlts_swc/features/splash/viewModels/splash_view_model.dart';
 import 'package:vlts_swc/features/splash/views/splash_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/home/modules/ulb_list_performance_screen.dart';
 import '../../features/home/modules/ulb_wise_report_screen.dart';
 import '../../features/home/modules/ulb_progress_report_screen.dart';
 import '../../features/auth/views/citizen_otp_view.dart';
@@ -73,6 +70,11 @@ class AppPages {
     GetPage(
       name: Routes.attendance,
       page: () => const AttendanceScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: Routes.ulbListPerformance,
+      page: () => const UlbListPerformanceScreen(),
       transition: Transition.rightToLeft,
     ),
   ];

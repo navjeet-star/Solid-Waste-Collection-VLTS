@@ -31,7 +31,7 @@ class UlbPerformanceSection extends StatelessWidget {
         DashboardSectionHeader(
           title: header,
           actionLabel: strings.viewAll,
-          onActionTap: () => Get.toNamed(Routes.ulb_progress_Report),
+          onActionTap: () => Get.toNamed(Routes.ulbListPerformance),
         ),
         const SizedBox(height: 12),
         ListView.builder(

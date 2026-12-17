@@ -158,7 +158,7 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                   return const CommonShimmer(itemCount: 10, spacing: 14);
                 }
 
-                final list = _ulbDetailsViewModel.ulbProgressSummaryList;
+                final list = _ulbDetailsViewModel.ulbProgressReportList;
 
                 if (_ulbDetailsViewModel.isError || list.isEmpty) {
                   return const Padding(

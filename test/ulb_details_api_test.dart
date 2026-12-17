@@ -11,6 +11,8 @@ import 'package:vlts_swc/core/errors/failure.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/features/home/items/ulb_details_item.dart';
+import 'package:vlts_swc/features/home/items/ulb_progress_card_item.dart';
+import 'package:vlts_swc/features/home/modules/ulb_list_performance_screen.dart';
 import 'package:vlts_swc/features/home/modules/ulb_progress_report_screen.dart';
 import 'package:vlts_swc/features/home/modules/ulb_wise_report_screen.dart';
 import 'package:vlts_swc/features/home/repositories/home_repository.dart';
@@ -61,8 +63,10 @@ void _registerFakeHomeViewModel() {
 class _FakeUlbDetailsRepository implements UlbDetailsRepository {
   Map<String, dynamic>? lastRequestBody;
   Map<String, dynamic>? lastProgressRequestBody;
+  Map<String, dynamic>? lastAllProgressRequestBody;
   Either<Failure, ApiResponse<List<UlbDetailsModel>>>? nextResult;
   Either<Failure, ApiResponse<List<UlbDetailsModel>>>? nextProgressResult;
+  Either<Failure, ApiResponse<List<UlbDetailsModel>>>? nextAllProgressResult;
   Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>> Function()?
       onFetch;
   Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>> Function()?
@@ -130,6 +134,22 @@ class _FakeUlbDetailsRepository implements UlbDetailsRepository {
       return onFetchProgress!();
     }
     return nextProgressResult ??
+        Right(
+          ApiResponse<List<UlbDetailsModel>>(
+            status: 200,
+            message: 'OK',
+            data: const <UlbDetailsModel>[],
+          ),
+        );
+  }
+
+  @override
+  Future<Either<Failure, ApiResponse<List<UlbDetailsModel>>>>
+      getAllUlbProgressList({
+    required Map<String, dynamic> requestBody,
+  }) async {
+    lastAllProgressRequestBody = requestBody;
+    return nextAllProgressResult ??
         Right(
           ApiResponse<List<UlbDetailsModel>>(
             status: 200,
@@ -457,6 +477,96 @@ void main() {
 
       expect(find.text('Barkot'), findsOneWidget);
       expect(find.text('7'), findsNWidgets(2));
+    });
+  });
+
+  group('GetAllULBProgressList', () {
+    test('fetchAllUlbProgressList encrypts LoginID and updates list', () async {
+      final repo = _FakeUlbDetailsRepository()
+        ..nextAllProgressResult = Right(
+          ApiResponse<List<UlbDetailsModel>>(
+            status: 200,
+            message: 'OK',
+            data: [
+              UlbDetailsModel.fromJson(_sampleProgressJson()),
+              UlbDetailsModel.fromJson({
+                ..._sampleProgressJson(),
+                'ulb_id': '248449',
+                'ulb_name': 'Almora',
+              }),
+            ],
+          ),
+        );
+
+      final vm = UlbDetailsViewModel(repository: repo);
+      await vm.fetchAllUlbProgressList();
+
+      final enc = AESENCRYPTION();
+      expect(repo.lastAllProgressRequestBody, {
+        'LoginID': enc.aesEncryption(plainText: 'super-admin'),
+      });
+      expect(vm.isSuccess, isTrue);
+      expect(vm.allUlbProgressList.length, 2);
+
+      await vm.fetchAllUlbProgressList(ulbId: '248449');
+      expect(repo.lastAllProgressRequestBody, {
+        'LoginID': enc.aesEncryption(plainText: 'super-admin'),
+        'ULBID': enc.aesEncryption(plainText: '248449'),
+      });
+    });
+
+    testWidgets('UlbListPerformanceScreen renders list and filters by ulb_id',
+        (tester) async {
+      final repo = _FakeUlbDetailsRepository()
+        ..nextAllProgressResult = Right(
+          ApiResponse<List<UlbDetailsModel>>(
+            status: 200,
+            message: 'OK',
+            data: [
+              UlbDetailsModel.fromJson(_sampleProgressJson()),
+              UlbDetailsModel.fromJson({
+                ..._sampleProgressJson(),
+                'ulb_id': '248449',
+                'ulb_name': 'Almora',
+              }),
+            ],
+          ),
+        );
+
+      final vm = UlbDetailsViewModel(repository: repo);
+      vm.ulbMasterList.assignAll([
+        UlbMasterModel(
+          isHeader: false,
+          ulbId: '248449',
+          ulbName: 'Almora',
+          ulbTypeId: '4',
+        ),
+        UlbMasterModel(
+          isHeader: false,
+          ulbId: '248409',
+          ulbName: 'Barkot',
+          ulbTypeId: '5',
+        ),
+      ]);
+      Get.put<UlbDetailsViewModel>(vm);
+
+      await tester.pumpWidget(_wrapWithApp(const UlbListPerformanceScreen()));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(UlbProgressListItem), findsNWidgets(2));
+      expect(find.text('Barkot'), findsOneWidget);
+      expect(find.text('Almora'), findsOneWidget);
+
+      await tester.tap(find.byType(DropdownButton<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Almora').last);
+      await tester.pumpAndSettle();
+
+      final enc = AESENCRYPTION();
+      expect(repo.lastAllProgressRequestBody, {
+        'LoginID': enc.aesEncryption(plainText: 'super-admin'),
+        'ULBID': enc.aesEncryption(plainText: '248449'),
+      });
     });
   });
 }
