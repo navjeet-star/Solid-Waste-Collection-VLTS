@@ -1,12 +1,12 @@
 import 'package:get/get.dart';
-import 'package:vlts_swc/features/home/modules/attendance_screen.dart';
-import 'package:vlts_swc/features/home/tabs/complaints_tab.dart';
+import 'package:vlts_swc/features/home/modules/attendance/attendance_screen.dart';
+import 'package:vlts_swc/features/compaints/view/complaints_tab.dart';
 import 'package:vlts_swc/features/splash/viewModels/splash_view_model.dart';
 import 'package:vlts_swc/features/splash/views/splash_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/home/modules/ulb_list_performance_screen.dart';
-import '../../features/home/modules/ulb_wise_report_screen.dart';
-import '../../features/home/modules/ulb_progress_report_screen.dart';
+import '../../features/home/modules/ulbWiseReport/ulb_wise_report_screen.dart';
+import '../../features/home/modules/ulbProgressReport/ulb_progress_report_screen.dart';
 import '../../features/auth/views/citizen_otp_view.dart';
 import '../../features/auth/views/login_view.dart';
 import '../../features/overview/view/overview_screen.dart';

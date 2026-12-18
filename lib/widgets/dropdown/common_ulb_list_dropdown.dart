@@ -5,12 +5,12 @@ import 'package:vlts_swc/features/home/viewModels/ulb_details_view_model.dart';
 import 'package:vlts_swc/models/UlbMasterModel.dart';
 
 
-class CommonGroupedDropdown<T> extends StatefulWidget {
+class CommonUlbListDropdown<T> extends StatefulWidget {
   final T? value;
   final ValueChanged<T?>? onChanged;
   final String hintText;
 
-  const CommonGroupedDropdown({
+  const CommonUlbListDropdown({
     super.key,
     required this.value,
     required this.onChanged,
@@ -18,11 +18,11 @@ class CommonGroupedDropdown<T> extends StatefulWidget {
   });
 
   @override
-  State<CommonGroupedDropdown<T>> createState() =>
+  State<CommonUlbListDropdown<T>> createState() =>
       _CommonGroupedDropdownState<T>();
 }
 
-class _CommonGroupedDropdownState<T> extends State<CommonGroupedDropdown<T>> {
+class _CommonGroupedDropdownState<T> extends State<CommonUlbListDropdown<T>> {
   late final UlbDetailsViewModel _ulbDetailsViewModel;
 
   @override

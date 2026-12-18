@@ -5,7 +5,7 @@ import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/features/home/repositories/ulb_details_repository.dart';
-import 'package:vlts_swc/features/home/repositories/ulb_details_repository_impl.dart';
+import 'package:vlts_swc/features/home/repositoriesImpl/ulb_details_repository_impl.dart';
 import 'package:vlts_swc/models/UlbDetailsModel.dart';
 import 'package:vlts_swc/models/UlbMasterModel.dart';
 

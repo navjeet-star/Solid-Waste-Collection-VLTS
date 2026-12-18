@@ -6,7 +6,7 @@ import 'package:vlts_swc/models/UlbMasterModel.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_endpoints.dart';
-import 'home_repository.dart';
+import '../repositories/home_repository.dart';
 
 /// Concrete implementation of [HomeRepository].
 /// Executes ULB progress API requests directly via [ApiClient].

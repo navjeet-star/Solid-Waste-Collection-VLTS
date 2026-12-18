@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/app_locale.dart';
-import 'package:vlts_swc/features/home/tabs/complaint_card_item.dart';
-import 'package:vlts_swc/features/home/tabs/complaint_status_item.dart';
+import 'package:vlts_swc/features/compaints/view/complaint_card_item.dart';
+import 'package:vlts_swc/features/compaints/view/complaint_status_item.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_simple_dropdown.dart';
 

@@ -8,7 +8,7 @@ import 'package:vlts_swc/models/Items.dart';
 import 'package:vlts_swc/models/UlbDetailsModel.dart';
 import 'package:vlts_swc/models/UlbMasterModel.dart';
 import '../repositories/home_repository.dart';
-import '../repositories/HomeRepositoryImpl.dart';
+import '../repositoriesImpl/home_repository_impl.dart';
 
 /// MVVM ViewModel for the Home screen.
 /// Manages ULB progress data, metrics, loading states, and error handling.
@@ -26,7 +26,7 @@ class HomeViewModel extends BaseViewModel {
   final RxList<DashboardModel> dashboardDataList = <DashboardModel>[].obs;
   final RxList<UlbMasterModel> ulbMasterList = <UlbMasterModel>[].obs;
 
-  /// Derives ULB progress items from `type_id = 5` sections in [dashboardDataList].
+  /// Derives ULB progress items from `type_id = 5` dashboard_modules in [dashboardDataList].
   List<UlbDetailsModel> get ulbList => dashboardDataList
       .where(
         (section) =>

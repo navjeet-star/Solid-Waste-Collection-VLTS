@@ -6,11 +6,11 @@ import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/animations/hero_header_scroll_animation.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
-import 'package:vlts_swc/features/home/modules/ulb_wise_report_screen.dart';
-import 'package:vlts_swc/features/home/sections/dashboard_modules_section.dart';
-import 'package:vlts_swc/features/home/sections/employee_type_section.dart';
-import 'package:vlts_swc/features/home/sections/ulb_performance_section.dart';
-import 'package:vlts_swc/features/home/sections/vehicle_type_section.dart';
+import 'package:vlts_swc/features/home/modules/ulbWiseReport/ulb_wise_report_screen.dart';
+import 'package:vlts_swc/features/home/dashboard_modules/dashboard_modules_section.dart';
+import 'package:vlts_swc/features/home/dashboard_modules/employee_type_section.dart';
+import 'package:vlts_swc/features/home/dashboard_modules/ulb_performance_section.dart';
+import 'package:vlts_swc/features/home/dashboard_modules/vehicle_type_section.dart';
 import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
 import 'package:vlts_swc/models/DashboardModel.dart';
 import 'package:vlts_swc/models/ProfileModel.dart';
@@ -21,8 +21,8 @@ import 'package:vlts_swc/widgets/side_menu.dart';
 import 'package:vlts_swc/widgets/common_bottom_nav_bar.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
 
-import 'tabs/complaints_tab.dart';
-import 'tabs/profile_tab.dart';
+import '../compaints/view/complaints_tab.dart';
+import '../profile/view/profile_tab.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

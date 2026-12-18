@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vlts_swc/app/bindings/initial_binding.dart';
@@ -9,8 +12,21 @@ import 'package:vlts_swc/core/theme/dark_theme.dart';
 import 'package:vlts_swc/core/theme/light_theme.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
 
+class _DevHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) {
+    return super.createHttpClient(context)
+      ..badCertificateCallback = (cert, host, port) => true;
+  }
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Allow self-signed certificates for Image.network on local dev servers in debug only.
+  if (!kReleaseMode) {
+    HttpOverrides.global = _DevHttpOverrides();
+  }
 
   // Initialize SharedPreferences
   await SharedPrefsService.init();

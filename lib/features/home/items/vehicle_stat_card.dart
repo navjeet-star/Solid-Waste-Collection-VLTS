@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/common_utils/decoration/common_decorations.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/models/Items.dart';
@@ -30,7 +31,6 @@ class VehicleStatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final effectiveAccent = accentColor ?? colorScheme.primary;
-    final iconUrl = item?.icon?.trim() ?? '';
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 2),
@@ -59,26 +59,15 @@ class VehicleStatCard extends StatelessWidget {
                     height: 32,
                     alignment: Alignment.center,
                     decoration: CommonDecoration.tintedBadge(effectiveAccent),
-                    child: (item?.icon?.trim().isNotEmpty ?? false)
-                        ? Image.network(
-                      item!.icon!.trim(),
-                      width: 18,
-                      height: 18,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, _, _) => Icon(
-                        Icons.local_shipping_rounded,
-                        size: 17,
-                        color: effectiveAccent,
-                      ),
-                    )
-                        : Icon(
-                      Icons.local_shipping_rounded,
-                      size: 17,
-                      color: effectiveAccent,
+                    child: CommonFunctions.buildNetworkIcon(
+                      iconUrl: item?.icon,
+                      width: 35,
+                      height: 35,
+                      fallbackIcon: Icons.local_shipping_rounded,
+                      iconColor: effectiveAccent,
                     ),
                   ),
                   const SizedBox(height: 6),
-
                   // Prominent Count Number
                   Text(
                     item!.count.toString(),

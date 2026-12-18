@@ -6,7 +6,7 @@ import 'package:vlts_swc/features/home/items/ulb_details_item.dart';
 import 'package:vlts_swc/features/home/viewModels/ulb_details_view_model.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
-import 'package:vlts_swc/widgets/common_grouped_dropdown.dart';
+import 'package:vlts_swc/widgets/dropdown/common_ulb_list_dropdown.dart';
 import 'package:vlts_swc/widgets/common_shimmer.dart';
 
 class UlbWiseReportScreen extends StatefulWidget {
@@ -68,7 +68,7 @@ class _UlbWiseReportScreenState extends State<UlbWiseReportScreen> {
             // =========================================================
             Container(
               margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-              child: CommonGroupedDropdown<String>(
+              child: CommonUlbListDropdown<String>(
                 value: _selectedUlbId,
                 hintText: strings.selectUlb,
                 onChanged: _onDropdownChanged,

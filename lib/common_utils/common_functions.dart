@@ -188,6 +188,38 @@ class CommonFunctions {
     }
   }
 
+  static Widget buildNetworkIcon({
+    required String? iconUrl,
+    double width = 32,
+    double height = 32,
+    IconData fallbackIcon = Icons.dashboard_customize_rounded,
+    Color? iconColor,
+  }) {
+
+    final url = iconUrl?.trim() ?? '';
+
+    if (url.isEmpty) {
+      return Icon(fallbackIcon, size: height, color: iconColor);
+    }
+
+
+    return Image.network(
+      url,
+      width: width,
+      height: height,
+      fit: BoxFit.contain,
+      color: iconColor,
+      colorBlendMode: iconColor != null ? BlendMode.srcIn : null,
+      errorBuilder: (_, _, _) => Icon(
+        fallbackIcon,
+        size: height,
+        color: iconColor,
+      ),
+    );
+  }
+
+
+
   /// Displays a full-screen modal loading dialog that blocks user interaction.
   static void showLoader({String? message}) {
     if (Get.isDialogOpen == true) return;
@@ -243,8 +275,6 @@ class CommonFunctions {
   }
 }
 
-
-
 /// Standalone global helper functions for loaders
 void showLoader({String? message}) => CommonFunctions.showLoader(message: message);
 void hideLoader() => CommonFunctions.hideLoader();
@@ -285,6 +315,7 @@ class Log {
   static void e(String tag, dynamic message) {
     debugPrint("[$tag] (ERROR): $message");
   }
+
 }
 
 

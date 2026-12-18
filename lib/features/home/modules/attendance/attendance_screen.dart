@@ -9,7 +9,7 @@ import 'package:vlts_swc/models/UlbDetailsModel.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_date_picker.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
-import 'package:vlts_swc/widgets/common_grouped_dropdown.dart';
+import 'package:vlts_swc/widgets/dropdown/common_ulb_list_dropdown.dart';
 import 'package:vlts_swc/widgets/common_search_bar.dart';
 
 
@@ -123,7 +123,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                       // A. Grouped ULB Selector Dropdown
                       Expanded(
                         flex: 5,
-                        child: CommonGroupedDropdown<String>(
+                        child: CommonUlbListDropdown<String>(
                           value: _selectedUlbId,
                           hintText: strings.selectUlb,
                           onChanged: _onUlbChanged,

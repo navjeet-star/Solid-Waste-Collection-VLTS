@@ -13,7 +13,7 @@ import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/core/theme/dark_theme.dart';
 import 'package:vlts_swc/core/theme/light_theme.dart';
 import 'package:vlts_swc/features/home/items/attendance_card_item.dart';
-import 'package:vlts_swc/features/home/modules/attendance_screen.dart';
+import 'package:vlts_swc/features/home/modules/attendance/attendance_screen.dart';
 import 'package:vlts_swc/features/home/repositories/home_repository.dart';
 import 'package:vlts_swc/features/home/viewModels/home_view_model.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';

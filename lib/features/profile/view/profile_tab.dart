@@ -4,7 +4,7 @@ import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/core/theme/app_theme_mode.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
-import 'package:vlts_swc/features/home/tabs/profile_info_tile.dart';
+import 'package:vlts_swc/features/profile/view/profile_info_tile.dart';
 import 'package:vlts_swc/models/ProfileModel.dart';
 import 'package:vlts_swc/widgets/LanguageSelector.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';

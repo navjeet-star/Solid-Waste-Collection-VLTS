@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Reusable section header for dashboard sections.
+/// Reusable section header for dashboard dashboard_modules.
 class DashboardSectionHeader extends StatelessWidget {
   final String title;
   final String? actionLabel;

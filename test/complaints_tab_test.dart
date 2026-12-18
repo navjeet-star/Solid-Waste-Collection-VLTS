@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vlts_swc/features/home/tabs/complaint_card_item.dart';
-import 'package:vlts_swc/features/home/tabs/complaint_status_item.dart';
-import 'package:vlts_swc/features/home/tabs/complaints_tab.dart';
+import 'package:vlts_swc/features/compaints/view/complaint_card_item.dart';
+import 'package:vlts_swc/features/compaints/view/complaint_status_item.dart';
+import 'package:vlts_swc/features/compaints/view/complaints_tab.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
 import 'package:vlts_swc/widgets/common_simple_dropdown.dart';
 
