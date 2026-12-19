@@ -646,4 +646,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pressBackAgainToExit => 'Press back again to exit';
+
+  @override
+  String get markAttendance => 'Mark Attendance';
+
+  @override
+  String get selectWard => 'Select Ward';
+
+  @override
+  String get allWards => 'All Wards';
+
+  @override
+  String get searchEmployeeHint => 'Search by name or phone...';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get attendanceSubmitted => 'Attendance submitted successfully';
 }

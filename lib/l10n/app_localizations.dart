@@ -1345,6 +1345,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Press back again to exit'**
   String get pressBackAgainToExit;
+
+  /// No description provided for @markAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Attendance'**
+  String get markAttendance;
+
+  /// No description provided for @selectWard.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Ward'**
+  String get selectWard;
+
+  /// No description provided for @allWards.
+  ///
+  /// In en, this message translates to:
+  /// **'All Wards'**
+  String get allWards;
+
+  /// No description provided for @searchEmployeeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or phone...'**
+  String get searchEmployeeHint;
+
+  /// No description provided for @submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// No description provided for @attendanceSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance submitted successfully'**
+  String get attendanceSubmitted;
 }
 
 class _AppLocalizationsDelegate

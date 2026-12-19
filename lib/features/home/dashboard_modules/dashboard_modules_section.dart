@@ -33,7 +33,8 @@ class DashboardModulesSection extends StatelessWidget {
               item: item,
               onTap: () {
                 if (item.id == CommonConstants.typeAttendance) {
-                  Get.toNamed(Routes.attendance);
+                  //Get.toNamed(Routes.attendance);
+                  Get.toNamed(Routes.mark_attendance);
                 }else if (item.id == CommonConstants.typeUlbwiseReport) {
                   Get.toNamed(Routes.ulb_wise_Report);
                 }else if (item.id == CommonConstants.typeUlbwiseProgressReport) {

@@ -222,5 +222,11 @@
       }
     }
   },
-  "pressBackAgainToExit": "Press back again to exit"
+  "pressBackAgainToExit": "Press back again to exit",
+  "markAttendance": "Mark Attendance",
+  "selectWard": "Select Ward",
+  "allWards": "All Wards",
+  "searchEmployeeHint": "Search by name or phone...",
+  "submit": "Submit",
+  "attendanceSubmitted": "Attendance submitted successfully"
 }

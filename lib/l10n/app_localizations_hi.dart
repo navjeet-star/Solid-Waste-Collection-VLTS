@@ -643,4 +643,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pressBackAgainToExit => 'बाहर निकलने के लिए फिर से बैक दबाएं';
+
+  @override
+  String get markAttendance => 'उपस्थिति दर्ज करें';
+
+  @override
+  String get selectWard => 'वार्ड चुनें';
+
+  @override
+  String get allWards => 'सभी वार्ड';
+
+  @override
+  String get searchEmployeeHint => 'नाम या फ़ोन नंबर से खोजें...';
+
+  @override
+  String get submit => 'सबमिट करें';
+
+  @override
+  String get attendanceSubmitted => 'उपस्थिति सफलतापूर्वक दर्ज की गई';
 }

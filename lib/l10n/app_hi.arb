@@ -216,5 +216,11 @@
   "invalidOtpError": "अमान्य ओटीपी। कृपया 1234 दर्ज करें।",
   "otpVerifiedSuccess": "ओटीपी सफलतापूर्वक सत्यापित हो गया।",
   "otpResentSuccess": "+91 {mobile} पर ओटीपी पुनः भेजा गया",
-  "pressBackAgainToExit": "बाहर निकलने के लिए फिर से बैक दबाएं"
+  "pressBackAgainToExit": "बाहर निकलने के लिए फिर से बैक दबाएं",
+  "markAttendance": "उपस्थिति दर्ज करें",
+  "selectWard": "वार्ड चुनें",
+  "allWards": "सभी वार्ड",
+  "searchEmployeeHint": "नाम या फ़ोन नंबर से खोजें...",
+  "submit": "सबमिट करें",
+  "attendanceSubmitted": "उपस्थिति सफलतापूर्वक दर्ज की गई"
 }
