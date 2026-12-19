@@ -664,4 +664,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attendanceSubmitted => 'Attendance submitted successfully';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get logoutConfirmationMessage => 'Are you sure you want to logout?';
+
+  @override
+  String get submitAttendanceTitle => 'Submit Attendance';
+
+  @override
+  String get submitAttendanceMessage =>
+      'Choose how you would like to save or submit today\'s attendance.';
+
+  @override
+  String get saveAsDraft => 'Save as Draft';
+
+  @override
+  String get attendanceDraftSaved => 'Attendance saved as draft';
+
+  @override
+  String get finalSubmission => 'Final Submission';
+
+  @override
+  String get confirmFinalSubmissionTitle => 'Confirm Final Submission';
+
+  @override
+  String get confirmFinalSubmissionMessage =>
+      'Are you sure you want to submit the final attendance? Once submitted, it cannot be modified.';
 }

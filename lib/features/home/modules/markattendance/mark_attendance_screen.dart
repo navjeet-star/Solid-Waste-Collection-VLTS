@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:vlts_swc/common_utils/common_dialog.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
-import 'package:vlts_swc/common_utils/decoration/common_decorations.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
-import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/items/employee_attendance_item.dart';
 import 'package:vlts_swc/models/MarkAttendanceModel.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
@@ -74,6 +73,7 @@ class MarkAttendanceViewModel extends BaseViewModel {
 
   final RxString selectedWardId = ''.obs;
   final RxString searchQuery = ''.obs;
+  final RxBool isDraftSaved = false.obs;
 
   List<EmployeeAttendanceRecord> get filteredEmployees {
     final ward = selectedWardId.value;
@@ -113,21 +113,7 @@ class MarkAttendanceViewModel extends BaseViewModel {
     selectedWardId.value = '';
     searchQuery.value = '';
   }
-
-  Future<void> submitAttendance(String successMessage) async {
-    try {
-      setLoading();
-      await Future<void>.delayed(const Duration(milliseconds: 250));
-      setSuccess();
-      CommonFunctions.showToast(successMessage, isError: false);
-    } catch (e) {
-      setError(e.toString());
-    } finally {
-      if (isLoading.value && !isError && !isSuccess) {
-        resetState();
-      }
-    }
-  }
+  
 }
 
 class MarkAttendanceScreen extends StatefulWidget {
@@ -297,8 +283,10 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> {
               height: 48,
               onPressed: _viewModel.isLoading.value
                   ? null
-                  : () => _viewModel.submitAttendance(
-                        strings.attendanceSubmitted,
+                  : () => CommonDialog.showAttendanceSubmitDialog(
+                        context,
+                        onSaveDraft: () => showToast("save draft"),
+                        onFinalSubmit: () => showToast("final submitted"),
                       ),
             ),
           ),

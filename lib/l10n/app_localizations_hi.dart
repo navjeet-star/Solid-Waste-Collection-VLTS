@@ -661,4 +661,37 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get attendanceSubmitted => 'उपस्थिति सफलतापूर्वक दर्ज की गई';
+
+  @override
+  String get cancel => 'रद्द करें';
+
+  @override
+  String get confirm => 'पुष्टि करें';
+
+  @override
+  String get logoutConfirmationMessage =>
+      'क्या आप वाकई लॉग आउट करना चाहते हैं?';
+
+  @override
+  String get submitAttendanceTitle => 'उपस्थिति सबमिट करें';
+
+  @override
+  String get submitAttendanceMessage =>
+      'चुनें कि आप आज की उपस्थिति कैसे सहेजना या सबमिट करना चाहते हैं।';
+
+  @override
+  String get saveAsDraft => 'ड्राफ्ट के रूप में सहेजें';
+
+  @override
+  String get attendanceDraftSaved => 'उपस्थिति ड्राफ्ट के रूप में सहेजी गई';
+
+  @override
+  String get finalSubmission => 'अंतिम सबमिशन';
+
+  @override
+  String get confirmFinalSubmissionTitle => 'अंतिम सबमिशन की पुष्टि करें';
+
+  @override
+  String get confirmFinalSubmissionMessage =>
+      'क्या आप वाकई अंतिम उपस्थिति सबमिट करना चाहते हैं? एक बार सबमिट करने के बाद इसे बदला नहीं जा सकता।';
 }

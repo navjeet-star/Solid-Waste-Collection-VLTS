@@ -222,5 +222,15 @@
   "allWards": "सभी वार्ड",
   "searchEmployeeHint": "नाम या फ़ोन नंबर से खोजें...",
   "submit": "सबमिट करें",
-  "attendanceSubmitted": "उपस्थिति सफलतापूर्वक दर्ज की गई"
+  "attendanceSubmitted": "उपस्थिति सफलतापूर्वक दर्ज की गई",
+  "cancel": "रद्द करें",
+  "confirm": "पुष्टि करें",
+  "logoutConfirmationMessage": "क्या आप वाकई लॉग आउट करना चाहते हैं?",
+  "submitAttendanceTitle": "उपस्थिति सबमिट करें",
+  "submitAttendanceMessage": "चुनें कि आप आज की उपस्थिति कैसे सहेजना या सबमिट करना चाहते हैं।",
+  "saveAsDraft": "ड्राफ्ट के रूप में सहेजें",
+  "attendanceDraftSaved": "उपस्थिति ड्राफ्ट के रूप में सहेजी गई",
+  "finalSubmission": "अंतिम सबमिशन",
+  "confirmFinalSubmissionTitle": "अंतिम सबमिशन की पुष्टि करें",
+  "confirmFinalSubmissionMessage": "क्या आप वाकई अंतिम उपस्थिति सबमिट करना चाहते हैं? एक बार सबमिट करने के बाद इसे बदला नहीं जा सकता।"
 }

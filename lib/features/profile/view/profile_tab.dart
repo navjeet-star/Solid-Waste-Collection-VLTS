@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:vlts_swc/common_utils/common_functions.dart';
+import 'package:get/get.dart';
+import 'package:vlts_swc/app/routes/app_pages.dart';
+import 'package:vlts_swc/common_utils/common_dialog.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
 import 'package:vlts_swc/core/theme/app_theme_mode.dart';
@@ -239,7 +241,17 @@ class _ProfileTabState extends State<ProfileTab> {
                               height: 50,
                               child: OutlinedButton.icon(
                                 onPressed: () =>
-                                    CommonFunctions.showLogoutDialog(context),
+                                    CommonDialog.showLogoutDialog(
+                                  context,
+                                  title: strings.logout,
+                                  message: strings.logoutConfirmationMessage,
+                                  confirmText: strings.logout,
+                                  cancelText: strings.cancel,
+                                  onConfirm: () async {
+                                    await SharedPrefsService.logout();
+                                    Get.offAllNamed(Routes.login);
+                                  },
+                                ),
                                 icon: Icon(
                                   Icons.logout_rounded,
                                   color: colorScheme.error,

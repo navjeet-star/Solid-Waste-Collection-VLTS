@@ -228,5 +228,15 @@
   "allWards": "All Wards",
   "searchEmployeeHint": "Search by name or phone...",
   "submit": "Submit",
-  "attendanceSubmitted": "Attendance submitted successfully"
+  "attendanceSubmitted": "Attendance submitted successfully",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "logoutConfirmationMessage": "Are you sure you want to logout?",
+  "submitAttendanceTitle": "Submit Attendance",
+  "submitAttendanceMessage": "Choose how you would like to save or submit today's attendance.",
+  "saveAsDraft": "Save as Draft",
+  "attendanceDraftSaved": "Attendance saved as draft",
+  "finalSubmission": "Final Submission",
+  "confirmFinalSubmissionTitle": "Confirm Final Submission",
+  "confirmFinalSubmissionMessage": "Are you sure you want to submit the final attendance? Once submitted, it cannot be modified."
 }

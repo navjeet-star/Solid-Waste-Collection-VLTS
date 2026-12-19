@@ -1381,6 +1381,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Attendance submitted successfully'**
   String get attendanceSubmitted;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @logoutConfirmationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get logoutConfirmationMessage;
+
+  /// No description provided for @submitAttendanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Attendance'**
+  String get submitAttendanceTitle;
+
+  /// No description provided for @submitAttendanceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you would like to save or submit today\'s attendance.'**
+  String get submitAttendanceMessage;
+
+  /// No description provided for @saveAsDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as Draft'**
+  String get saveAsDraft;
+
+  /// No description provided for @attendanceDraftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance saved as draft'**
+  String get attendanceDraftSaved;
+
+  /// No description provided for @finalSubmission.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Submission'**
+  String get finalSubmission;
+
+  /// No description provided for @confirmFinalSubmissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Final Submission'**
+  String get confirmFinalSubmissionTitle;
+
+  /// No description provided for @confirmFinalSubmissionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to submit the final attendance? Once submitted, it cannot be modified.'**
+  String get confirmFinalSubmissionMessage;
 }
 
 class _AppLocalizationsDelegate
