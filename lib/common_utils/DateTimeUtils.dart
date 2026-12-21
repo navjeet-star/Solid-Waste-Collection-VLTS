@@ -13,6 +13,10 @@ class DateTimeUtils {
     return DateFormat('dd/MM/yyyy hh:mm a').format(date);
   }
 
+  static String formatDateTimeWithSeconds(DateTime date) {
+    return DateFormat('dd/MM/yyyy hh:mm:ss a').format(date);
+  }
+
   static String formatApiDate(DateTime date) {
     return DateFormat('yyyy-MM-dd').format(date);
   }

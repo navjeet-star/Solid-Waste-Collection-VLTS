@@ -694,4 +694,20 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get confirmFinalSubmissionMessage =>
       'क्या आप वाकई अंतिम उपस्थिति सबमिट करना चाहते हैं? एक बार सबमिट करने के बाद इसे बदला नहीं जा सकता।';
+
+  @override
+  String get parking => 'पार्किंग';
+
+  @override
+  String get selectParking => 'पार्किंग चुनें';
+
+  @override
+  String get allParkings => 'सभी पार्किंग';
+
+  @override
+  String get todayDateTime => 'आज की तारीख और समय';
+
+  @override
+  String get attendanceMarkingWindow =>
+      'उपस्थिति दर्ज करने का समय: 06:00:00 से 14:00:00';
 }

@@ -232,5 +232,10 @@
   "attendanceDraftSaved": "उपस्थिति ड्राफ्ट के रूप में सहेजी गई",
   "finalSubmission": "अंतिम सबमिशन",
   "confirmFinalSubmissionTitle": "अंतिम सबमिशन की पुष्टि करें",
-  "confirmFinalSubmissionMessage": "क्या आप वाकई अंतिम उपस्थिति सबमिट करना चाहते हैं? एक बार सबमिट करने के बाद इसे बदला नहीं जा सकता।"
+  "confirmFinalSubmissionMessage": "क्या आप वाकई अंतिम उपस्थिति सबमिट करना चाहते हैं? एक बार सबमिट करने के बाद इसे बदला नहीं जा सकता।",
+  "parking": "पार्किंग",
+  "selectParking": "पार्किंग चुनें",
+  "allParkings": "सभी पार्किंग",
+  "todayDateTime": "आज की तारीख और समय",
+  "attendanceMarkingWindow": "उपस्थिति दर्ज करने का समय: 06:00:00 से 14:00:00"
 }

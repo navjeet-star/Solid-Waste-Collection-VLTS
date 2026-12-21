@@ -696,4 +696,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get confirmFinalSubmissionMessage =>
       'Are you sure you want to submit the final attendance? Once submitted, it cannot be modified.';
+
+  @override
+  String get parking => 'Parking';
+
+  @override
+  String get selectParking => 'Select Parking';
+
+  @override
+  String get allParkings => 'All Parkings';
+
+  @override
+  String get todayDateTime => 'Today Date & Time';
+
+  @override
+  String get attendanceMarkingWindow =>
+      'Attendance Marking Window: 06:00:00 to 14:00:00';
 }

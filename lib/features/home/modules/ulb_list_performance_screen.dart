@@ -84,19 +84,10 @@ class _UlbListPerformanceScreenState extends State<UlbListPerformanceScreen> {
                 final filteredList = _ulbDetailsViewModel.allUlbProgressList.toList();
 
                 if (_ulbDetailsViewModel.isError || filteredList.isEmpty) {
-                  return RefreshIndicator(
-                    onRefresh: () => _ulbDetailsViewModel
-                        .fetchAllUlbProgressList(ulbId: _selectedUlbId),
-                    child: const SingleChildScrollView(
-                      physics: AlwaysScrollableScrollPhysics(
-                        parent: BouncingScrollPhysics(),
-                      ),
-                      child: Padding(
+                  return  Padding(
                         padding: EdgeInsets.only(top: 40),
                         child: CommonEmptyView(),
-                      ),
-                    ),
-                  );
+                      );
                 }
 
                 return Column(

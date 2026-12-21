@@ -1441,6 +1441,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure you want to submit the final attendance? Once submitted, it cannot be modified.'**
   String get confirmFinalSubmissionMessage;
+
+  /// No description provided for @parking.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking'**
+  String get parking;
+
+  /// No description provided for @selectParking.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Parking'**
+  String get selectParking;
+
+  /// No description provided for @allParkings.
+  ///
+  /// In en, this message translates to:
+  /// **'All Parkings'**
+  String get allParkings;
+
+  /// No description provided for @todayDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Today Date & Time'**
+  String get todayDateTime;
+
+  /// No description provided for @attendanceMarkingWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance Marking Window: 06:00:00 to 14:00:00'**
+  String get attendanceMarkingWindow;
 }
 
 class _AppLocalizationsDelegate

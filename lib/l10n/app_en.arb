@@ -238,5 +238,10 @@
   "attendanceDraftSaved": "Attendance saved as draft",
   "finalSubmission": "Final Submission",
   "confirmFinalSubmissionTitle": "Confirm Final Submission",
-  "confirmFinalSubmissionMessage": "Are you sure you want to submit the final attendance? Once submitted, it cannot be modified."
+  "confirmFinalSubmissionMessage": "Are you sure you want to submit the final attendance? Once submitted, it cannot be modified.",
+  "parking": "Parking",
+  "selectParking": "Select Parking",
+  "allParkings": "All Parkings",
+  "todayDateTime": "Today Date & Time",
+  "attendanceMarkingWindow": "Attendance Marking Window: 06:00:00 to 14:00:00"
 }

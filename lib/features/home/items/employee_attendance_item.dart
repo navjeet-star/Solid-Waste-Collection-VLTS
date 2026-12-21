@@ -3,13 +3,13 @@ import 'package:vlts_swc/common_utils/decoration/common_decorations.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
-import 'package:vlts_swc/models/MarkAttendanceModel.dart';
+import 'package:vlts_swc/models/EmployeeAttendanceRecord.dart';
 
 /// Modern employee attendance card displaying employee identity, ward badge,
 /// active status accent, and a segmented 4-status selector.
 class EmployeeAttendanceItem extends StatelessWidget {
   final EmployeeAttendanceRecord employee;
-  final ValueChanged<AttendanceMarkStatus> onStatusChanged;
+  final ValueChanged<String> onStatusChanged;
 
   const EmployeeAttendanceItem({
     super.key,
@@ -17,15 +17,16 @@ class EmployeeAttendanceItem extends StatelessWidget {
     required this.onStatusChanged,
   });
 
-  Color _statusColor(ColorScheme colorScheme, AttendanceMarkStatus status) {
+  Color _statusColor(ColorScheme colorScheme, String status) {
     switch (status) {
-      case AttendanceMarkStatus.present:
+      case EmployeeAttendanceRecord.statusPresent:
         return colorScheme.green;
-      case AttendanceMarkStatus.absent:
+      case EmployeeAttendanceRecord.statusAbsent:
         return colorScheme.red;
-      case AttendanceMarkStatus.leave:
+      case EmployeeAttendanceRecord.statusLeave:
         return colorScheme.yellow;
-      case AttendanceMarkStatus.notMarked:
+      case EmployeeAttendanceRecord.statusNotMarked:
+      default:
         return colorScheme.onSurfaceVariant;
     }
   }
@@ -35,7 +36,7 @@ class EmployeeAttendanceItem extends StatelessWidget {
     final strings = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
     final activeColor = _statusColor(colorScheme, employee.status);
-    final isMarked = employee.status != AttendanceMarkStatus.notMarked;
+    final isMarked = employee.status != EmployeeAttendanceRecord.statusNotMarked;
     final wardLabel = employee.wardName.split('-').first.trim();
 
     return Container(
@@ -44,12 +45,15 @@ class EmployeeAttendanceItem extends StatelessWidget {
         color: colorScheme.cardBg,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: isMarked ? activeColor : colorScheme.outline,
-          width: isMarked ? 1.5 : 1.0,
+          color: isMarked
+              ? activeColor.withValues(alpha: 0.45)
+              : colorScheme.outline.withValues(alpha: 0.22),
+          width: isMarked ? 1.3 : 1.0,
         ),
         boxShadow: [
           BoxShadow(
-            color: (isMarked ? activeColor : colorScheme.shadow).withValues(alpha: 0.06),
+            color: (isMarked ? activeColor : colorScheme.shadow)
+                .withValues(alpha: 0.06),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -65,11 +69,13 @@ class EmployeeAttendanceItem extends StatelessWidget {
               AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
                 width: 4.5,
-                color: isMarked ? activeColor : colorScheme.outline.withValues(alpha: 0.25),
+                color: isMarked
+                    ? activeColor
+                    : colorScheme.outline.withValues(alpha: 0.25),
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 13, 12, 13),
+                  padding: const EdgeInsets.fromLTRB(12, 13, 13, 13),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -83,14 +89,19 @@ class EmployeeAttendanceItem extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                    color: (isMarked ? activeColor : colorScheme.primary).withValues(alpha: 0.35),
+                                    color: (isMarked
+                                            ? activeColor
+                                            : colorScheme.primary)
+                                        .withValues(alpha: 0.35),
                                     width: 1.5,
                                   ),
                                 ),
                                 child: CircleAvatar(
                                   radius: 20,
-                                  backgroundColor: colorScheme.primary.withValues(alpha: 0.12),
-                                  child: Text(employee.name.getInitials(),
+                                  backgroundColor: colorScheme.primary
+                                      .withValues(alpha: 0.12),
+                                  child: Text(
+                                    employee.name.getInitials(),
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w800,
@@ -139,7 +150,8 @@ class EmployeeAttendanceItem extends StatelessWidget {
                                     Icon(
                                       Icons.call_rounded,
                                       size: 13,
-                                      color: colorScheme.primary.withValues(alpha: 0.8),
+                                      color: colorScheme.primary
+                                          .withValues(alpha: 0.8),
                                     ),
                                     const SizedBox(width: 5),
                                     Text(
@@ -197,7 +209,8 @@ class EmployeeAttendanceItem extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.28),
+                          color: colorScheme.surfaceContainerHighest
+                              .withValues(alpha: 0.28),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
@@ -207,8 +220,11 @@ class EmployeeAttendanceItem extends StatelessWidget {
                                 label: strings.present,
                                 icon: Icons.check_circle_rounded,
                                 color: colorScheme.green,
-                                isSelected: employee.status == AttendanceMarkStatus.present,
-                                onTap: () => onStatusChanged(AttendanceMarkStatus.present,),
+                                isSelected: employee.status ==
+                                    EmployeeAttendanceRecord.statusPresent,
+                                onTap: () => onStatusChanged(
+                                  EmployeeAttendanceRecord.statusPresent,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 4),
@@ -217,8 +233,11 @@ class EmployeeAttendanceItem extends StatelessWidget {
                                 label: strings.absent,
                                 icon: Icons.cancel_rounded,
                                 color: colorScheme.red,
-                                isSelected: employee.status == AttendanceMarkStatus.absent,
-                                onTap: () => onStatusChanged(AttendanceMarkStatus.absent,),
+                                isSelected: employee.status ==
+                                    EmployeeAttendanceRecord.statusAbsent,
+                                onTap: () => onStatusChanged(
+                                  EmployeeAttendanceRecord.statusAbsent,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 4),
@@ -227,8 +246,11 @@ class EmployeeAttendanceItem extends StatelessWidget {
                                 label: strings.leave,
                                 icon: Icons.event_busy_rounded,
                                 color: colorScheme.yellow,
-                                isSelected: employee.status == AttendanceMarkStatus.leave,
-                                onTap: () => onStatusChanged(AttendanceMarkStatus.leave,),
+                                isSelected: employee.status ==
+                                    EmployeeAttendanceRecord.statusLeave,
+                                onTap: () => onStatusChanged(
+                                  EmployeeAttendanceRecord.statusLeave,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 4),
@@ -237,8 +259,11 @@ class EmployeeAttendanceItem extends StatelessWidget {
                                 label: strings.notMarked,
                                 icon: Icons.radio_button_unchecked_rounded,
                                 color: colorScheme.onSurfaceVariant,
-                                isSelected: employee.status == AttendanceMarkStatus.notMarked,
-                                onTap: () => onStatusChanged(AttendanceMarkStatus.notMarked,),
+                                isSelected: employee.status ==
+                                    EmployeeAttendanceRecord.statusNotMarked,
+                                onTap: () => onStatusChanged(
+                                  EmployeeAttendanceRecord.statusNotMarked,
+                                ),
                               ),
                             ),
                           ],

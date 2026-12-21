@@ -33,11 +33,19 @@ void main() {
 
     final vm = Get.find<MarkAttendanceViewModel>();
     expect(
-      vm.employees.every((e) => e.status == AttendanceMarkStatus.notMarked),
+      vm.employees
+          .every((e) => e.status == EmployeeAttendanceRecord.statusNotMarked),
       isTrue,
     );
     expect(find.text('Rajesh Kumar'), findsOneWidget);
     expect(find.text('9876543210'), findsOneWidget);
+
+    // Verify Today Date & Time and Attendance Marking Window banner
+    expect(find.textContaining('Today Date & Time:'), findsOneWidget);
+    expect(
+      find.text('Attendance Marking Window: 06:00:00 to 14:00:00'),
+      findsOneWidget,
+    );
 
     // Filter by Ward 02 - Tallital
     await tester.tap(find.byType(DropdownButton<String>));
@@ -60,7 +68,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       vm.employees.firstWhere((e) => e.id == 'E04').status,
-      AttendanceMarkStatus.present,
+      EmployeeAttendanceRecord.statusPresent,
     );
 
     // Search non-existent employee -> CommonEmptyView
@@ -68,15 +76,35 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CommonEmptyView), findsOneWidget);
 
-    // Reset filters
-    await tester.tap(find.text('Reset Filters'));
+    // Clear search and reset ward filter to All Wards
+    await tester.enterText(find.byType(CommonSearchBar), '');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ward 02 - Tallital'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('All Wards').last);
     await tester.pumpAndSettle();
     expect(find.text('Rajesh Kumar'), findsOneWidget);
 
-    // Tap Submit button
+    // Tap Submit button and dismiss dialog
     await tester.tap(find.text('Submit'));
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    // Switch to Parking tab
+    await tester.tap(find.text('Parking'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ramesh Chandra'), findsOneWidget);
+    expect(find.text('9876501234'), findsOneWidget);
+
+    // Filter by Parking 02 - Kathgodam
+    await tester.tap(find.text('All Parkings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Parking 02 - Kathgodam').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Meena Pant'), findsOneWidget);
+    expect(find.text('Ramesh Chandra'), findsNothing);
   });
 }
