@@ -243,5 +243,9 @@
   "selectParking": "Select Parking",
   "allParkings": "All Parkings",
   "todayDateTime": "Today Date & Time",
-  "attendanceMarkingWindow": "Attendance Marking Window: 06:00:00 to 14:00:00"
+  "attendanceMarkingWindow": "Attendance Marking Window: 06:00:00 to 14:00:00",
+  "attendanceReport": "Summary Report",
+  "startDate": "Start Date",
+  "endDate": "End Date",
+  "fetchResults": "Fetch Results"
 }

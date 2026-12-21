@@ -39,7 +39,7 @@ class SplashViewModel extends GetxController {
       // User is not logged in.
       else {
         //destination = Routes.login;
-        destination = Routes.mark_attendance;
+        destination = Routes.attendanceReport;
       }
 
       // Navigate only if ViewModel is still active.

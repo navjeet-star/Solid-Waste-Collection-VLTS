@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
-import 'package:vlts_swc/features/home/modules/markattendance/mark_attendance_screen.dart';
+import 'package:vlts_swc/features/home/modules/supervisorReports/markattendance/mark_attendance_screen.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
 import 'package:vlts_swc/widgets/common_search_bar.dart';

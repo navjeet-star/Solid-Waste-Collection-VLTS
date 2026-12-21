@@ -710,4 +710,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get attendanceMarkingWindow =>
       'उपस्थिति दर्ज करने का समय: 06:00:00 से 14:00:00';
+
+  @override
+  String get attendanceReport => 'सारांश रिपोर्ट';
+
+  @override
+  String get startDate => 'प्रारंभ तिथि';
+
+  @override
+  String get endDate => 'अंतिम तिथि';
+
+  @override
+  String get fetchResults => 'परिणाम प्राप्त करें';
 }

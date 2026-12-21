@@ -12,6 +12,7 @@ abstract class Routes {
   static const ulbListPerformance = '/ulb_list_performance';
   static const complaints = '/complaints';
   static const mark_attendance = '/mark_attendance';
+  static const attendanceReport = '/attendance-report';
   static const signUp = '/signUp';
   static const citizenOtp = '/citizen-otp';
 }

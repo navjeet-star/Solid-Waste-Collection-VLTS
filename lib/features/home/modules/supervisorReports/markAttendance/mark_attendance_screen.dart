@@ -7,11 +7,12 @@ import 'package:vlts_swc/common_utils/common_dialog.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
-import 'package:vlts_swc/features/home/modules/markattendance/attendance_tab_content.dart';
+import 'package:vlts_swc/features/home/modules/supervisorReports/markAttendance/mark_attendance_tab_content.dart';
 import 'package:vlts_swc/models/EmployeeAttendanceRecord.dart';
 import 'package:vlts_swc/models/WardOption.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_button.dart';
+import 'package:vlts_swc/widgets/common_tab_bar.dart';
 
 export 'package:vlts_swc/models/EmployeeAttendanceRecord.dart';
 export 'package:vlts_swc/models/WardOption.dart';
@@ -228,67 +229,26 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
                   // =========================================================
                   // Top Tabs: Wards & Parking
                   // =========================================================
-                  Container(
+                  CommonTabBar(
+                    controller: _tabController,
                     margin: const EdgeInsets.fromLTRB(16, 6, 16, 4),
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: colorScheme.surfaceContainerHighest
-                          .withValues(alpha: 0.45),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: colorScheme.outline.withValues(alpha: 0.16),
+                    items: [
+                      CommonTabItem(
+                        label: strings.wards,
+                        icon: Icons.location_city_rounded,
                       ),
-                    ),
-                    child: TabBar(
-                      controller: _tabController,
-                      indicatorSize: TabBarIndicatorSize.tab,
-                      dividerColor: Colors.transparent,
-                      indicator: BoxDecoration(
-                        color: colorScheme.primary,
-                        borderRadius: BorderRadius.circular(10),
+                      CommonTabItem(
+                        label: strings.parking,
+                        icon: Icons.local_parking_rounded,
                       ),
-                      labelColor: Colors.white,
-                      unselectedLabelColor: colorScheme.onSurfaceVariant,
-                      labelStyle: const TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      unselectedLabelStyle: const TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      tabs: [
-                        Tab(
-                          height: 38,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(Icons.location_city_rounded, size: 17),
-                              const SizedBox(width: 6),
-                              Text(strings.wards),
-                            ],
-                          ),
-                        ),
-                        Tab(
-                          height: 38,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(Icons.local_parking_rounded, size: 17),
-                              const SizedBox(width: 6),
-                              Text(strings.parking),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+                    ],
                   ),
             Expanded(
               child: TabBarView(
                 controller: _tabController,
                 children: [
                   // Tab 1: Wards
-                  AttendanceTabContent(
+                  MarkAttendanceTabContent(
                     searchController: _searchController,
                     searchQuery: _viewModel.searchQuery,
                     searchHint: strings.searchEmployeeHint,
@@ -308,7 +268,7 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
                   ),
 
                   // Tab 2: Parking
-                  AttendanceTabContent(
+                  MarkAttendanceTabContent(
                     searchController: _parkingSearchController,
                     searchQuery: _viewModel.parkingSearchQuery,
                     searchHint: strings.searchEmployeeHint,

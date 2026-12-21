@@ -1471,6 +1471,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Attendance Marking Window: 06:00:00 to 14:00:00'**
   String get attendanceMarkingWindow;
+
+  /// No description provided for @attendanceReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary Report'**
+  String get attendanceReport;
+
+  /// No description provided for @startDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date'**
+  String get startDate;
+
+  /// No description provided for @endDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date'**
+  String get endDate;
+
+  /// No description provided for @fetchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch Results'**
+  String get fetchResults;
 }
 
 class _AppLocalizationsDelegate

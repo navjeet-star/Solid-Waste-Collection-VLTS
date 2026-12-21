@@ -1,7 +1,8 @@
 import 'package:get/get.dart';
 import 'package:vlts_swc/features/home/modules/attendance/attendance_screen.dart';
 import 'package:vlts_swc/features/compaints/view/complaints_tab.dart';
-import 'package:vlts_swc/features/home/modules/markattendance/mark_attendance_screen.dart';
+import 'package:vlts_swc/features/home/modules/supervisorReports/SummaryReport/summary_report_screen.dart';
+import 'package:vlts_swc/features/home/modules/supervisorReports/markAttendance/mark_attendance_screen.dart';
 import 'package:vlts_swc/features/splash/viewModels/splash_view_model.dart';
 import 'package:vlts_swc/features/splash/views/splash_screen.dart';
 import '../../features/home/home_screen.dart';
@@ -81,6 +82,11 @@ class AppPages {
     GetPage(
       name: Routes.mark_attendance,
       page: () => const MarkAttendanceScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: Routes.attendanceReport,
+      page: () => const SummaryReportScreen(),
       transition: Transition.rightToLeft,
     ),
   ];

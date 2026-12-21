@@ -9,7 +9,7 @@ import 'package:vlts_swc/widgets/common_shimmer.dart';
 import 'package:vlts_swc/widgets/dropdown/common_ward_list_dropdown.dart';
 
 /// Reusable tab body for both Wards and Parking attendance tabs.
-class AttendanceTabContent extends StatelessWidget {
+class MarkAttendanceTabContent extends StatelessWidget {
   final TextEditingController searchController;
   final RxString searchQuery;
   final String searchHint;
@@ -27,7 +27,7 @@ class AttendanceTabContent extends StatelessWidget {
   final List<EmployeeAttendanceRecord> Function() itemsBuilder;
   final void Function(String employeeId, String status) onStatusChanged;
 
-  const AttendanceTabContent({
+  const MarkAttendanceTabContent({
     super.key,
     required this.searchController,
     required this.searchQuery,
