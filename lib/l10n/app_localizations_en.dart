@@ -724,4 +724,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fetchResults => 'Fetch Results';
+
+  @override
+  String get srNo => 'Sr. No.';
+
+  @override
+  String get employeeId => 'Employee ID';
+
+  @override
+  String get workingDays => 'Working Days';
+
+  @override
+  String get unknownDays => 'Unknown Days';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get coName => 'C/O Name';
+
+  @override
+  String get supervisorName => 'Supervisor';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get timeLabel => 'Time';
 }

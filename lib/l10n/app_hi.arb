@@ -241,5 +241,14 @@
   "attendanceReport": "सारांश रिपोर्ट",
   "startDate": "प्रारंभ तिथि",
   "endDate": "अंतिम तिथि",
-  "fetchResults": "परिणाम प्राप्त करें"
+  "fetchResults": "परिणाम प्राप्त करें",
+  "srNo": "क्र. सं.",
+  "employeeId": "कर्मचारी आईडी",
+  "workingDays": "कार्य दिवस",
+  "unknownDays": "अज्ञात दिन",
+  "total": "कुल",
+  "coName": "सी/ओ नाम",
+  "supervisorName": "पर्यवेक्षक",
+  "dateLabel": "तारीख",
+  "timeLabel": "समय"
 }

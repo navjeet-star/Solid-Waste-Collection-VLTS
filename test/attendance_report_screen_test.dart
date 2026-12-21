@@ -39,6 +39,15 @@ void main() {
     expect(find.text('End Date'), findsOneWidget);
     expect(find.text('Fetch Results'), findsOneWidget);
     expect(find.text('Rajesh Kumar'), findsOneWidget);
+    expect(find.text('Sr. No. #1'), findsOneWidget);
+    expect(find.text('Employee ID: E01'), findsOneWidget);
+    expect(find.text('9876543210'), findsOneWidget);
+    expect(find.text('Ward 01 - Mallital'), findsWidgets);
+    expect(find.text('Working Days: 26'), findsWidgets);
+    expect(find.text('Present'), findsWidgets);
+    expect(find.text('Absent'), findsWidgets);
+    expect(find.text('Leave'), findsWidgets);
+    expect(find.text('Unknown Days'), findsWidgets);
 
     // Filter by Ward 02 - Tallital
     await tester.tap(find.byType(DropdownButton<String>));

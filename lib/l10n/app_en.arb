@@ -247,5 +247,14 @@
   "attendanceReport": "Summary Report",
   "startDate": "Start Date",
   "endDate": "End Date",
-  "fetchResults": "Fetch Results"
+  "fetchResults": "Fetch Results",
+  "srNo": "Sr. No.",
+  "employeeId": "Employee ID",
+  "workingDays": "Working Days",
+  "unknownDays": "Unknown Days",
+  "total": "Total",
+  "coName": "C/O Name",
+  "supervisorName": "Supervisor",
+  "dateLabel": "Date",
+  "timeLabel": "Time"
 }

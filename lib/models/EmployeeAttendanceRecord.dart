@@ -11,6 +11,10 @@ class EmployeeAttendanceRecord {
   final String wardId;
   final String wardName;
   final String status;
+  final String? coName;
+  final String? supervisorName;
+  final String? attendanceDate;
+  final String? attendanceTime;
 
   const EmployeeAttendanceRecord({
     required this.id,
@@ -19,6 +23,10 @@ class EmployeeAttendanceRecord {
     required this.wardId,
     required this.wardName,
     this.status = statusNotMarked,
+    this.coName,
+    this.supervisorName,
+    this.attendanceDate,
+    this.attendanceTime,
   });
 
   EmployeeAttendanceRecord copyWith({String? status}) {
@@ -29,6 +37,10 @@ class EmployeeAttendanceRecord {
       wardId: wardId,
       wardName: wardName,
       status: status ?? this.status,
+      coName: coName,
+      supervisorName: supervisorName,
+      attendanceDate: attendanceDate,
+      attendanceTime: attendanceTime,
     );
   }
 

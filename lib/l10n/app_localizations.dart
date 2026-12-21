@@ -1495,6 +1495,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fetch Results'**
   String get fetchResults;
+
+  /// No description provided for @srNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sr. No.'**
+  String get srNo;
+
+  /// No description provided for @employeeId.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee ID'**
+  String get employeeId;
+
+  /// No description provided for @workingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Working Days'**
+  String get workingDays;
+
+  /// No description provided for @unknownDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown Days'**
+  String get unknownDays;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @coName.
+  ///
+  /// In en, this message translates to:
+  /// **'C/O Name'**
+  String get coName;
+
+  /// No description provided for @supervisorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor'**
+  String get supervisorName;
+
+  /// No description provided for @dateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get dateLabel;
+
+  /// No description provided for @timeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get timeLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:vlts_swc/common_utils/common_functions.dart';
+import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/attendance_report_tab_content.dart';
@@ -16,15 +16,138 @@ class AttendanceReportViewModel extends BaseViewModel {
   final RxString selectedWardId = ''.obs;
   final RxString selectedParkingId = ''.obs;
   final Rx<DateTime> startDate = DateTime.now().obs;
-  final Rx<DateTime> endDate = DateTime.now().obs;
 
   final RxList<WardOption> wards = WardOption.defaultWards.toList().obs;
   final RxList<WardOption> parkings = WardOption.defaultParkings.toList().obs;
 
   final RxList<EmployeeAttendanceRecord> _wardRecords =
-      EmployeeAttendanceRecord.defaultWardEmployees.toList().obs;
+      <EmployeeAttendanceRecord>[
+    const EmployeeAttendanceRecord(
+      id: 'E01',
+      name: 'Rajesh Kumar',
+      phone: '9876543210',
+      wardId: '1',
+      wardName: 'Ward 01 - Mallital',
+      status: EmployeeAttendanceRecord.statusPresent,
+      coName: 'Mahesh Kumar',
+      supervisorName: 'Suresh Bisht',
+      attendanceTime: '06:42 AM',
+    ),
+    const EmployeeAttendanceRecord(
+      id: 'E02',
+      name: 'Sunita Devi',
+      phone: '9876543211',
+      wardId: '1',
+      wardName: 'Ward 01 - Mallital',
+      status: EmployeeAttendanceRecord.statusPresent,
+      coName: 'Ramesh Lal',
+      supervisorName: 'Suresh Bisht',
+      attendanceTime: '06:55 AM',
+    ),
+    const EmployeeAttendanceRecord(
+      id: 'E03',
+      name: 'Amit Verma',
+      phone: '9876543212',
+      wardId: '2',
+      wardName: 'Ward 02 - Tallital',
+      status: EmployeeAttendanceRecord.statusAbsent,
+      coName: 'Vijay Verma',
+      supervisorName: 'Rakesh Joshi',
+      attendanceTime: '--',
+    ),
+    const EmployeeAttendanceRecord(
+      id: 'E04',
+      name: 'Priya Rawat',
+      phone: '9876543213',
+      wardId: '2',
+      wardName: 'Ward 02 - Tallital',
+      status: EmployeeAttendanceRecord.statusLeave,
+      coName: 'Harish Rawat',
+      supervisorName: 'Rakesh Joshi',
+      attendanceTime: '--',
+    ),
+    const EmployeeAttendanceRecord(
+      id: 'E05',
+      name: 'Manoj Bisht',
+      phone: '9876543214',
+      wardId: '3',
+      wardName: 'Ward 03 - Rajpur',
+      status: EmployeeAttendanceRecord.statusPresent,
+      coName: 'Dinesh Bisht',
+      supervisorName: 'Anil Pant',
+      attendanceTime: '07:10 AM',
+    ),
+    const EmployeeAttendanceRecord(
+      id: 'E06',
+      name: 'Kavita Negi',
+      phone: '9876543215',
+      wardId: '4',
+      wardName: 'Ward 04 - Jakhan',
+      status: EmployeeAttendanceRecord.statusNotMarked,
+      coName: 'Mohan Negi',
+      supervisorName: 'Anil Pant',
+      attendanceTime: '--',
+    ),
+  ].obs;
+
   final RxList<EmployeeAttendanceRecord> _parkingRecords =
-      EmployeeAttendanceRecord.defaultParkingEmployees.toList().obs;
+      <EmployeeAttendanceRecord>[
+    const EmployeeAttendanceRecord(
+      id: 'P01',
+      name: 'Ramesh Chandra',
+      phone: '9876501234',
+      wardId: 'P1',
+      wardName: 'Parking 01 - Haldwani',
+      status: EmployeeAttendanceRecord.statusPresent,
+      coName: 'Kishan Chandra',
+      supervisorName: 'Naveen Bora',
+      attendanceTime: '06:30 AM',
+    ),
+    const EmployeeAttendanceRecord(
+      id: 'P02',
+      name: 'Deepak Joshi',
+      phone: '9876501235',
+      wardId: 'P1',
+      wardName: 'Parking 01 - Haldwani',
+      status: EmployeeAttendanceRecord.statusAbsent,
+      coName: 'Govind Joshi',
+      supervisorName: 'Naveen Bora',
+      attendanceTime: '--',
+    ),
+    const EmployeeAttendanceRecord(
+      id: 'P03',
+      name: 'Meena Pant',
+      phone: '9876501236',
+      wardId: 'P2',
+      wardName: 'Parking 02 - Kathgodam',
+      status: EmployeeAttendanceRecord.statusPresent,
+      coName: 'Bhuwan Pant',
+      supervisorName: 'Kamal Arya',
+      attendanceTime: '07:05 AM',
+    ),
+    const EmployeeAttendanceRecord(
+      id: 'P04',
+      name: 'Suresh Arya',
+      phone: '9876501237',
+      wardId: 'P3',
+      wardName: 'Parking 03 - Nainital',
+      status: EmployeeAttendanceRecord.statusLeave,
+      coName: 'Prem Arya',
+      supervisorName: 'Kamal Arya',
+      attendanceTime: '--',
+    ),
+    const EmployeeAttendanceRecord(
+      id: 'P05',
+      name: 'Geeta Tiwari',
+      phone: '9876501238',
+      wardId: 'P4',
+      wardName: 'Parking 04 - Almora',
+      status: EmployeeAttendanceRecord.statusNotMarked,
+      coName: 'Hema Tiwari',
+      supervisorName: 'Kamal Arya',
+      attendanceTime: '--',
+    ),
+  ].obs;
 
   final RxList<EmployeeAttendanceRecord> reportRecords =
       <EmployeeAttendanceRecord>[].obs;
@@ -55,10 +178,7 @@ class AttendanceReportViewModel extends BaseViewModel {
 
   void updateStartDate(DateTime date) {
     startDate.value = date;
-  }
-
-  void updateEndDate(DateTime date) {
-    endDate.value = date;
+    _applyLocalData();
   }
 
   String get currentSelectedFilterId =>
@@ -76,32 +196,51 @@ class AttendanceReportViewModel extends BaseViewModel {
       if (!matchesFilter) return false;
       if (query.isEmpty) return true;
       return record.name.toLowerCase().contains(query) ||
-          record.phone.toLowerCase().contains(query);
+          record.phone.toLowerCase().contains(query) ||
+          record.id.toLowerCase().contains(query);
     }).toList();
   }
+
+  int get totalCount => filteredRecords.length;
+
+  int _countByStatus(String status) =>
+      filteredRecords.where((record) => record.status == status).length;
+
+  int get presentCount =>
+      _countByStatus(EmployeeAttendanceRecord.statusPresent);
+
+  int get absentCount =>
+      _countByStatus(EmployeeAttendanceRecord.statusAbsent);
+
+  int get leaveCount =>
+      _countByStatus(EmployeeAttendanceRecord.statusLeave);
+
+  int get notMarkedCount =>
+      _countByStatus(EmployeeAttendanceRecord.statusNotMarked);
 
   void _applyLocalData() {
     final source =
         activeTabIndex.value == 0 ? _wardRecords : _parkingRecords;
-    reportRecords.assignAll(source);
+    final dateText = DateTimeUtils.formatDisplayDate(startDate.value);
+    reportRecords.assignAll(
+      source.map(
+        (record) => EmployeeAttendanceRecord(
+          id: record.id,
+          name: record.name,
+          phone: record.phone,
+          wardId: record.wardId,
+          wardName: record.wardName,
+          status: record.status,
+          coName: record.coName,
+          supervisorName: record.supervisorName,
+          attendanceDate: dateText,
+          attendanceTime: record.attendanceTime,
+        ),
+      ),
+    );
   }
 
-  Future<void> fetchResults({required String invalidDateMessage}) async {
-    final start = DateTime(
-      startDate.value.year,
-      startDate.value.month,
-      startDate.value.day,
-    );
-    final end = DateTime(
-      endDate.value.year,
-      endDate.value.month,
-      endDate.value.day,
-    );
-    if (end.isBefore(start)) {
-      showToast(invalidDateMessage);
-      return;
-    }
-
+  Future<void> fetchResults() async {
     isLoading.value = true;
     await Future<void>.delayed(const Duration(milliseconds: 250));
     _applyLocalData();

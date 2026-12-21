@@ -722,4 +722,31 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fetchResults => 'परिणाम प्राप्त करें';
+
+  @override
+  String get srNo => 'क्र. सं.';
+
+  @override
+  String get employeeId => 'कर्मचारी आईडी';
+
+  @override
+  String get workingDays => 'कार्य दिवस';
+
+  @override
+  String get unknownDays => 'अज्ञात दिन';
+
+  @override
+  String get total => 'कुल';
+
+  @override
+  String get coName => 'सी/ओ नाम';
+
+  @override
+  String get supervisorName => 'पर्यवेक्षक';
+
+  @override
+  String get dateLabel => 'तारीख';
+
+  @override
+  String get timeLabel => 'समय';
 }

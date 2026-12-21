@@ -4,7 +4,7 @@ import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/SummaryReport/summary_report_tab_content.dart';
-import 'package:vlts_swc/models/EmployeeAttendanceRecord.dart';
+import 'package:vlts_swc/models/SummaryReportModel.dart';
 import 'package:vlts_swc/models/WardOption.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_tab_bar.dart';
@@ -21,13 +21,13 @@ class SummaryReportViewModel extends BaseViewModel {
   final RxList<WardOption> wards = WardOption.defaultWards.toList().obs;
   final RxList<WardOption> parkings = WardOption.defaultParkings.toList().obs;
 
-  final RxList<EmployeeAttendanceRecord> _wardRecords =
-      EmployeeAttendanceRecord.defaultWardEmployees.toList().obs;
-  final RxList<EmployeeAttendanceRecord> _parkingRecords =
-      EmployeeAttendanceRecord.defaultParkingEmployees.toList().obs;
+  final RxList<SummaryReportModel> _wardRecords =
+      SummaryReportModel.defaultWardSummaryRecords.toList().obs;
+  final RxList<SummaryReportModel> _parkingRecords =
+      SummaryReportModel.defaultParkingSummaryRecords.toList().obs;
 
-  final RxList<EmployeeAttendanceRecord> reportRecords =
-      <EmployeeAttendanceRecord>[].obs;
+  final RxList<SummaryReportModel> reportRecords =
+      <SummaryReportModel>[].obs;
 
   @override
   void onInit() {
@@ -67,7 +67,7 @@ class SummaryReportViewModel extends BaseViewModel {
   List<WardOption> get currentDropdownOptions =>
       activeTabIndex.value == 0 ? wards : parkings;
 
-  List<EmployeeAttendanceRecord> get filteredRecords {
+  List<SummaryReportModel> get filteredRecords {
     final query = searchQuery.value.trim().toLowerCase();
     final selectedId = currentSelectedFilterId;
     return reportRecords.where((record) {
@@ -75,8 +75,9 @@ class SummaryReportViewModel extends BaseViewModel {
           selectedId.isEmpty || record.wardId == selectedId;
       if (!matchesFilter) return false;
       if (query.isEmpty) return true;
-      return record.name.toLowerCase().contains(query) ||
-          record.phone.toLowerCase().contains(query);
+      return (record.employeeName ?? '').toLowerCase().contains(query) ||
+          (record.mobileNo ?? '').toLowerCase().contains(query) ||
+          (record.employeeId ?? '').toLowerCase().contains(query);
     }).toList();
   }
 
