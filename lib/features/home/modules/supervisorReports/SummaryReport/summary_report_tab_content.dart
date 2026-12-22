@@ -29,14 +29,11 @@ class SummaryReportTabContent extends StatelessWidget {
     final strings = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
-    return NestedScrollView(
-      physics: const AlwaysScrollableScrollPhysics(
-        parent: BouncingScrollPhysics(),
-      ),
-      headerSliverBuilder: (context, innerBoxIsScrolled) => [
-        SliverToBoxAdapter(
-          child: Container(
-            margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: colorScheme.cardBg,
@@ -58,9 +55,6 @@ class SummaryReportTabContent extends StatelessWidget {
                 CommonSearchBar(
                   controller: searchController,
                   hintText: strings.searchEmployeeHint,
-                  backgroundColor: colorScheme.surfaceContainerHighest
-                      .withValues(alpha: 0.35),
-                  borderColor: colorScheme.outline.withValues(alpha: 0.2),
                   onChanged: viewModel.updateSearchQuery,
                   onClear: () => viewModel.updateSearchQuery(''),
                 ),
@@ -163,31 +157,32 @@ class SummaryReportTabContent extends StatelessWidget {
               ],
             ),
           ),
+        Expanded(
+          child: Obx(() {
+            if (viewModel.isLoading.value) {
+              return const CommonShimmer(
+                itemCount: 6,
+                spacing: 12,
+              );
+            }
+
+            final records = viewModel.filteredRecords;
+            if (records.isEmpty) {
+              return const CommonEmptyView();
+            }
+
+            return ListView.builder(
+              physics: const AlwaysScrollableScrollPhysics(
+                parent: BouncingScrollPhysics(),
+              ),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+              itemCount: records.length,
+              itemBuilder: (context, index) =>
+                  SummaryReportItem(record: records[index]),
+            );
+          }),
         ),
       ],
-      body: Obx(() {
-        if (viewModel.isLoading.value) {
-          return const CommonShimmer(
-            itemCount: 6,
-            spacing: 12,
-          );
-        }
-
-        final records = viewModel.filteredRecords;
-        if (records.isEmpty) {
-          return const CommonEmptyView();
-        }
-
-        return ListView.builder(
-          physics: const AlwaysScrollableScrollPhysics(
-            parent: BouncingScrollPhysics(),
-          ),
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
-          itemCount: records.length,
-          itemBuilder: (context, index) =>
-              SummaryReportItem(record: records[index]),
-        );
-      }),
     );
   }
 }

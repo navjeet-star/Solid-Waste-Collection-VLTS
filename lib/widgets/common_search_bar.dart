@@ -1,37 +1,12 @@
+
 import 'package:flutter/material.dart';
 
-/// A reusable, compact, and responsive Search Bar component.
-///
-/// Features:
-/// - Configurable height (defaults to 42.0)
-/// - Search prefix icon with customizable size and color
-/// - Automatic clear ('X') button when query text is non-empty
-/// - Customizable border radius, background color, and border styling
-/// - Theme-aware styling with Material 3 support
-/// - Supports external [controller] or manages internal controller automatically
 class CommonSearchBar extends StatefulWidget {
   final TextEditingController? controller;
   final String? hintText;
   final ValueChanged<String>? onChanged;
   final VoidCallback? onClear;
-  final VoidCallback? onSubmitted;
-  final double height;
   final IconData? prefixIcon;
-  final double prefixIconSize;
-  final BorderRadius? borderRadius;
-  final Color? backgroundColor;
-  final Color? borderColor;
-  final Color? focusedBorderColor;
-  final Color? prefixIconColor;
-  final Color? textColor;
-  final Color? hintColor;
-  final EdgeInsetsGeometry? contentPadding;
-  final TextStyle? textStyle;
-  final TextStyle? hintStyle;
-  final FocusNode? focusNode;
-  final bool autofocus;
-  final bool enabled;
-  final TextInputAction textInputAction;
 
   const CommonSearchBar({
     super.key,
@@ -39,24 +14,7 @@ class CommonSearchBar extends StatefulWidget {
     this.hintText,
     this.onChanged,
     this.onClear,
-    this.onSubmitted,
-    this.height = 42.0,
     this.prefixIcon = Icons.search_rounded,
-    this.prefixIconSize = 18.0,
-    this.borderRadius,
-    this.backgroundColor,
-    this.borderColor,
-    this.focusedBorderColor,
-    this.prefixIconColor,
-    this.textColor,
-    this.hintColor,
-    this.contentPadding,
-    this.textStyle,
-    this.hintStyle,
-    this.focusNode,
-    this.autofocus = false,
-    this.enabled = true,
-    this.textInputAction = TextInputAction.search,
   });
 
   @override
@@ -64,137 +22,104 @@ class CommonSearchBar extends StatefulWidget {
 }
 
 class _CommonSearchBarState extends State<CommonSearchBar> {
-  late TextEditingController _effectiveController;
-  bool _isInternalController = false;
+  late TextEditingController _controller;
   bool _hasText = false;
 
   @override
   void initState() {
     super.initState();
-    if (widget.controller == null) {
-      _effectiveController = TextEditingController();
-      _isInternalController = true;
-    } else {
-      _effectiveController = widget.controller!;
-    }
-
-    _hasText = _effectiveController.text.isNotEmpty;
-    _effectiveController.addListener(_onTextChanged);
+    _controller = widget.controller ?? TextEditingController();
+    _hasText = _controller.text.isNotEmpty;
+    _controller.addListener(_updateClearButton);
   }
 
   @override
   void didUpdateWidget(covariant CommonSearchBar oldWidget) {
     super.didUpdateWidget(oldWidget);
+
     if (oldWidget.controller != widget.controller) {
-      oldWidget.controller?.removeListener(_onTextChanged);
-      if (widget.controller == null) {
-        _effectiveController = TextEditingController();
-        _isInternalController = true;
-      } else {
-        if (_isInternalController) {
-          _effectiveController.dispose();
-          _isInternalController = false;
-        }
-        _effectiveController = widget.controller!;
+      _controller.removeListener(_updateClearButton);
+
+      if (oldWidget.controller == null) {
+        _controller.dispose();
       }
-      _hasText = _effectiveController.text.isNotEmpty;
-      _effectiveController.addListener(_onTextChanged);
+
+      _controller = widget.controller ?? TextEditingController();
+      _controller.addListener(_updateClearButton);
+      _hasText = _controller.text.isNotEmpty;
     }
   }
 
-  @override
-  void dispose() {
-    _effectiveController.removeListener(_onTextChanged);
-    if (_isInternalController) {
-      _effectiveController.dispose();
-    }
-    super.dispose();
-  }
+  void _updateClearButton() {
+    final hasText = _controller.text.isNotEmpty;
 
-  void _onTextChanged() {
-    final hasText = _effectiveController.text.isNotEmpty;
     if (_hasText != hasText) {
-      setState(() {
-        _hasText = hasText;
-      });
+      setState(() => _hasText = hasText);
     }
   }
 
-  void _handleClear() {
-    _effectiveController.clear();
+  void _clearSearch() {
+    _controller.clear();
     widget.onChanged?.call('');
     widget.onClear?.call();
   }
 
   @override
+  void dispose() {
+    _controller.removeListener(_updateClearButton);
+
+    if (widget.controller == null) {
+      _controller.dispose();
+    }
+
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final effectiveRadius = widget.borderRadius ?? BorderRadius.circular(10);
+    final colors = Theme.of(context).colorScheme;
 
     return SizedBox(
-      height: widget.height,
+      height: 42,
       child: TextField(
-        controller: _effectiveController,
-        focusNode: widget.focusNode,
-        autofocus: widget.autofocus,
-        enabled: widget.enabled,
-        textInputAction: widget.textInputAction,
-        onSubmitted: (_) => widget.onSubmitted?.call(),
-        style: widget.textStyle ??
-            TextStyle(
-              fontSize: 13,
-              color: widget.textColor ?? colorScheme.onSurface,
-            ),
+        controller: _controller,
+        textInputAction: TextInputAction.search,
+        style: TextStyle(fontSize: 13, color: colors.onSurface),
         decoration: InputDecoration(
           hintText: widget.hintText,
-          hintStyle: widget.hintStyle ??
-              TextStyle(
-                fontSize: 13,
-                color: widget.hintColor ??
-                    colorScheme.onSurfaceVariant.withValues(alpha: 0.65),
-              ),
+          hintStyle: TextStyle(
+            fontSize: 13,
+            color: colors.onSurfaceVariant.withValues(alpha: 0.65),
+          ),
           prefixIcon: widget.prefixIcon != null
-              ? Icon(
-                  widget.prefixIcon,
-                  size: widget.prefixIconSize,
-                  color: widget.prefixIconColor ?? colorScheme.onSurfaceVariant,
-                )
+              ? Icon(widget.prefixIcon, size: 18)
               : null,
           suffixIcon: _hasText
               ? IconButton(
-                  icon: const Icon(Icons.close_rounded, size: 16),
-                  color: colorScheme.onSurfaceVariant,
-                  splashRadius: 18,
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  onPressed: _handleClear,
-                )
+            icon: const Icon(Icons.close_rounded, size: 16),
+            onPressed: _clearSearch,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(),
+          )
               : null,
           filled: true,
-          fillColor: widget.backgroundColor ??
-              colorScheme.surfaceContainerHighest.withValues(alpha: 0.25),
-          contentPadding: widget.contentPadding ??
-              const EdgeInsets.symmetric(horizontal: 12),
+          fillColor: colors.surfaceContainerHighest.withValues(alpha: 0.25),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 12),
           border: OutlineInputBorder(
-            borderRadius: effectiveRadius,
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(
-              color: widget.borderColor ??
-                  colorScheme.outline.withValues(alpha: 0.15),
+              color: colors.outline.withValues(alpha: 0.15),
             ),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: effectiveRadius,
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(
-              color: widget.borderColor ??
-                  colorScheme.outline.withValues(alpha: 0.15),
+              color: colors.outline.withValues(alpha: 0.15),
             ),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: effectiveRadius,
-            borderSide: BorderSide(
-              color: widget.focusedBorderColor ?? colorScheme.primary,
-              width: 1.2,
-            ),
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide(color: colors.primary, width: 1.2),
           ),
         ),
         onChanged: widget.onChanged,

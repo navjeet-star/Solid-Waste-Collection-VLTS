@@ -65,9 +65,6 @@ class MarkAttendanceTabContent extends StatelessWidget {
                 CommonSearchBar(
                   controller: searchController,
                   hintText: searchHint,
-                  backgroundColor:
-                      colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
-                  borderColor: colorScheme.outline.withValues(alpha: 0.2),
                   onChanged: onSearchChanged,
                   onClear: onSearchClear,
                 ),

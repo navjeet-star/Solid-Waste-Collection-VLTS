@@ -64,10 +64,6 @@ class AttendanceReportTabContent extends StatelessWidget {
                       CommonSearchBar(
                         controller: searchController,
                         hintText: strings.searchEmployeeHint,
-                        height: 40,
-                        backgroundColor: colorScheme.surfaceContainerHighest
-                            .withValues(alpha: 0.35),
-                        borderColor: colorScheme.outline.withValues(alpha: 0.2),
                         onChanged: viewModel.updateSearchQuery,
                         onClear: () => viewModel.updateSearchQuery(''),
                       ),
