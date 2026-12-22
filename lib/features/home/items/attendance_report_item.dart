@@ -1,239 +1,195 @@
 import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
+import 'package:vlts_swc/extensions/Extensions.dart';
+import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/data_tile.dart';
 import 'package:vlts_swc/models/EmployeeAttendanceRecord.dart';
 
-/// Compact card widget displaying an employee's attendance report details.
 class AttendanceReportItem extends StatelessWidget {
   final EmployeeAttendanceRecord record;
 
-  const AttendanceReportItem({
-    super.key,
-    required this.record,
-  });
-
-  (String label, Color color) _statusMeta(
-    BuildContext context,
-    String status,
-  ) {
-    final strings = context.l10n;
-    final colorScheme = Theme.of(context).colorScheme;
-    switch (status) {
-      case EmployeeAttendanceRecord.statusPresent:
-        return (strings.present, colorScheme.green);
-      case EmployeeAttendanceRecord.statusAbsent:
-        return (strings.absent, colorScheme.red);
-      case EmployeeAttendanceRecord.statusLeave:
-        return (strings.leave, colorScheme.yellow);
-      case EmployeeAttendanceRecord.statusNotMarked:
-      default:
-        return (strings.notMarked, colorScheme.onSurfaceVariant);
-    }
-  }
-
-  String _safeText(String? value) {
-    final trimmed = value?.trim() ?? '';
-    return trimmed.isEmpty ? '-' : trimmed;
-  }
+  const AttendanceReportItem({super.key, required this.record});
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final strings = context.l10n;
-    final colorScheme = Theme.of(context).colorScheme;
-    final (statusLabel, statusColor) = _statusMeta(context, record.status);
+
+    final statusColor = switch (record.status) {
+      EmployeeAttendanceRecord.statusPresent => colorScheme.green,
+      EmployeeAttendanceRecord.statusAbsent => colorScheme.red,
+      EmployeeAttendanceRecord.statusLeave =>
+        theme.brightness == Brightness.dark
+            ? Colors.orange.shade400
+            : Colors.orange.shade700,
+      _ => colorScheme.onSurfaceVariant,
+    };
+
+    final statusLabel = switch (record.status) {
+      EmployeeAttendanceRecord.statusPresent => strings.present,
+      EmployeeAttendanceRecord.statusAbsent => strings.absent,
+      EmployeeAttendanceRecord.statusLeave => strings.leave,
+      _ => strings.notMarked,
+    };
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(11),
+      margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: colorScheme.cardBg,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: colorScheme.outline.withValues(alpha: 0.16),
-        ),
+        color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: colorScheme.outline.withValues(alpha: 0.14)),
         boxShadow: [
           BoxShadow(
-            color: colorScheme.shadow.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            color: colorScheme.shadow.withValues(alpha: 0.08),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
         children: [
-          // Header: Employee Name, ID & Highlighted Status Pill
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  color: colorScheme.primary.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(9),
-                ),
-                child: Icon(
-                  Icons.person_rounded,
-                  color: colorScheme.primary,
-                  size: 18,
-                ),
+          Container(
+            height: 86,
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 28),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  statusColor.withValues(alpha: 0.92),
+                  statusColor.withValues(alpha: 0.48),
+                ],
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _safeText(record.name),
-                      style: TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w700,
-                        color: colorScheme.onSurface,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          record.name.safeText,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    Text(
-                      '${strings.employeeId}: ${_safeText(record.id)}',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w500,
-                        color: colorScheme.onSurfaceVariant,
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 7,
+                          vertical: 2.5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.22),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.35),
+                            width: 0.8,
+                          ),
+                        ),
+                        child: Text(
+                          record.id.safeText,
+                          style: const TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.4,
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: statusColor.withValues(alpha: 0.3),
+                    ],
                   ),
                 ),
-                child: Text(
-                  statusLabel,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: statusColor,
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4,),
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20),),
+                  child: Text(
+                    statusLabel,
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w700,
+                      color: statusColor,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-
-          const SizedBox(height: 8),
-          Divider(
-            height: 1,
-            color: colorScheme.outline.withValues(alpha: 0.12),
-          ),
-          const SizedBox(height: 8),
-
-          // Row 1: Phone Number & Ward
-          Row(
-            children: [
-              Expanded(
-                child: _InfoLine(
-                  icon: Icons.phone_rounded,
-                  text: _safeText(record.phone),
-                ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 58, 10, 10),
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: colorScheme.cardBg,
+                borderRadius: BorderRadius.circular(14),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _InfoLine(
-                  icon: Icons.location_on_rounded,
-                  text: _safeText(record.wardName),
-                ),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: DataTile(
+                          icon: Icons.phone_rounded,
+                          value: record.phone.safeText,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: DataTile(
+                          icon: Icons.location_on_rounded,
+                          value: record.wardName.safeText,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: DataTile(
+                          icon: Icons.person_rounded,
+                          value: record.coName.safeText,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: DataTile(
+                          icon: Icons.supervisor_account_rounded,
+                          value: record.supervisorName.safeText,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: DataTile(
+                          icon: Icons.calendar_today_rounded,
+                          value: record.attendanceDate.safeText,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: DataTile(
+                          icon: Icons.access_time_rounded,
+                          value: record.attendanceTime.safeText,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-            ],
-          ),
-
-          const SizedBox(height: 5),
-
-          // Row 2: C/O Name & Supervisor Name
-          Row(
-            children: [
-              Expanded(
-                child: _InfoLine(
-                  icon: Icons.family_restroom_rounded,
-                  text: '${strings.coName}: ${_safeText(record.coName)}',
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _InfoLine(
-                  icon: Icons.supervisor_account_rounded,
-                  text:
-                      '${strings.supervisorName}: ${_safeText(record.supervisorName)}',
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 5),
-
-          // Row 3: Date & Time
-          Row(
-            children: [
-              Expanded(
-                child: _InfoLine(
-                  icon: Icons.calendar_today_rounded,
-                  text: '${strings.dateLabel}: ${_safeText(record.attendanceDate)}',
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _InfoLine(
-                  icon: Icons.access_time_rounded,
-                  text: '${strings.timeLabel}: ${_safeText(record.attendanceTime)}',
-                ),
-              ),
-            ],
+            ),
           ),
         ],
       ),
-    );
-  }
-}
-
-class _InfoLine extends StatelessWidget {
-  final IconData icon;
-  final String text;
-
-  const _InfoLine({
-    required this.icon,
-    required this.text,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Row(
-      children: [
-        Icon(
-          icon,
-          size: 13,
-          color: colorScheme.onSurfaceVariant,
-        ),
-        const SizedBox(width: 4),
-        Expanded(
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: 11.5,
-              color: colorScheme.onSurfaceVariant,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      ],
     );
   }
 }

@@ -68,4 +68,13 @@ extension NullableStringExtensions on String? {
 
   /// Safely parses a nullable string into a [double], returning [fallback] (`0.0`) if null/invalid.
   double toDouble({double fallback = 0.0}) => toDoubleOrNull() ?? fallback;
+
+  /// Returns the trimmed string or [fallback] (`'-'`) when null or blank.
+  String orFallback({String fallback = '-'}) {
+    final trimmed = this?.trim() ?? '';
+    return trimmed.isEmpty ? fallback : trimmed;
+  }
+
+  /// Convenience getter returning the trimmed string or `'-'` when null or blank.
+  String get safeText => orFallback();
 }

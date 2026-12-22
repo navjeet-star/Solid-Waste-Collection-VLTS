@@ -121,7 +121,6 @@ class AttendanceReportTabContent extends StatelessWidget {
                             child: Obx(
                               () => CommonButton(
                                 text: strings.searchLabel,
-                                icon: Icons.search_rounded,
                                 height: 40,
                                 font_size: 13,
                                 onPressed: viewModel.isLoading.value
@@ -136,7 +135,7 @@ class AttendanceReportTabContent extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
 
                 // Compact Horizontal Attendance Summary Counts
                 Obx(
@@ -170,7 +169,9 @@ class AttendanceReportTabContent extends StatelessWidget {
                         child: SummaryStatChip(
                           label: strings.leave,
                           count: viewModel.leaveCount,
-                          color: colorScheme.yellow,
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? Colors.orange.shade400
+                              : Colors.orange.shade700,
                         ),
                       ),
                       const SizedBox(width: 6),
@@ -184,6 +185,7 @@ class AttendanceReportTabContent extends StatelessWidget {
                     ],
                   ),
                 ),
+                const SizedBox(height: 6),
               ],
             ),
           ),

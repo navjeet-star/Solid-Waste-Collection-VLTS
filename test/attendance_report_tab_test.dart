@@ -43,15 +43,14 @@ void main() {
     expect(find.text('Leave'), findsWidgets);
     expect(find.text('Not Marked'), findsWidgets);
 
-    // AttendanceReportItem fields for E01
+    // AttendanceReportItem fields for E01 (data-only, no headings)
     expect(find.text('Rajesh Kumar'), findsOneWidget);
-    expect(find.text('Employee ID: E01'), findsOneWidget);
+    expect(find.text('E01'), findsOneWidget);
     expect(find.text('9876543210'), findsOneWidget);
-    expect(find.text('C/O Name: Mahesh Kumar'), findsOneWidget);
-    expect(find.text('Supervisor: Suresh Bisht'), findsWidgets);
+    expect(find.text('Mahesh Kumar'), findsOneWidget);
+    expect(find.text('Suresh Bisht'), findsWidgets);
     expect(find.text('Ward 01 - Mallital'), findsWidgets);
-    expect(find.textContaining('Date: '), findsWidgets);
-    expect(find.text('Time: 06:42 AM'), findsOneWidget);
+    expect(find.text('06:42 AM'), findsOneWidget);
 
     // Filtering updates summary counts
     await tester.enterText(find.byType(CommonSearchBar), 'Priya');
