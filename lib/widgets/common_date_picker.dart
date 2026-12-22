@@ -11,10 +11,6 @@ class CommonDatePicker extends StatelessWidget {
   final String? hintText;
   final IconData? prefixIcon;
   final IconData? suffixIcon;
-  final double height;
-  final BorderRadius? borderRadius;
-  final Color? backgroundColor;
-  final Color? borderColor;
   final bool enabled;
   final String Function(DateTime)? dateFormatter;
 
@@ -27,10 +23,6 @@ class CommonDatePicker extends StatelessWidget {
     this.hintText,
     this.prefixIcon,
     this.suffixIcon = Icons.calendar_month_rounded,
-    this.height = 48.0,
-    this.borderRadius,
-    this.backgroundColor,
-    this.borderColor,
     this.enabled = true,
     this.dateFormatter,
   });
@@ -75,7 +67,7 @@ class CommonDatePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final effectiveRadius = borderRadius ?? BorderRadius.circular(12);
+    final effectiveRadius = BorderRadius.circular(12);
 
     final displayText = selectedDate != null
         ? (dateFormatter != null
@@ -89,13 +81,13 @@ class CommonDatePicker extends StatelessWidget {
       onTap: enabled ? () => _handleTap(context) : null,
       borderRadius: effectiveRadius,
       child: Container(
-        height: height,
+        height: 48,
         padding: const EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
-          color: backgroundColor ?? colorScheme.surface,
+          color:  colorScheme.surface,
           borderRadius: effectiveRadius,
           border: Border.all(
-            color: borderColor ?? colorScheme.outline.withValues(alpha: 0.2),
+            color:  colorScheme.outline.withValues(alpha: 0.2),
           ),
         ),
         child: Row(

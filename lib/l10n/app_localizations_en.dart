@@ -714,7 +714,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Attendance Marking Window: 06:00:00 to 14:00:00';
 
   @override
-  String get attendanceReport => 'Summary Report';
+  String get attendanceReport => 'Attendance Report';
 
   @override
   String get startDate => 'Start Date';
@@ -751,4 +751,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timeLabel => 'Time';
+
+  @override
+  String get searchLabel => 'Search';
 }

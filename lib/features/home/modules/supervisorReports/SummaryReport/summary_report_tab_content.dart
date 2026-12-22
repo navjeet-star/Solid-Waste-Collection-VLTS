@@ -64,13 +64,9 @@ class SummaryReportTabContent extends StatelessWidget {
                   return CommonWardListDropdown(
                     value: viewModel.currentSelectedFilterId,
                     wards: viewModel.currentDropdownOptions,
-                    hintText:
-                        isWards ? strings.selectWard : strings.selectParking,
-                    allOptionLabel:
-                        isWards ? strings.allWards : strings.allParkings,
-                    prefixIcon: isWards
-                        ? Icons.location_city_rounded
-                        : Icons.local_parking_rounded,
+                    hintText: isWards ? strings.selectWard : strings.selectParking,
+                    allOptionLabel: isWards ? strings.allWards : strings.allParkings,
+                    prefixIcon: isWards ? Icons.location_city_rounded : Icons.local_parking_rounded,
                     onChanged: viewModel.selectWardOrParking,
                   );
                 }),
@@ -94,14 +90,8 @@ class SummaryReportTabContent extends StatelessWidget {
                             () => CommonDatePicker(
                               selectedDate: viewModel.startDate.value,
                               lastDate: DateTime.now(),
-                              height: 44,
                               dateFormatter: DateTimeUtils.formatDisplayDate,
                               onDateSelected: viewModel.updateStartDate,
-                              backgroundColor: colorScheme
-                                  .surfaceContainerHighest
-                                  .withValues(alpha: 0.35),
-                              borderColor:
-                                  colorScheme.outline.withValues(alpha: 0.2),
                             ),
                           ),
                         ],
@@ -125,14 +115,8 @@ class SummaryReportTabContent extends StatelessWidget {
                             () => CommonDatePicker(
                               selectedDate: viewModel.endDate.value,
                               lastDate: DateTime.now(),
-                              height: 44,
                               dateFormatter: DateTimeUtils.formatDisplayDate,
                               onDateSelected: viewModel.updateEndDate,
-                              backgroundColor: colorScheme
-                                  .surfaceContainerHighest
-                                  .withValues(alpha: 0.35),
-                              borderColor:
-                                  colorScheme.outline.withValues(alpha: 0.2),
                             ),
                           ),
                         ],
@@ -143,8 +127,7 @@ class SummaryReportTabContent extends StatelessWidget {
                 const SizedBox(height: 10),
                 Obx(
                   () => CommonButton(
-                    text: strings.fetchResults,
-                    icon: Icons.search_rounded,
+                    text: strings.searchLabel,
                     height: 44,
                     onPressed: viewModel.isLoading.value
                         ? null

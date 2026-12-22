@@ -33,11 +33,11 @@ void main() {
     await tester.pumpAndSettle();
 
     // Wards tab initial state
-    expect(find.text('Summary Report'), findsOneWidget);
+    expect(find.text('Attendance Report'), findsOneWidget);
     expect(find.byType(CommonDatePicker), findsNWidgets(2));
     expect(find.text('Start Date'), findsOneWidget);
     expect(find.text('End Date'), findsOneWidget);
-    expect(find.text('Fetch Results'), findsOneWidget);
+    expect(find.text('Search'), findsOneWidget);
     expect(find.text('Rajesh Kumar'), findsOneWidget);
     expect(find.text('Sr. No. #1'), findsOneWidget);
     expect(find.text('Employee ID: E01'), findsOneWidget);
@@ -63,10 +63,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CommonEmptyView), findsOneWidget);
 
-    // Clear search and tap Fetch Results
+    // Clear search and tap Search
     await tester.enterText(find.byType(CommonSearchBar), '');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Fetch Results'));
+    await tester.tap(find.text('Search'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     expect(find.text('Priya Rawat'), findsOneWidget);

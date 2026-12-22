@@ -138,12 +138,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                         child: CommonDatePicker(
                           selectedDate: _selectedDate,
                           lastDate: DateTime.now(),
-                          height: 44,
-                          borderRadius: BorderRadius.circular(10),
-                          backgroundColor: colorScheme.surfaceContainerHighest
-                              .withValues(alpha: 0.35),
-                          borderColor:
-                              colorScheme.outline.withValues(alpha: 0.20),
                           onDateSelected: _onDateChanged,
                         ),
                       ),

@@ -1475,7 +1475,7 @@ abstract class AppLocalizations {
   /// No description provided for @attendanceReport.
   ///
   /// In en, this message translates to:
-  /// **'Summary Report'**
+  /// **'Attendance Report'**
   String get attendanceReport;
 
   /// No description provided for @startDate.
@@ -1549,6 +1549,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time'**
   String get timeLabel;
+
+  /// No description provided for @searchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchLabel;
 }
 
 class _AppLocalizationsDelegate

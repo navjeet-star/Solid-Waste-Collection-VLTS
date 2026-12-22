@@ -5,6 +5,7 @@ import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/items/attendance_report_item.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/attendance_report_screen.dart';
+import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/summary_stat_chip.dart';
 import 'package:vlts_swc/widgets/common_button.dart';
 import 'package:vlts_swc/widgets/common_date_picker.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
@@ -106,15 +107,9 @@ class AttendanceReportTabContent extends StatelessWidget {
                                   () => CommonDatePicker(
                                     selectedDate: viewModel.startDate.value,
                                     lastDate: DateTime.now(),
-                                    height: 40,
                                     dateFormatter:
                                         DateTimeUtils.formatDisplayDate,
                                     onDateSelected: viewModel.updateStartDate,
-                                    backgroundColor: colorScheme
-                                        .surfaceContainerHighest
-                                        .withValues(alpha: 0.35),
-                                    borderColor: colorScheme.outline
-                                        .withValues(alpha: 0.2),
                                   ),
                                 ),
                               ],
@@ -125,7 +120,7 @@ class AttendanceReportTabContent extends StatelessWidget {
                             flex: 4,
                             child: Obx(
                               () => CommonButton(
-                                text: strings.fetchResults,
+                                text: strings.searchLabel,
                                 icon: Icons.search_rounded,
                                 height: 40,
                                 font_size: 13,
@@ -148,7 +143,7 @@ class AttendanceReportTabContent extends StatelessWidget {
                   () => Row(
                     children: [
                       Expanded(
-                        child: _SummaryStatChip(
+                        child: SummaryStatChip(
                           label: strings.total,
                           count: viewModel.totalCount,
                           color: colorScheme.primary,
@@ -156,7 +151,7 @@ class AttendanceReportTabContent extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Expanded(
-                        child: _SummaryStatChip(
+                        child: SummaryStatChip(
                           label: strings.present,
                           count: viewModel.presentCount,
                           color: colorScheme.green,
@@ -164,7 +159,7 @@ class AttendanceReportTabContent extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Expanded(
-                        child: _SummaryStatChip(
+                        child: SummaryStatChip(
                           label: strings.absent,
                           count: viewModel.absentCount,
                           color: colorScheme.red,
@@ -172,7 +167,7 @@ class AttendanceReportTabContent extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Expanded(
-                        child: _SummaryStatChip(
+                        child: SummaryStatChip(
                           label: strings.leave,
                           count: viewModel.leaveCount,
                           color: colorScheme.yellow,
@@ -180,7 +175,7 @@ class AttendanceReportTabContent extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Expanded(
-                        child: _SummaryStatChip(
+                        child: SummaryStatChip(
                           label: strings.notMarked,
                           count: viewModel.notMarkedCount,
                           color: colorScheme.onSurfaceVariant,
@@ -217,59 +212,6 @@ class AttendanceReportTabContent extends StatelessWidget {
               AttendanceReportItem(record: records[index]),
         );
       }),
-    );
-  }
-}
-
-class _SummaryStatChip extends StatelessWidget {
-  final String label;
-  final int count;
-  final Color color;
-
-  const _SummaryStatChip({
-    required this.label,
-    required this.count,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-      decoration: BoxDecoration(
-        color: colorScheme.cardBg,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: color.withValues(alpha: 0.28),
-        ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            '$count',
-            style: TextStyle(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w800,
-              color: color,
-            ),
-          ),
-          const SizedBox(height: 1),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 9.5,
-              fontWeight: FontWeight.w600,
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

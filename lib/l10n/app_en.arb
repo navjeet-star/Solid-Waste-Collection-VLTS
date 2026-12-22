@@ -244,7 +244,7 @@
   "allParkings": "All Parkings",
   "todayDateTime": "Today Date & Time",
   "attendanceMarkingWindow": "Attendance Marking Window: 06:00:00 to 14:00:00",
-  "attendanceReport": "Summary Report",
+  "attendanceReport": "Attendance Report",
   "startDate": "Start Date",
   "endDate": "End Date",
   "fetchResults": "Fetch Results",
@@ -256,5 +256,6 @@
   "coName": "C/O Name",
   "supervisorName": "Supervisor",
   "dateLabel": "Date",
-  "timeLabel": "Time"
+  "timeLabel": "Time",
+  "searchLabel": "Search"
 }

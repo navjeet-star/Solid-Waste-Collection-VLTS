@@ -238,7 +238,7 @@
   "allParkings": "सभी पार्किंग",
   "todayDateTime": "आज की तारीख और समय",
   "attendanceMarkingWindow": "उपस्थिति दर्ज करने का समय: 06:00:00 से 14:00:00",
-  "attendanceReport": "सारांश रिपोर्ट",
+"attendanceReport": "उपस्थिति रिपोर्ट",
   "startDate": "प्रारंभ तिथि",
   "endDate": "अंतिम तिथि",
   "fetchResults": "परिणाम प्राप्त करें",
@@ -250,5 +250,6 @@
   "coName": "सी/ओ नाम",
   "supervisorName": "पर्यवेक्षक",
   "dateLabel": "तारीख",
-  "timeLabel": "समय"
+  "timeLabel": "समय",
+  "searchLabel": "खोजें"
 }

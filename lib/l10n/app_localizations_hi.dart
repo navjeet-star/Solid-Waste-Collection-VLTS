@@ -712,7 +712,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'उपस्थिति दर्ज करने का समय: 06:00:00 से 14:00:00';
 
   @override
-  String get attendanceReport => 'सारांश रिपोर्ट';
+  String get attendanceReport => 'उपस्थिति रिपोर्ट';
 
   @override
   String get startDate => 'प्रारंभ तिथि';
@@ -749,4 +749,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get timeLabel => 'समय';
+
+  @override
+  String get searchLabel => 'खोजें';
 }

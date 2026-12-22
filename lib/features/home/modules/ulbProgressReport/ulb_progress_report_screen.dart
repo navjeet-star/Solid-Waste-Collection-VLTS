@@ -125,11 +125,6 @@ class _UlbProgressReportScreenState extends State<UlbProgressReportScreen> {
                                 _selectedDate = newDate;
                               });
                             },
-                            backgroundColor: colorScheme.surfaceContainerHighest
-                                .withValues(alpha: 0.35),
-                            borderColor: colorScheme.outline.withValues(
-                              alpha: 0.2,
-                            ),
                           ),
                         ),
                       ],
