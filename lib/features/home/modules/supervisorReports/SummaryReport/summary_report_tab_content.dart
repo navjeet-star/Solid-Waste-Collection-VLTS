@@ -29,9 +29,13 @@ class SummaryReportTabContent extends StatelessWidget {
     final strings = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
+    return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: BouncingScrollPhysics(),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
         Container(
           margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
             padding: const EdgeInsets.all(12),
@@ -127,7 +131,8 @@ class SummaryReportTabContent extends StatelessWidget {
                 const SizedBox(height: 10),
                 Obx(
                   () => CommonButton(
-                    text: strings.searchLabel,
+                    text: strings.fetchResults,
+                    icon: Icons.search_rounded,
                     height: 44,
                     onPressed: viewModel.isLoading.value
                         ? null
@@ -140,32 +145,34 @@ class SummaryReportTabContent extends StatelessWidget {
               ],
             ),
           ),
-        Expanded(
-          child: Obx(() {
+          Obx(() {
             if (viewModel.isLoading.value) {
               return const CommonShimmer(
                 itemCount: 6,
                 spacing: 12,
+                shrinkWrap: true,
               );
             }
 
             final records = viewModel.filteredRecords;
             if (records.isEmpty) {
-              return const CommonEmptyView();
+              return const Padding(
+                padding: EdgeInsets.only(top: 32),
+                child: CommonEmptyView(),
+              );
             }
 
             return ListView.builder(
-              physics: const AlwaysScrollableScrollPhysics(
-                parent: BouncingScrollPhysics(),
-              ),
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
               itemCount: records.length,
               itemBuilder: (context, index) =>
                   SummaryReportItem(record: records[index]),
             );
           }),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

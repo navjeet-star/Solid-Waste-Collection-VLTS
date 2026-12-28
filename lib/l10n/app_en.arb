@@ -257,5 +257,6 @@
   "supervisorName": "Supervisor",
   "dateLabel": "Date",
   "timeLabel": "Time",
-  "searchLabel": "Search"
+  "searchLabel": "Search",
+  "summaryReport": "Summary Report"
 }

@@ -251,5 +251,6 @@
   "supervisorName": "पर्यवेक्षक",
   "dateLabel": "तारीख",
   "timeLabel": "समय",
-  "searchLabel": "खोजें"
+  "searchLabel": "खोजें",
+  "summaryReport": "सारांश रिपोर्ट"
 }

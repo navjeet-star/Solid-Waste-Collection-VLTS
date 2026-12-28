@@ -155,7 +155,7 @@ class _SummaryReportScreenState extends State<SummaryReportScreen>
     return Scaffold(
       backgroundColor: colorScheme.surface,
       appBar: CommonAppBar(
-        title: strings.attendanceReport,
+        title: strings.summaryReport,
         showBackButton: true,
         onBackTap: () => Get.back(),
       ),

@@ -1555,6 +1555,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search'**
   String get searchLabel;
+
+  /// No description provided for @summaryReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary Report'**
+  String get summaryReport;
 }
 
 class _AppLocalizationsDelegate

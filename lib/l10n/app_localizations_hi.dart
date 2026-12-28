@@ -752,4 +752,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get searchLabel => 'खोजें';
+
+  @override
+  String get summaryReport => 'सारांश रिपोर्ट';
 }

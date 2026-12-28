@@ -33,14 +33,14 @@ void main() {
     await tester.pumpAndSettle();
 
     // Wards tab initial state
-    expect(find.text('Attendance Report'), findsOneWidget);
+    expect(find.text('Summary Report'), findsOneWidget);
     expect(find.byType(CommonDatePicker), findsNWidgets(2));
     expect(find.text('Start Date'), findsOneWidget);
     expect(find.text('End Date'), findsOneWidget);
-    expect(find.text('Search'), findsOneWidget);
+    expect(find.text('Fetch Results'), findsOneWidget);
     expect(find.text('Rajesh Kumar'), findsOneWidget);
     expect(find.text('Sr. No. #1'), findsOneWidget);
-    expect(find.text('Employee ID: E01'), findsOneWidget);
+    expect(find.text('E01'), findsOneWidget);
     expect(find.text('9876543210'), findsOneWidget);
     expect(find.text('Ward 01 - Mallital'), findsWidgets);
     expect(find.text('Working Days: 26'), findsWidgets);
@@ -55,7 +55,7 @@ void main() {
     await tester.tap(find.text('Ward 02 - Tallital').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Priya Rawat'), findsOneWidget);
+    expect(find.text('Amit Verma'), findsOneWidget);
     expect(find.text('Rajesh Kumar'), findsNothing);
 
     // Search non-existent record -> CommonEmptyView
@@ -63,13 +63,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CommonEmptyView), findsOneWidget);
 
-    // Clear search and tap Search
+    // Clear search and tap Fetch Results
     await tester.enterText(find.byType(CommonSearchBar), '');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Search'));
+    await tester.tap(find.text('Fetch Results'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
-    expect(find.text('Priya Rawat'), findsOneWidget);
+    expect(find.text('Amit Verma'), findsOneWidget);
 
     // Switch to Parking tab and filter by Parking 02 - Kathgodam
     await tester.tap(find.text('Parking'));

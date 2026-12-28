@@ -754,4 +754,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchLabel => 'Search';
+
+  @override
+  String get summaryReport => 'Summary Report';
 }
