@@ -169,9 +169,7 @@ class AttendanceReportTabContent extends StatelessWidget {
                         child: SummaryStatChip(
                           label: strings.leave,
                           count: viewModel.leaveCount,
-                          color: Theme.of(context).brightness == Brightness.dark
-                              ? Colors.orange.shade400
-                              : Colors.orange.shade700,
+                          color: colorScheme.yellow,
                         ),
                       ),
                       const SizedBox(width: 6),

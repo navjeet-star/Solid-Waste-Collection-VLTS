@@ -27,11 +27,49 @@ class MarkAttendanceViewModel extends BaseViewModel {
   final RxList<EmployeeAttendanceRecord> parkingEmployees =
       EmployeeAttendanceRecord.defaultParkingEmployees.toList().obs;
 
+  final RxInt activeTabIndex = 0.obs;
   final RxString selectedWardId = ''.obs;
   final RxString searchQuery = ''.obs;
   final RxString selectedParkingId = ''.obs;
   final RxString parkingSearchQuery = ''.obs;
   final RxBool isDraftSaved = false.obs;
+
+  void setActiveTab(int index) {
+    activeTabIndex.value = index;
+  }
+
+  String get currentSelectedFilterId =>
+      activeTabIndex.value == 0 ? selectedWardId.value : selectedParkingId.value;
+
+  List<WardOption> get currentDropdownOptions =>
+      activeTabIndex.value == 0 ? wards : parkings;
+
+  void selectWardOrParking(String? id) {
+    if (activeTabIndex.value == 0) {
+      selectWard(id);
+    } else {
+      selectParking(id);
+    }
+  }
+
+  void updateActiveSearchQuery(String query) {
+    if (activeTabIndex.value == 0) {
+      updateSearchQuery(query);
+    } else {
+      updateParkingSearchQuery(query);
+    }
+  }
+
+  List<EmployeeAttendanceRecord> get currentFilteredEmployees =>
+      activeTabIndex.value == 0 ? filteredEmployees : filteredParkingEmployees;
+
+  void updateActiveEmployeeStatus(String employeeId, String newStatus) {
+    if (activeTabIndex.value == 0) {
+      updateEmployeeStatus(employeeId, newStatus);
+    } else {
+      updateParkingEmployeeStatus(employeeId, newStatus);
+    }
+  }
 
   List<EmployeeAttendanceRecord> _filterList(
     List<EmployeeAttendanceRecord> source,
@@ -131,12 +169,20 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
     _clockTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       _currentTime.value = DateTime.now();
     });
+    _tabController.addListener(_onTabChanged);
+  }
+
+  void _onTabChanged() {
+    if (!_tabController.indexIsChanging) {
+      _viewModel.setActiveTab(_tabController.index);
+    }
   }
 
   @override
   void dispose() {
     _clockTimer?.cancel();
     _currentTime.dispose();
+    _tabController.removeListener(_onTabChanged);
     _tabController.dispose();
     _searchController.dispose();
     _parkingSearchController.dispose();
@@ -232,6 +278,7 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
                   CommonTabBar(
                     controller: _tabController,
                     margin: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+                    onTap: _viewModel.setActiveTab,
                     items: [
                       CommonTabItem(
                         label: strings.wards,
@@ -249,43 +296,14 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
                 children: [
                   // Tab 1: Wards
                   MarkAttendanceTabContent(
+                    viewModel: _viewModel,
                     searchController: _searchController,
-                    searchQuery: _viewModel.searchQuery,
-                    searchHint: strings.searchEmployeeHint,
-                    onSearchChanged: _viewModel.updateSearchQuery,
-                    onSearchClear: () => _viewModel.updateSearchQuery(''),
-                    selectedFilterId: _viewModel.selectedWardId,
-                    filterOptions: _viewModel.wards,
-                    dropdownHint: strings.selectWard,
-                    allOptionLabel: strings.allWards,
-                    dropdownIcon: Icons.location_city_rounded,
-                    onFilterChanged: _viewModel.selectWard,
-                    isLoading: _viewModel.isLoading,
-                    isError: () => _viewModel.isError,
-                    errorMessage: () => _viewModel.errorMessage,
-                    itemsBuilder: () => _viewModel.filteredEmployees,
-                    onStatusChanged: _viewModel.updateEmployeeStatus,
                   ),
 
                   // Tab 2: Parking
                   MarkAttendanceTabContent(
+                    viewModel: _viewModel,
                     searchController: _parkingSearchController,
-                    searchQuery: _viewModel.parkingSearchQuery,
-                    searchHint: strings.searchEmployeeHint,
-                    onSearchChanged: _viewModel.updateParkingSearchQuery,
-                    onSearchClear: () =>
-                        _viewModel.updateParkingSearchQuery(''),
-                    selectedFilterId: _viewModel.selectedParkingId,
-                    filterOptions: _viewModel.parkings,
-                    dropdownHint: strings.selectParking,
-                    allOptionLabel: strings.allParkings,
-                    dropdownIcon: Icons.local_parking_rounded,
-                    onFilterChanged: _viewModel.selectParking,
-                    isLoading: _viewModel.isLoading,
-                    isError: () => _viewModel.isError,
-                    errorMessage: () => _viewModel.errorMessage,
-                    itemsBuilder: () => _viewModel.filteredParkingEmployees,
-                    onStatusChanged: _viewModel.updateParkingEmployeeStatus,
                   ),
                 ],
               ),

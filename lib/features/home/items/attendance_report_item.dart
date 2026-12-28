@@ -19,10 +19,7 @@ class AttendanceReportItem extends StatelessWidget {
     final statusColor = switch (record.status) {
       EmployeeAttendanceRecord.statusPresent => colorScheme.green,
       EmployeeAttendanceRecord.statusAbsent => colorScheme.red,
-      EmployeeAttendanceRecord.statusLeave =>
-        theme.brightness == Brightness.dark
-            ? Colors.orange.shade400
-            : Colors.orange.shade700,
+      EmployeeAttendanceRecord.statusLeave =>colorScheme.yellow,
       _ => colorScheme.onSurfaceVariant,
     };
 

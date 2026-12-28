@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/features/home/items/employee_attendance_item.dart';
-import 'package:vlts_swc/models/EmployeeAttendanceRecord.dart';
-import 'package:vlts_swc/models/WardOption.dart';
+import 'package:vlts_swc/features/home/modules/supervisorReports/markAttendance/mark_attendance_screen.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
 import 'package:vlts_swc/widgets/common_search_bar.dart';
 import 'package:vlts_swc/widgets/common_shimmer.dart';
@@ -10,46 +10,18 @@ import 'package:vlts_swc/widgets/dropdown/common_ward_list_dropdown.dart';
 
 /// Reusable tab body for both Wards and Parking attendance tabs.
 class MarkAttendanceTabContent extends StatelessWidget {
+  final MarkAttendanceViewModel viewModel;
   final TextEditingController searchController;
-  final RxString searchQuery;
-  final String searchHint;
-  final ValueChanged<String> onSearchChanged;
-  final VoidCallback onSearchClear;
-  final RxString selectedFilterId;
-  final RxList<WardOption> filterOptions;
-  final String dropdownHint;
-  final String allOptionLabel;
-  final IconData dropdownIcon;
-  final ValueChanged<String?> onFilterChanged;
-  final RxBool isLoading;
-  final bool Function() isError;
-  final String Function() errorMessage;
-  final List<EmployeeAttendanceRecord> Function() itemsBuilder;
-  final void Function(String employeeId, String status) onStatusChanged;
 
   const MarkAttendanceTabContent({
     super.key,
+    required this.viewModel,
     required this.searchController,
-    required this.searchQuery,
-    required this.searchHint,
-    required this.onSearchChanged,
-    required this.onSearchClear,
-    required this.selectedFilterId,
-    required this.filterOptions,
-    required this.dropdownHint,
-    required this.allOptionLabel,
-    required this.dropdownIcon,
-    required this.onFilterChanged,
-    required this.isLoading,
-    required this.isError,
-    required this.errorMessage,
-    required this.itemsBuilder,
-    required this.onStatusChanged,
   });
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final strings = context.l10n;
 
     return NestedScrollView(
       physics: const AlwaysScrollableScrollPhysics(
@@ -64,35 +36,40 @@ class MarkAttendanceTabContent extends StatelessWidget {
               children: [
                 CommonSearchBar(
                   controller: searchController,
-                  hintText: searchHint,
-                  onChanged: onSearchChanged,
-                  onClear: onSearchClear,
+                  hintText: strings.searchEmployeeHint,
+                  onChanged: viewModel.updateActiveSearchQuery,
+                  onClear: () => viewModel.updateActiveSearchQuery(''),
                 ),
                 const SizedBox(height: 10),
-                Obx(
-                  () => CommonWardListDropdown(
-                    value: selectedFilterId.value,
-                    wards: filterOptions.toList(),
-                    hintText: dropdownHint,
-                    allOptionLabel: allOptionLabel,
-                    prefixIcon: dropdownIcon,
-                    onChanged: onFilterChanged,
-                  ),
-                ),
+                Obx(() {
+                  final isWards = viewModel.activeTabIndex.value == 0;
+                  return CommonWardListDropdown(
+                    value: viewModel.currentSelectedFilterId,
+                    wards: viewModel.currentDropdownOptions,
+                    hintText:
+                        isWards ? strings.selectWard : strings.selectParking,
+                    allOptionLabel:
+                        isWards ? strings.allWards : strings.allParkings,
+                    prefixIcon: isWards
+                        ? Icons.location_city_rounded
+                        : Icons.local_parking_rounded,
+                    onChanged: viewModel.selectWardOrParking,
+                  );
+                }),
               ],
             ),
           ),
         ),
       ],
       body: Obx(() {
-        if (isLoading.value) {
+        if (viewModel.isLoading.value) {
           return const CommonShimmer(
             itemCount: 8,
             spacing: 14,
           );
         }
 
-        final list = itemsBuilder();
+        final list = viewModel.currentFilteredEmployees;
 
         if (list.isEmpty) {
           return const Padding(
@@ -112,7 +89,7 @@ class MarkAttendanceTabContent extends StatelessWidget {
             return EmployeeAttendanceItem(
               employee: employee,
               onStatusChanged: (status) =>
-                  onStatusChanged(employee.id, status),
+                  viewModel.updateActiveEmployeeStatus(employee.id, status),
             );
           },
         );
