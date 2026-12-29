@@ -978,4 +978,25 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get pleaseCertifyBeforeSubmit =>
       'सबमिट करने से पहले कृपया प्रमाणन चेकबॉक्स चुनें';
+
+  @override
+  String get vehicleLoadSummaryReport => 'वाहन लोड सारांश रिपोर्ट';
+
+  @override
+  String get loadType => 'लोड प्रकार';
+
+  @override
+  String get selectLoadType => 'लोड प्रकार चुनें';
+
+  @override
+  String get grossWeightQtl => 'कुल वजन QTL में (A)';
+
+  @override
+  String get emptyWeightQtl => 'खाली वजन QTL में (B)';
+
+  @override
+  String get netWeightQtl => 'शुद्ध वजन QTL में (A-B)';
+
+  @override
+  String get totalRecords => 'कुल रिपोर्ट';
 }

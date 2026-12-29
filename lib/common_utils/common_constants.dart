@@ -24,7 +24,16 @@ class CommonConstants {
   static const String typeAttendance ="1";
   static const String typeUlbwiseReport ="2";
   static const String typeUlbwiseProgressReport ="3";
-  static const String typeSwachhtaAppComplaints ="3";
+  static const String typeSwachhtaAppComplaints ="4";
+  static const String typeMarkAttendance ="5";
+
+  static const String typeAttendanceReport ="6";
+  static const String typeSummaryReport ="7";
+  static const String typeVehicleLoadReport ="8";
+  static const String typeDumpingZone ="9";
+  static const String typeRoadSweepingInspection ="10";
+  static const String typeDailyReporting ="11";
+  static const String typeVehicleLoadEntry = "12";
   static const String all = 'all';
 
 }

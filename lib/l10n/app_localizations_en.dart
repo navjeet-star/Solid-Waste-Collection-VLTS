@@ -978,4 +978,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pleaseCertifyBeforeSubmit =>
       'Please accept the certification checkbox before submitting';
+
+  @override
+  String get vehicleLoadSummaryReport => 'Vehicle Load Summary Report';
+
+  @override
+  String get loadType => 'Load Type';
+
+  @override
+  String get selectLoadType => 'Select Load Type';
+
+  @override
+  String get grossWeightQtl => 'Gross Weight in QTL (A)';
+
+  @override
+  String get emptyWeightQtl => 'Empty Weight in QTL (B)';
+
+  @override
+  String get netWeightQtl => 'Net Weight in QTL (A-B)';
+
+  @override
+  String get totalRecords => 'Total Reports';
 }

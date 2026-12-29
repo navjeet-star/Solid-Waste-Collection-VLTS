@@ -25,6 +25,7 @@ class CommonText extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         if (prefixIcon != null) ...[
           Icon(
@@ -34,28 +35,26 @@ class CommonText extends StatelessWidget {
           ),
           const SizedBox(width: 6),
         ],
-        Flexible(
-          child: Text.rich(
-            TextSpan(
-              text: text,
-              style: TextStyle(
-                fontSize: fontSize ?? 13,
-                fontWeight: fontWeight ?? FontWeight.w700,
-                color: fontColor ?? colorScheme.onSurface,
-                letterSpacing: 0.2,
-              ),
-              children: [
-                if (isRequired)
-                  TextSpan(
-                    text: ' *',
-                    style: TextStyle(
-                      fontSize: fontSize ?? 13,
-                      fontWeight: FontWeight.w700,
-                      color: colorScheme.error,
-                    ),
-                  ),
-              ],
+        Text.rich(
+          TextSpan(
+            text: text,
+            style: TextStyle(
+              fontSize: fontSize ?? 13,
+              fontWeight: fontWeight ?? FontWeight.w700,
+              color: fontColor ?? colorScheme.onSurface,
+              letterSpacing: 0.2,
             ),
+            children: [
+              if (isRequired)
+                TextSpan(
+                  text: ' *',
+                  style: TextStyle(
+                    fontSize: fontSize ?? 13,
+                    fontWeight: FontWeight.w700,
+                    color: colorScheme.error,
+                  ),
+                ),
+            ],
           ),
         ),
       ],

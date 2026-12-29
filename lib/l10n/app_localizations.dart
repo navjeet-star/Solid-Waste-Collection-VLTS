@@ -1993,6 +1993,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please accept the certification checkbox before submitting'**
   String get pleaseCertifyBeforeSubmit;
+
+  /// No description provided for @vehicleLoadSummaryReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle Load Summary Report'**
+  String get vehicleLoadSummaryReport;
+
+  /// No description provided for @loadType.
+  ///
+  /// In en, this message translates to:
+  /// **'Load Type'**
+  String get loadType;
+
+  /// No description provided for @selectLoadType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Load Type'**
+  String get selectLoadType;
+
+  /// No description provided for @grossWeightQtl.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross Weight in QTL (A)'**
+  String get grossWeightQtl;
+
+  /// No description provided for @emptyWeightQtl.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty Weight in QTL (B)'**
+  String get emptyWeightQtl;
+
+  /// No description provided for @netWeightQtl.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Weight in QTL (A-B)'**
+  String get netWeightQtl;
+
+  /// No description provided for @totalRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Reports'**
+  String get totalRecords;
 }
 
 class _AppLocalizationsDelegate

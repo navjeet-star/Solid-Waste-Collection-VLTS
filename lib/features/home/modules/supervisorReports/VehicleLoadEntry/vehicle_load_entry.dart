@@ -14,7 +14,7 @@ import 'package:vlts_swc/widgets/common_text.dart';
 import 'package:vlts_swc/widgets/common_text_field.dart';
 
 /// MVVM ViewModel managing form state and weight calculation for
-/// [VehicleLoadEntryReport].
+/// [VehicleLoadEntry].
 class VehicleLoadEntryViewModel extends BaseViewModel {
   final List<String> vehicleNumbers = const <String>[
     'UK04CA1021',
@@ -92,15 +92,15 @@ class VehicleLoadEntryViewModel extends BaseViewModel {
   }
 }
 
-class VehicleLoadEntryReport extends StatefulWidget {
-  const VehicleLoadEntryReport({super.key});
+class VehicleLoadEntry extends StatefulWidget {
+  const VehicleLoadEntry({super.key});
 
   @override
-  State<VehicleLoadEntryReport> createState() =>
+  State<VehicleLoadEntry> createState() =>
       _VehicleLoadEntryReportState();
 }
 
-class _VehicleLoadEntryReportState extends State<VehicleLoadEntryReport> {
+class _VehicleLoadEntryReportState extends State<VehicleLoadEntry> {
   late final VehicleLoadEntryViewModel _viewModel;
   final TextEditingController _ulbController = TextEditingController();
   final TextEditingController _grossWeightController = TextEditingController();

@@ -333,5 +333,12 @@
   "submitReport": "Submit Report",
   "dailyReportSubmittedSuccess": "Daily report submitted successfully",
   "pleaseCompleteRequiredStepFields": "Please complete all required fields in this step",
-  "pleaseCertifyBeforeSubmit": "Please accept the certification checkbox before submitting"
+  "pleaseCertifyBeforeSubmit": "Please accept the certification checkbox before submitting",
+  "vehicleLoadSummaryReport": "Vehicle Load Summary Report",
+  "loadType": "Load Type",
+  "selectLoadType": "Select Load Type",
+  "grossWeightQtl": "Gross Weight in QTL (A)",
+  "emptyWeightQtl": "Empty Weight in QTL (B)",
+  "netWeightQtl": "Net Weight in QTL (A-B)",
+  "totalRecords": "Total Reports"
 }

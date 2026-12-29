@@ -327,5 +327,12 @@
   "submitReport": "रिपोर्ट सबमिट करें",
   "dailyReportSubmittedSuccess": "दैनिक रिपोर्ट सफलतापूर्वक सबमिट की गई",
   "pleaseCompleteRequiredStepFields": "कृपया इस चरण के सभी आवश्यक फ़ील्ड भरें",
-  "pleaseCertifyBeforeSubmit": "सबमिट करने से पहले कृपया प्रमाणन चेकबॉक्स चुनें"
+  "pleaseCertifyBeforeSubmit": "सबमिट करने से पहले कृपया प्रमाणन चेकबॉक्स चुनें",
+  "vehicleLoadSummaryReport": "वाहन लोड सारांश रिपोर्ट",
+  "loadType": "लोड प्रकार",
+  "selectLoadType": "लोड प्रकार चुनें",
+  "grossWeightQtl": "कुल वजन QTL में (A)",
+  "emptyWeightQtl": "खाली वजन QTL में (B)",
+  "netWeightQtl": "शुद्ध वजन QTL में (A-B)",
+  "totalRecords": "कुल रिपोर्ट"
 }

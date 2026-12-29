@@ -33,14 +33,31 @@ class DashboardModulesSection extends StatelessWidget {
               item: item,
               onTap: () {
                 if (item.id == CommonConstants.typeAttendance) {
-                  //Get.toNamed(Routes.attendance);
-                  Get.toNamed(Routes.mark_attendance);
+                  Get.toNamed(Routes.attendance);
                 }else if (item.id == CommonConstants.typeUlbwiseReport) {
                   Get.toNamed(Routes.ulb_wise_Report);
                 }else if (item.id == CommonConstants.typeUlbwiseProgressReport) {
                   Get.toNamed(Routes.ulb_progress_Report);
                 }else if (item.id == CommonConstants.typeSwachhtaAppComplaints) {
                   Get.toNamed(Routes.complaints);
+                }else if (item.id == CommonConstants.typeMarkAttendance) {
+                  Get.toNamed(Routes.mark_attendance);
+                }else if (item.id == CommonConstants.typeAttendanceReport) {
+                  Get.toNamed(Routes.attendanceReport);
+                }else if (item.id == CommonConstants.typeSummaryReport) {
+                  Get.toNamed(Routes.summaryReport);
+                }else if (item.id == CommonConstants.typeVehicleLoadReport) {
+                  Get.toNamed(Routes.vehicleLoadSummaryReport);
+                }else if (item.id == CommonConstants.typeDumpingZone) {
+                  //Get.toNamed(Routes.vehicleLoadSummaryReport);
+                }else if (item.id == CommonConstants.typeRoadSweepingInspection) {
+                  //Get.toNamed(Routes.vehicleLoadSummaryReport);
+                }else if (item.id == CommonConstants.typeRoadSweepingInspection) {
+                  //Get.toNamed(Routes.vehicleLoadSummaryReport);
+                }else if (item.id == CommonConstants.typeDailyReporting) {
+                  Get.toNamed(Routes.dailyReporting);
+                }else if (item.id == CommonConstants.typeVehicleLoadEntry) {
+                  Get.toNamed(Routes.vehicleLoadEntry);
                 }
               },
             );

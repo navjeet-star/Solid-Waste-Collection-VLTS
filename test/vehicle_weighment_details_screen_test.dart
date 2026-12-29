@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
-import 'package:vlts_swc/features/home/modules/supervisorReports/VehicleLoadEntry/vehicle_load_entry_report.dart';
+import 'package:vlts_swc/features/home/modules/supervisorReports/VehicleLoadEntry/vehicle_load_entry.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
 import 'package:vlts_swc/widgets/common_button.dart';
 import 'package:vlts_swc/widgets/common_text_field.dart';
