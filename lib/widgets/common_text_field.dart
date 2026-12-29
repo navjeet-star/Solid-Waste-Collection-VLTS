@@ -16,6 +16,8 @@ class CommonTextField extends StatelessWidget {
   final FocusNode? focusNode;
   final List<TextInputFormatter>? inputFormatters;
   final int? maxLength;
+  final int? maxLines;
+  final int? minLines;
 
   const CommonTextField({
     super.key,
@@ -33,6 +35,8 @@ class CommonTextField extends StatelessWidget {
     this.focusNode,
     this.inputFormatters,
     this.maxLength,
+    this.maxLines = 1,
+    this.minLines,
   });
 
   @override
@@ -49,6 +53,8 @@ class CommonTextField extends StatelessWidget {
       onFieldSubmitted: onFieldSubmitted,
       inputFormatters: inputFormatters,
       maxLength: maxLength,
+      maxLines: maxLines,
+      minLines: minLines,
       style: TextStyle(
         color: colorScheme.onSurface,
         fontSize: 15,

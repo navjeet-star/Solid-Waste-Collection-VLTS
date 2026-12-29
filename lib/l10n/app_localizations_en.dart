@@ -594,7 +594,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get citizen => 'Citizen';
 
   @override
-  String get enterMobileNumber => 'Enter mobile number';
+  String get enterMobileNumber => 'Enter 10-digit mobile number';
 
   @override
   String get enterYourMobileNumber => 'Enter 10-digit mobile number';
@@ -815,4 +815,167 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pleaseFillRequiredFields => 'Please fill all required fields';
+
+  @override
+  String get dailyReporting => 'Daily Reporting';
+
+  @override
+  String get stepBasicInfo => 'Basic Info';
+
+  @override
+  String get stepActivities => 'Activities';
+
+  @override
+  String get stepStatistics => 'Statistics';
+
+  @override
+  String get stepWardLocation => 'Ward & Photo';
+
+  @override
+  String get stepSummaryChallenges => 'Summary';
+
+  @override
+  String get stepPerformance => 'Performance';
+
+  @override
+  String get stepCertification => 'Review & Submit';
+
+  @override
+  String get selectYourUlb => 'Select Your ULB';
+
+  @override
+  String get district => 'District';
+
+  @override
+  String get selectDistrict => 'Select District';
+
+  @override
+  String get officeNameDesignation => 'Office Name / Designation';
+
+  @override
+  String get enterOfficeDesignation => 'Enter office name or designation';
+
+  @override
+  String get saveAndNext => 'Save & Next';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get enterDailyActivities => 'Enter Daily Activities';
+
+  @override
+  String get enterActivitiesHint => 'Describe today\'s daily activities...';
+
+  @override
+  String get dailyActivityStatistics => 'Daily Activity Statistics';
+
+  @override
+  String get electedRepresentative => 'Elected Representative';
+
+  @override
+  String get awarenessDrives => 'Awareness Drives';
+
+  @override
+  String get citizensReached => 'Citizens Reached';
+
+  @override
+  String get rwasCovered => 'RWAs Covered';
+
+  @override
+  String get householdsAudited => 'Households Audited';
+
+  @override
+  String get fundCompliments => 'Fund Compliments';
+
+  @override
+  String get bwgNotices => 'BWG Notices';
+
+  @override
+  String get plasticCollectedKg => 'Plastic Collected (Kg)';
+
+  @override
+  String get treesPlanted => 'Trees Planted';
+
+  @override
+  String get schoolsCovered => 'Schools Covered';
+
+  @override
+  String get studentsPledged => 'Students Pledged';
+
+  @override
+  String get householdsBilled => 'Households Billed';
+
+  @override
+  String get compostDistributed => 'Compost Distributed';
+
+  @override
+  String get workersTrainedPpe => 'Workers Trained / PPE';
+
+  @override
+  String get selectYourWard => 'Select Your Ward';
+
+  @override
+  String get locationName => 'Location Name';
+
+  @override
+  String get enterLocationName => 'Enter location name';
+
+  @override
+  String get uploadPhoto => 'Upload Photo';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get gallery => 'Gallery';
+
+  @override
+  String get uploadedPhotos => 'Uploaded Photos';
+
+  @override
+  String get todaysOverallStatus => 'Today\'s Overall Activity Status';
+
+  @override
+  String get challengesFaced => 'Challenges / Obstacles Faced';
+
+  @override
+  String get bestPractices => 'Best Practices / Highlights';
+
+  @override
+  String get supportNeeded => 'Support Needed from Directorate / District';
+
+  @override
+  String get totalAwarenessDrives => 'Total Awareness Drives';
+
+  @override
+  String get totalCitizensReached => 'Total Citizens Reached';
+
+  @override
+  String get ulbSelfAssessment => 'ULB Self Assessment';
+
+  @override
+  String get selectAssessment => 'Select Assessment';
+
+  @override
+  String get certificationStatement =>
+      'I hereby certify that the daily reporting information and statistics provided above are true and accurate to the best of my knowledge.';
+
+  @override
+  String get iCertifyConfirm => 'I confirm the above certification statement';
+
+  @override
+  String get submitReport => 'Submit Report';
+
+  @override
+  String get dailyReportSubmittedSuccess =>
+      'Daily report submitted successfully';
+
+  @override
+  String get pleaseCompleteRequiredStepFields =>
+      'Please complete all required fields in this step';
+
+  @override
+  String get pleaseCertifyBeforeSubmit =>
+      'Please accept the certification checkbox before submitting';
 }

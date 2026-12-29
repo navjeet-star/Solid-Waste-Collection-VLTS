@@ -1253,7 +1253,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterMobileNumber.
   ///
   /// In en, this message translates to:
-  /// **'Enter mobile number'**
+  /// **'Enter 10-digit mobile number'**
   String get enterMobileNumber;
 
   /// No description provided for @enterYourMobileNumber.
@@ -1675,6 +1675,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please fill all required fields'**
   String get pleaseFillRequiredFields;
+
+  /// No description provided for @dailyReporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Reporting'**
+  String get dailyReporting;
+
+  /// No description provided for @stepBasicInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Info'**
+  String get stepBasicInfo;
+
+  /// No description provided for @stepActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get stepActivities;
+
+  /// No description provided for @stepStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get stepStatistics;
+
+  /// No description provided for @stepWardLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ward & Photo'**
+  String get stepWardLocation;
+
+  /// No description provided for @stepSummaryChallenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get stepSummaryChallenges;
+
+  /// No description provided for @stepPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance'**
+  String get stepPerformance;
+
+  /// No description provided for @stepCertification.
+  ///
+  /// In en, this message translates to:
+  /// **'Review & Submit'**
+  String get stepCertification;
+
+  /// No description provided for @selectYourUlb.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Your ULB'**
+  String get selectYourUlb;
+
+  /// No description provided for @district.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get district;
+
+  /// No description provided for @selectDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Select District'**
+  String get selectDistrict;
+
+  /// No description provided for @officeNameDesignation.
+  ///
+  /// In en, this message translates to:
+  /// **'Office Name / Designation'**
+  String get officeNameDesignation;
+
+  /// No description provided for @enterOfficeDesignation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter office name or designation'**
+  String get enterOfficeDesignation;
+
+  /// No description provided for @saveAndNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Next'**
+  String get saveAndNext;
+
+  /// No description provided for @previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previous;
+
+  /// No description provided for @enterDailyActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Daily Activities'**
+  String get enterDailyActivities;
+
+  /// No description provided for @enterActivitiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe today\'s daily activities...'**
+  String get enterActivitiesHint;
+
+  /// No description provided for @dailyActivityStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Activity Statistics'**
+  String get dailyActivityStatistics;
+
+  /// No description provided for @electedRepresentative.
+  ///
+  /// In en, this message translates to:
+  /// **'Elected Representative'**
+  String get electedRepresentative;
+
+  /// No description provided for @awarenessDrives.
+  ///
+  /// In en, this message translates to:
+  /// **'Awareness Drives'**
+  String get awarenessDrives;
+
+  /// No description provided for @citizensReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Citizens Reached'**
+  String get citizensReached;
+
+  /// No description provided for @rwasCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'RWAs Covered'**
+  String get rwasCovered;
+
+  /// No description provided for @householdsAudited.
+  ///
+  /// In en, this message translates to:
+  /// **'Households Audited'**
+  String get householdsAudited;
+
+  /// No description provided for @fundCompliments.
+  ///
+  /// In en, this message translates to:
+  /// **'Fund Compliments'**
+  String get fundCompliments;
+
+  /// No description provided for @bwgNotices.
+  ///
+  /// In en, this message translates to:
+  /// **'BWG Notices'**
+  String get bwgNotices;
+
+  /// No description provided for @plasticCollectedKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Plastic Collected (Kg)'**
+  String get plasticCollectedKg;
+
+  /// No description provided for @treesPlanted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trees Planted'**
+  String get treesPlanted;
+
+  /// No description provided for @schoolsCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Schools Covered'**
+  String get schoolsCovered;
+
+  /// No description provided for @studentsPledged.
+  ///
+  /// In en, this message translates to:
+  /// **'Students Pledged'**
+  String get studentsPledged;
+
+  /// No description provided for @householdsBilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Households Billed'**
+  String get householdsBilled;
+
+  /// No description provided for @compostDistributed.
+  ///
+  /// In en, this message translates to:
+  /// **'Compost Distributed'**
+  String get compostDistributed;
+
+  /// No description provided for @workersTrainedPpe.
+  ///
+  /// In en, this message translates to:
+  /// **'Workers Trained / PPE'**
+  String get workersTrainedPpe;
+
+  /// No description provided for @selectYourWard.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Your Ward'**
+  String get selectYourWard;
+
+  /// No description provided for @locationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Name'**
+  String get locationName;
+
+  /// No description provided for @enterLocationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter location name'**
+  String get enterLocationName;
+
+  /// No description provided for @uploadPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Photo'**
+  String get uploadPhoto;
+
+  /// No description provided for @camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// No description provided for @gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get gallery;
+
+  /// No description provided for @uploadedPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded Photos'**
+  String get uploadedPhotos;
+
+  /// No description provided for @todaysOverallStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Overall Activity Status'**
+  String get todaysOverallStatus;
+
+  /// No description provided for @challengesFaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges / Obstacles Faced'**
+  String get challengesFaced;
+
+  /// No description provided for @bestPractices.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Practices / Highlights'**
+  String get bestPractices;
+
+  /// No description provided for @supportNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Needed from Directorate / District'**
+  String get supportNeeded;
+
+  /// No description provided for @totalAwarenessDrives.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Awareness Drives'**
+  String get totalAwarenessDrives;
+
+  /// No description provided for @totalCitizensReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Citizens Reached'**
+  String get totalCitizensReached;
+
+  /// No description provided for @ulbSelfAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'ULB Self Assessment'**
+  String get ulbSelfAssessment;
+
+  /// No description provided for @selectAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Assessment'**
+  String get selectAssessment;
+
+  /// No description provided for @certificationStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'I hereby certify that the daily reporting information and statistics provided above are true and accurate to the best of my knowledge.'**
+  String get certificationStatement;
+
+  /// No description provided for @iCertifyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm the above certification statement'**
+  String get iCertifyConfirm;
+
+  /// No description provided for @submitReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Report'**
+  String get submitReport;
+
+  /// No description provided for @dailyReportSubmittedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily report submitted successfully'**
+  String get dailyReportSubmittedSuccess;
+
+  /// No description provided for @pleaseCompleteRequiredStepFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete all required fields in this step'**
+  String get pleaseCompleteRequiredStepFields;
+
+  /// No description provided for @pleaseCertifyBeforeSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the certification checkbox before submitting'**
+  String get pleaseCertifyBeforeSubmit;
 }
 
 class _AppLocalizationsDelegate

@@ -592,7 +592,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get citizen => 'नागरिक';
 
   @override
-  String get enterMobileNumber => 'मोबाइल नंबर दर्ज करें';
+  String get enterMobileNumber => '10 अंकों का मोबाइल नंबर दर्ज करें';
 
   @override
   String get enterYourMobileNumber => '10 अंकों का मोबाइल नंबर दर्ज करें';
@@ -813,4 +813,169 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pleaseFillRequiredFields => 'कृपया सभी आवश्यक फ़ील्ड भरें';
+
+  @override
+  String get dailyReporting => 'दैनिक रिपोर्टिंग';
+
+  @override
+  String get stepBasicInfo => 'मूल जानकारी';
+
+  @override
+  String get stepActivities => 'गतिविधियाँ';
+
+  @override
+  String get stepStatistics => 'आंकड़े';
+
+  @override
+  String get stepWardLocation => 'वार्ड और फोटो';
+
+  @override
+  String get stepSummaryChallenges => 'सारांश';
+
+  @override
+  String get stepPerformance => 'प्रदर्शन';
+
+  @override
+  String get stepCertification => 'समीक्षा और सबमिट';
+
+  @override
+  String get selectYourUlb => 'अपना यूएलबी चुनें';
+
+  @override
+  String get district => 'जिला';
+
+  @override
+  String get selectDistrict => 'जिला चुनें';
+
+  @override
+  String get officeNameDesignation => 'कार्यालय का नाम / पदनाम';
+
+  @override
+  String get enterOfficeDesignation => 'कार्यालय का नाम या पदनाम दर्ज करें';
+
+  @override
+  String get saveAndNext => 'सहेजें और आगे बढ़ें';
+
+  @override
+  String get previous => 'पिछला';
+
+  @override
+  String get enterDailyActivities => 'दैनिक गतिविधियाँ दर्ज करें';
+
+  @override
+  String get enterActivitiesHint =>
+      'आज की दैनिक गतिविधियों का विवरण दर्ज करें...';
+
+  @override
+  String get dailyActivityStatistics => 'दैनिक गतिविधि आंकड़े';
+
+  @override
+  String get electedRepresentative => 'निर्वाचित प्रतिनिधि';
+
+  @override
+  String get awarenessDrives => 'जागरूकता अभियान';
+
+  @override
+  String get citizensReached => 'नागरिकों तक पहुंच';
+
+  @override
+  String get rwasCovered => 'कवर किए गए आरडब्ल्यूए';
+
+  @override
+  String get householdsAudited => 'ऑडिट किए गए घर';
+
+  @override
+  String get fundCompliments => 'फंड प्रशंसा';
+
+  @override
+  String get bwgNotices => 'बीडब्ल्यूजी नोटिस';
+
+  @override
+  String get plasticCollectedKg => 'एकत्रित प्लास्टिक (किग्रा)';
+
+  @override
+  String get treesPlanted => 'लगाए गए पेड़';
+
+  @override
+  String get schoolsCovered => 'कवर किए गए स्कूल';
+
+  @override
+  String get studentsPledged => 'शपथ लेने वाले छात्र';
+
+  @override
+  String get householdsBilled => 'बिल किए गए घर';
+
+  @override
+  String get compostDistributed => 'वितरित खाद';
+
+  @override
+  String get workersTrainedPpe => 'प्रशिक्षित कर्मी / पीपीई';
+
+  @override
+  String get selectYourWard => 'अपना वार्ड चुनें';
+
+  @override
+  String get locationName => 'स्थान का नाम';
+
+  @override
+  String get enterLocationName => 'स्थान का नाम दर्ज करें';
+
+  @override
+  String get uploadPhoto => 'फोटो अपलोड करें';
+
+  @override
+  String get camera => 'कैमरा';
+
+  @override
+  String get gallery => 'गैलरी';
+
+  @override
+  String get uploadedPhotos => 'अपलोड की गई तस्वीरें';
+
+  @override
+  String get todaysOverallStatus => 'आज की समग्र गतिविधि स्थिति';
+
+  @override
+  String get challengesFaced => 'चुनौतियाँ / बाधाएँ';
+
+  @override
+  String get bestPractices => 'सर्वोत्तम प्रथाएँ / मुख्य बातें';
+
+  @override
+  String get supportNeeded => 'निदेशालय / जिले से आवश्यक सहायता';
+
+  @override
+  String get totalAwarenessDrives => 'कुल जागरूकता अभियान';
+
+  @override
+  String get totalCitizensReached => 'कुल नागरिकों तक पहुंच';
+
+  @override
+  String get ulbSelfAssessment => 'यूएलबी स्व-मूल्यांकन';
+
+  @override
+  String get selectAssessment => 'मूल्यांकन चुनें';
+
+  @override
+  String get certificationStatement =>
+      'मैं प्रमाणित करता/करती हूँ कि ऊपर दी गई दैनिक रिपोर्टिंग जानकारी और आंकड़े मेरी जानकारी के अनुसार सत्य और सटीक हैं।';
+
+  @override
+  String get iCertifyConfirm =>
+      'मैं उपरोक्त प्रमाणन कथन की पुष्टि करता/करती हूँ';
+
+  @override
+  String get submitReport => 'रिपोर्ट सबमिट करें';
+
+  @override
+  String get dailyReportSubmittedSuccess =>
+      'दैनिक रिपोर्ट सफलतापूर्वक सबमिट की गई';
+
+  @override
+  String get pleaseCompleteRequiredStepFields =>
+      'कृपया इस चरण के सभी आवश्यक फ़ील्ड भरें';
+
+  @override
+  String get pleaseCertifyBeforeSubmit =>
+      'सबमिट करने से पहले कृपया प्रमाणन चेकबॉक्स चुनें';
 }

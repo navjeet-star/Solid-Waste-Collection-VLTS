@@ -7,6 +7,7 @@ class CommonText extends StatelessWidget {
   final FontWeight? fontWeight;
   final Color? iconColor;
   final Color? fontColor;
+  final bool isRequired;
 
   const CommonText({
     super.key,
@@ -16,6 +17,7 @@ class CommonText extends StatelessWidget {
     this.fontWeight,
     this.iconColor,
     this.fontColor,
+    this.isRequired = false,
   });
 
   @override
@@ -32,13 +34,28 @@ class CommonText extends StatelessWidget {
           ),
           const SizedBox(width: 6),
         ],
-        Text(
-          text,
-          style: TextStyle(
-            fontSize: fontSize ?? 13,
-            fontWeight: fontWeight ?? FontWeight.w700,
-            color: fontColor ?? colorScheme.onSurface,
-            letterSpacing: 0.2,
+        Flexible(
+          child: Text.rich(
+            TextSpan(
+              text: text,
+              style: TextStyle(
+                fontSize: fontSize ?? 13,
+                fontWeight: fontWeight ?? FontWeight.w700,
+                color: fontColor ?? colorScheme.onSurface,
+                letterSpacing: 0.2,
+              ),
+              children: [
+                if (isRequired)
+                  TextSpan(
+                    text: ' *',
+                    style: TextStyle(
+                      fontSize: fontSize ?? 13,
+                      fontWeight: FontWeight.w700,
+                      color: colorScheme.error,
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ],

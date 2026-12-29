@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:vlts_swc/features/home/modules/attendance/attendance_screen.dart';
 import 'package:vlts_swc/features/compaints/view/complaints_tab.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/attendance_report_screen.dart';
+import 'package:vlts_swc/features/home/modules/supervisorReports/DailyReporting/daily_reporting_screen.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/SummaryReport/summary_report_screen.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/VehicleLoadEntry/vehicle_load_entry_report.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/markAttendance/mark_attendance_screen.dart';
@@ -99,6 +100,11 @@ class AppPages {
     GetPage(
       name: Routes.vehicleLoadReport,
       page: () => const VehicleLoadEntryReport(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: Routes.dailyReporting,
+      page: () => const DailyReportingScreen(),
       transition: Transition.rightToLeft,
     ),
   ];

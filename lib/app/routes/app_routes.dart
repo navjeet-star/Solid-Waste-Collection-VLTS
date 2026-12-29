@@ -15,6 +15,7 @@ abstract class Routes {
   static const attendanceReport = '/attendance-report';
   static const summaryReport = '/summary-report';
   static const vehicleLoadReport = '/vehicle_load_report';
+  static const dailyReporting = '/daily-reporting';
   static const signUp = '/signUp';
   static const citizenOtp = '/citizen-otp';
 }
