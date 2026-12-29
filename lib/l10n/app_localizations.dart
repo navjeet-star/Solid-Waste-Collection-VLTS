@@ -1561,6 +1561,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Summary Report'**
   String get summaryReport;
+
+  /// No description provided for @vehicleLoadEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle Load Entry'**
+  String get vehicleLoadEntry;
+
+  /// No description provided for @vehicleNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle No'**
+  String get vehicleNo;
+
+  /// No description provided for @selectVehicleNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Vehicle No'**
+  String get selectVehicleNo;
+
+  /// No description provided for @ulb.
+  ///
+  /// In en, this message translates to:
+  /// **'ULB'**
+  String get ulb;
+
+  /// No description provided for @ward.
+  ///
+  /// In en, this message translates to:
+  /// **'Ward'**
+  String get ward;
+
+  /// No description provided for @selectWards.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Wards'**
+  String get selectWards;
+
+  /// No description provided for @inOut.
+  ///
+  /// In en, this message translates to:
+  /// **'In / Out'**
+  String get inOut;
+
+  /// No description provided for @selectInOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Select In / Out'**
+  String get selectInOut;
+
+  /// No description provided for @inOption.
+  ///
+  /// In en, this message translates to:
+  /// **'In'**
+  String get inOption;
+
+  /// No description provided for @outOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get outOption;
+
+  /// No description provided for @place.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get place;
+
+  /// No description provided for @selectPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Place'**
+  String get selectPlace;
+
+  /// No description provided for @grossWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross Weight'**
+  String get grossWeight;
+
+  /// No description provided for @emptyWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty Weight'**
+  String get emptyWeight;
+
+  /// No description provided for @netWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Weight'**
+  String get netWeight;
+
+  /// No description provided for @emptyWeightExceedsGrossError.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty Weight cannot exceed Gross Weight'**
+  String get emptyWeightExceedsGrossError;
+
+  /// No description provided for @weighmentSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle weighment details submitted'**
+  String get weighmentSubmitted;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @pleaseFillRequiredFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill all required fields'**
+  String get pleaseFillRequiredFields;
 }
 
 class _AppLocalizationsDelegate

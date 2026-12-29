@@ -755,4 +755,62 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get summaryReport => 'सारांश रिपोर्ट';
+
+  @override
+  String get vehicleLoadEntry => 'वाहन लोड प्रविष्टि';
+
+  @override
+  String get vehicleNo => 'वाहन संख्या';
+
+  @override
+  String get selectVehicleNo => 'वाहन संख्या चुनें';
+
+  @override
+  String get ulb => 'यूएलबी';
+
+  @override
+  String get ward => 'वार्ड';
+
+  @override
+  String get selectWards => 'वार्ड चुनें';
+
+  @override
+  String get inOut => 'इन / आउट';
+
+  @override
+  String get selectInOut => 'इन / आउट चुनें';
+
+  @override
+  String get inOption => 'इन';
+
+  @override
+  String get outOption => 'आउट';
+
+  @override
+  String get place => 'स्थान';
+
+  @override
+  String get selectPlace => 'स्थान चुनें';
+
+  @override
+  String get grossWeight => 'कुल वजन';
+
+  @override
+  String get emptyWeight => 'खाली वजन';
+
+  @override
+  String get netWeight => 'शुद्ध वजन';
+
+  @override
+  String get emptyWeightExceedsGrossError =>
+      'खाली वजन कुल वजन से अधिक नहीं हो सकता';
+
+  @override
+  String get weighmentSubmitted => 'वाहन तौल विवरण सबमिट किया गया';
+
+  @override
+  String get done => 'पूर्ण';
+
+  @override
+  String get pleaseFillRequiredFields => 'कृपया सभी आवश्यक फ़ील्ड भरें';
 }

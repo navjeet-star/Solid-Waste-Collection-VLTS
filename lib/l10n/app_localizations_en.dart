@@ -757,4 +757,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get summaryReport => 'Summary Report';
+
+  @override
+  String get vehicleLoadEntry => 'Vehicle Load Entry';
+
+  @override
+  String get vehicleNo => 'Vehicle No';
+
+  @override
+  String get selectVehicleNo => 'Select Vehicle No';
+
+  @override
+  String get ulb => 'ULB';
+
+  @override
+  String get ward => 'Ward';
+
+  @override
+  String get selectWards => 'Select Wards';
+
+  @override
+  String get inOut => 'In / Out';
+
+  @override
+  String get selectInOut => 'Select In / Out';
+
+  @override
+  String get inOption => 'In';
+
+  @override
+  String get outOption => 'Out';
+
+  @override
+  String get place => 'Place';
+
+  @override
+  String get selectPlace => 'Select Place';
+
+  @override
+  String get grossWeight => 'Gross Weight';
+
+  @override
+  String get emptyWeight => 'Empty Weight';
+
+  @override
+  String get netWeight => 'Net Weight';
+
+  @override
+  String get emptyWeightExceedsGrossError =>
+      'Empty Weight cannot exceed Gross Weight';
+
+  @override
+  String get weighmentSubmitted => 'Vehicle weighment details submitted';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get pleaseFillRequiredFields => 'Please fill all required fields';
 }
