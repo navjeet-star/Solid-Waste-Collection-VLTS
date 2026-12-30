@@ -34,10 +34,16 @@ class AttendanceViewModel extends BaseViewModel {
   final RxString attendanceWindow = ''.obs;
 
   final RxList<EmployeDetails> wardEmployees = <EmployeDetails>[].obs;
-
   final RxList<EmployeDetails> parkingEmployees = <EmployeDetails>[].obs;
 
 
+  void updateActiveEmployeeStatus(String employeeId, String newStatus) {
+    final targetList =
+        activeTabIndex.value == 0 ? wardEmployees : parkingEmployees;
+    final index = targetList.indexWhere((e) => e.employeeId == employeeId);
+    if (index == -1) return;
+    targetList[index] = targetList[index].copyWith(attendanceStatus: newStatus);
+  }
 
   /// Fetches supervisor ward list from `GetSupervisorWardList` API.
   /// Falls back to [Items.defaultWards] on error or missing login.

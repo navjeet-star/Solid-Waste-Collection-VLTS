@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
-import 'package:vlts_swc/features/home/items/employee_attendance_item.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/markAttendance/mark_attendance_screen.dart';
 import 'package:vlts_swc/features/home/viewModels/attendance_view_model.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
@@ -36,9 +35,8 @@ void main() {
 
     final vm = Get.find<AttendanceViewModel>();
     expect(
-      vm.employees.every(
-        (e) =>
-            EmployeeAttendanceItem.normalizeStatus(e.attendanceStatus) == '',
+      vm.wardEmployees.every(
+        (e) => (e.attendanceStatus ?? '').trim().isEmpty,
       ),
       isTrue,
     );
@@ -72,7 +70,7 @@ void main() {
     await tester.tap(find.text('Present').last);
     await tester.pumpAndSettle();
     expect(
-      vm.employees.firstWhere((e) => e.employeeId == 'E04').attendanceStatus,
+      vm.wardEmployees.firstWhere((e) => e.employeeId == 'E04').attendanceStatus,
       'P',
     );
 
@@ -113,14 +111,7 @@ void main() {
     expect(find.text('Ramesh Chandra'), findsNothing);
   });
 
-  test('EmployeeAttendanceItem.normalizeStatus maps P/A/L/empty correctly',
-      () {
-    expect(EmployeeAttendanceItem.normalizeStatus('P'), 'P');
-    expect(EmployeeAttendanceItem.normalizeStatus('A'), 'A');
-    expect(EmployeeAttendanceItem.normalizeStatus('L'), 'L');
-    expect(EmployeeAttendanceItem.normalizeStatus(''), '');
-    expect(EmployeeAttendanceItem.normalizeStatus(null), '');
-
+  test('MarkAttendanceModel.fromJson parses employee attendance data', () {
     final model = MarkAttendanceModel.fromJson({
       'code': 'S',
       'status': 200,

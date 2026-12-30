@@ -92,7 +92,11 @@ class MarkAttendanceTabContent extends StatelessWidget {
             final employee = list[index];
             return EmployeeAttendanceItem(
               employee: employee,
-              onStatusChanged: (_) {},
+              isWardTab: viewModel.activeTabIndex.value == 0,
+              onStatusChanged: (status) => viewModel.updateActiveEmployeeStatus(
+                employee.employeeId ?? '',
+                status,
+              ),
             );
           },
         );

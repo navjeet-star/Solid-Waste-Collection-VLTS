@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:vlts_swc/common_utils/common_constants.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
-import 'package:vlts_swc/features/home/items/employee_attendance_item.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/attendance_report_tab_content.dart';
 import 'package:vlts_swc/models/EmployeDetails.dart';
 import 'package:vlts_swc/models/Items.dart';
@@ -179,8 +178,7 @@ class AttendanceReportViewModel extends BaseViewModel {
   int _countByStatus(String status) => filteredRecords
       .where(
         (record) =>
-            EmployeeAttendanceItem.normalizeStatus(record.attendanceStatus) ==
-            status,
+            (record.attendanceStatus ?? '').trim().toUpperCase() == status,
       )
       .length;
 

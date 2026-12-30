@@ -3,7 +3,6 @@ import 'package:vlts_swc/common_utils/common_constants.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
-import 'package:vlts_swc/features/home/items/employee_attendance_item.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/data_tile.dart';
 import 'package:vlts_swc/models/EmployeDetails.dart';
 
@@ -30,7 +29,7 @@ class AttendanceReportItem extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final strings = context.l10n;
     final normalizedStatus =
-        EmployeeAttendanceItem.normalizeStatus(record.attendanceStatus);
+        (record.attendanceStatus ?? '').trim().toUpperCase();
 
     final statusColor = switch (normalizedStatus) {
       CommonConstants.attendancePresent => colorScheme.green,
