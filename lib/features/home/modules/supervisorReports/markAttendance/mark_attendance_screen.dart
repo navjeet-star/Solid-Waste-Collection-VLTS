@@ -6,140 +6,12 @@ import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
 import 'package:vlts_swc/common_utils/common_dialog.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/app_locale.dart';
-import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/markAttendance/mark_attendance_tab_content.dart';
-import 'package:vlts_swc/models/EmployeeAttendanceRecord.dart';
-import 'package:vlts_swc/models/WardOption.dart';
+import 'package:vlts_swc/features/home/viewModels/attendance_view_model.dart';
+import 'package:vlts_swc/models/EmployeDetails.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_button.dart';
 import 'package:vlts_swc/widgets/common_tab_bar.dart';
-
-export 'package:vlts_swc/models/EmployeeAttendanceRecord.dart';
-export 'package:vlts_swc/models/WardOption.dart';
-
-/// MVVM ViewModel managing ward selection, search query, and employee
-/// attendance statuses for [MarkAttendanceScreen].
-class MarkAttendanceViewModel extends BaseViewModel {
-  final RxList<WardOption> wards = WardOption.defaultWards.toList().obs;
-  final RxList<EmployeeAttendanceRecord> employees =
-      EmployeeAttendanceRecord.defaultWardEmployees.toList().obs;
-  final RxList<WardOption> parkings = WardOption.defaultParkings.toList().obs;
-  final RxList<EmployeeAttendanceRecord> parkingEmployees =
-      EmployeeAttendanceRecord.defaultParkingEmployees.toList().obs;
-
-  final RxInt activeTabIndex = 0.obs;
-  final RxString selectedWardId = ''.obs;
-  final RxString searchQuery = ''.obs;
-  final RxString selectedParkingId = ''.obs;
-  final RxString parkingSearchQuery = ''.obs;
-  final RxBool isDraftSaved = false.obs;
-
-  void setActiveTab(int index) {
-    activeTabIndex.value = index;
-  }
-
-  String get currentSelectedFilterId =>
-      activeTabIndex.value == 0 ? selectedWardId.value : selectedParkingId.value;
-
-  List<WardOption> get currentDropdownOptions =>
-      activeTabIndex.value == 0 ? wards : parkings;
-
-  void selectWardOrParking(String? id) {
-    if (activeTabIndex.value == 0) {
-      selectWard(id);
-    } else {
-      selectParking(id);
-    }
-  }
-
-  void updateActiveSearchQuery(String query) {
-    if (activeTabIndex.value == 0) {
-      updateSearchQuery(query);
-    } else {
-      updateParkingSearchQuery(query);
-    }
-  }
-
-  List<EmployeeAttendanceRecord> get currentFilteredEmployees =>
-      activeTabIndex.value == 0 ? filteredEmployees : filteredParkingEmployees;
-
-  void updateActiveEmployeeStatus(String employeeId, String newStatus) {
-    if (activeTabIndex.value == 0) {
-      updateEmployeeStatus(employeeId, newStatus);
-    } else {
-      updateParkingEmployeeStatus(employeeId, newStatus);
-    }
-  }
-
-  List<EmployeeAttendanceRecord> _filterList(
-    List<EmployeeAttendanceRecord> source,
-    String selectedId,
-    String rawQuery,
-  ) {
-    final query = rawQuery.trim().toLowerCase();
-    return source.where((employee) {
-      final matchesFilter = selectedId.isEmpty || employee.wardId == selectedId;
-      if (!matchesFilter) return false;
-      if (query.isEmpty) return true;
-      return employee.name.toLowerCase().contains(query) ||
-          employee.phone.toLowerCase().contains(query);
-    }).toList();
-  }
-
-  List<EmployeeAttendanceRecord> get filteredEmployees =>
-      _filterList(employees, selectedWardId.value, searchQuery.value);
-
-  List<EmployeeAttendanceRecord> get filteredParkingEmployees => _filterList(
-        parkingEmployees,
-        selectedParkingId.value,
-        parkingSearchQuery.value,
-      );
-
-  int countByStatus(String status) =>
-      filteredEmployees.where((e) => e.status == status).length;
-
-  void selectWard(String? wardId) {
-    selectedWardId.value = wardId ?? '';
-  }
-
-  void updateSearchQuery(String query) {
-    searchQuery.value = query;
-  }
-
-  void _updateStatusInList(
-    RxList<EmployeeAttendanceRecord> targetList,
-    String employeeId,
-    String newStatus,
-  ) {
-    final index = targetList.indexWhere((e) => e.id == employeeId);
-    if (index == -1) return;
-    targetList[index] = targetList[index].copyWith(status: newStatus);
-  }
-
-  void updateEmployeeStatus(String employeeId, String newStatus) =>
-      _updateStatusInList(employees, employeeId, newStatus);
-
-  void resetFilters() {
-    selectedWardId.value = '';
-    searchQuery.value = '';
-  }
-
-  void selectParking(String? parkingId) {
-    selectedParkingId.value = parkingId ?? '';
-  }
-
-  void updateParkingSearchQuery(String query) {
-    parkingSearchQuery.value = query;
-  }
-
-  void updateParkingEmployeeStatus(String employeeId, String newStatus) =>
-      _updateStatusInList(parkingEmployees, employeeId, newStatus);
-
-  void resetParkingFilters() {
-    selectedParkingId.value = '';
-    parkingSearchQuery.value = '';
-  }
-}
 
 class MarkAttendanceScreen extends StatefulWidget {
   const MarkAttendanceScreen({super.key});
@@ -150,11 +22,9 @@ class MarkAttendanceScreen extends StatefulWidget {
 
 class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
     with SingleTickerProviderStateMixin {
-  late final MarkAttendanceViewModel _viewModel;
+  late final AttendanceViewModel _viewModel;
   late final TabController _tabController;
   final TextEditingController _searchController = TextEditingController();
-  final TextEditingController _parkingSearchController =
-      TextEditingController();
   late final ValueNotifier<DateTime> _currentTime;
   Timer? _clockTimer;
 
@@ -162,30 +32,87 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
-    _viewModel = Get.isRegistered<MarkAttendanceViewModel>()
-        ? Get.find<MarkAttendanceViewModel>()
-        : Get.put(MarkAttendanceViewModel());
+
+    _viewModel = Get.isRegistered<AttendanceViewModel>()
+        ? Get.find<AttendanceViewModel>()
+        : Get.put(AttendanceViewModel());
+
     _currentTime = ValueNotifier<DateTime>(DateTime.now());
     _clockTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       _currentTime.value = DateTime.now();
     });
-    _tabController.addListener(_onTabChanged);
+
+    _tabController.addListener(() {
+      if (!_tabController.indexIsChanging) {
+        _setActiveTab(_tabController.index);
+      }
+
+    });
+
+    _setActiveTab(0, force: true);
   }
 
-  void _onTabChanged() {
-    if (!_tabController.indexIsChanging) {
-      _viewModel.setActiveTab(_tabController.index);
+  //for the first time
+  void _setActiveTab(int index, {bool force = false}) {
+    if (!force && _viewModel.activeTabIndex.value == index) return;
+    _viewModel.activeTabIndex.value = index;
+    _viewModel.selectedWardId.value = '';
+    _viewModel.selectedParkingId.value = '';
+    _searchController.clear();
+    _viewModel.searchQuery.value = '';
+    _loadDropdownOptions(index);
+    selectWardOrParking('');
+  }
+
+  Future<void> _loadDropdownOptions(int tabIndex) async {
+    if (tabIndex == 0) {
+      await _viewModel.fetchWardList();
+    } else {
+      await _viewModel.fetchParkingList();
     }
+  }
+
+  //when ward and parking selected
+  void selectWardOrParking(String? id) {
+    if (_viewModel.activeTabIndex.value == 0) {
+      _viewModel.selectedWardId.value = id ?? '';
+      _viewModel.fetchAttendanceEmployeeList(
+        wardId: _viewModel.selectedWardId.value,
+      );
+    } else {
+      _viewModel.selectedParkingId.value = id ?? '';
+      _viewModel.fetchAttendanceEmployeeList(
+        parkingId: _viewModel.selectedParkingId.value,
+      );
+    }
+  }
+
+
+  //when srach is done
+  void updateActiveSearchQuery(String query) {
+    _viewModel.searchQuery.value = query;
+  }
+
+  List<EmployeDetails> get currentFilteredEmployees {
+    final source = _viewModel.activeTabIndex.value == 0
+        ? _viewModel.wardEmployees
+        : _viewModel.parkingEmployees;
+    final query = _viewModel.searchQuery.value.trim().toLowerCase();
+    if (query.isEmpty) return source.toList();
+    return source
+        .where(
+          (employee) =>
+              (employee.employeeName ?? '').toLowerCase().contains(query) ||
+              (employee.mobileNumber ?? '').toLowerCase().contains(query),
+        ).toList();
   }
 
   @override
   void dispose() {
     _clockTimer?.cancel();
     _currentTime.dispose();
-    _tabController.removeListener(_onTabChanged);
     _tabController.dispose();
     _searchController.dispose();
-    _parkingSearchController.dispose();
     super.dispose();
   }
 
@@ -205,91 +132,96 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-                  // =========================================================
-                  // Today Date & Time + Attendance Marking Window
-                  // =========================================================
-                  Container(
-                    margin: const EdgeInsets.fromLTRB(16, 10, 16, 4),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colorScheme.primary.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: colorScheme.primary.withValues(alpha: 0.2),
+            // =========================================================
+            // Today Date & Time + Attendance Marking Window
+            // =========================================================
+            Container(
+              margin: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 10,
+              ),
+              decoration: BoxDecoration(
+                color: colorScheme.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: colorScheme.primary.withValues(alpha: 0.2),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.calendar_today_rounded,
+                        size: 15,
+                        color: colorScheme.primary,
                       ),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.calendar_today_rounded,
-                              size: 15,
-                              color: colorScheme.primary,
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: ValueListenableBuilder<DateTime>(
+                          valueListenable: _currentTime,
+                          builder: (context, now, _) => Text(
+                            '${strings.todayDateTime}: ${DateTimeUtils.formatDateTimeWithSeconds(now)}',
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: colorScheme.onSurface,
                             ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: ValueListenableBuilder<DateTime>(
-                                valueListenable: _currentTime,
-                                builder: (context, now, _) => Text(
-                                  '${strings.todayDateTime}: ${DateTimeUtils.formatDateTimeWithSeconds(now)}',
-                                  style: TextStyle(
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: colorScheme.onSurface,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                        const SizedBox(height: 6),
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.access_time_rounded,
-                              size: 15,
-                              color: colorScheme.primary,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                strings.attendanceMarkingWindow,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: colorScheme.primary,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // =========================================================
-                  // Top Tabs: Wards & Parking
-                  // =========================================================
-                  CommonTabBar(
-                    controller: _tabController,
-                    margin: const EdgeInsets.fromLTRB(16, 6, 16, 4),
-                    onTap: _viewModel.setActiveTab,
-                    items: [
-                      CommonTabItem(
-                        label: strings.wards,
-                        icon: Icons.location_city_rounded,
-                      ),
-                      CommonTabItem(
-                        label: strings.parking,
-                        icon: Icons.local_parking_rounded,
                       ),
                     ],
                   ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.access_time_rounded,
+                        size: 15,
+                        color: colorScheme.primary,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Obx(() {
+                          final window = _viewModel.attendanceWindow.value;
+                          return Text(
+                            window.isEmpty
+                                ? strings.attendanceMarkingWindow
+                                : window,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: colorScheme.primary,
+                            ),
+                          );
+                        }),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            // =========================================================
+            // Top Tabs: Wards & Parking
+            // =========================================================
+            CommonTabBar(
+              controller: _tabController,
+              margin: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+              onTap: _setActiveTab,
+              items: [
+                CommonTabItem(
+                  label: strings.wards,
+                  icon: Icons.location_city_rounded,
+                ),
+                CommonTabItem(
+                  label: strings.parking,
+                  icon: Icons.local_parking_rounded,
+                ),
+              ],
+            ),
             Expanded(
               child: TabBarView(
                 controller: _tabController,
@@ -298,12 +230,18 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
                   MarkAttendanceTabContent(
                     viewModel: _viewModel,
                     searchController: _searchController,
+                    onFilterChanged: selectWardOrParking,
+                    onSearchChanged: updateActiveSearchQuery,
+                    filteredEmployeesBuilder: () => currentFilteredEmployees,
                   ),
 
                   // Tab 2: Parking
                   MarkAttendanceTabContent(
                     viewModel: _viewModel,
-                    searchController: _parkingSearchController,
+                    searchController: _searchController,
+                    onFilterChanged: selectWardOrParking,
+                    onSearchChanged: updateActiveSearchQuery,
+                    filteredEmployeesBuilder: () => currentFilteredEmployees,
                   ),
                 ],
               ),
@@ -349,4 +287,3 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
     );
   }
 }
-

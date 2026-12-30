@@ -36,6 +36,12 @@ class CommonConstants {
   static const String typeVehicleLoadEntry = "12";
   static const String all = 'all';
 
+  /// Attendance Status Codes
+  static const String attendancePresent = 'P';
+  static const String attendanceAbsent = 'A';
+  static const String attendanceLeave = 'L';
+  static const String attendanceNotMarked = '';
+
 }
 
 /// Top-level constant for direct access

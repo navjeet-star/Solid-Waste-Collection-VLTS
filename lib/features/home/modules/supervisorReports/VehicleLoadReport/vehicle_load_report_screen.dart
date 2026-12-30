@@ -7,7 +7,7 @@ import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/items/vehicle_load_report_item.dart';
 import 'package:vlts_swc/models/VehicleLoadReportModel.dart';
-import 'package:vlts_swc/models/WardOption.dart';
+import 'package:vlts_swc/models/Items.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_bottom_sheet_with_checkbox.dart';
 import 'package:vlts_swc/widgets/common_button.dart';
@@ -28,8 +28,8 @@ class VehicleLoadReportViewModel extends BaseViewModel {
     'UK01TB2091',
   ];
 
-  final List<WardOption> wards = WardOption.defaultWards
-      .where((ward) => ward.id.isNotEmpty)
+  final List<Items> wards = Items.defaultWards
+      .where((ward) => (ward.id ?? '').toString().isNotEmpty)
       .toList();
 
   final List<String> loadTypes = const <String>[
@@ -47,7 +47,7 @@ class VehicleLoadReportViewModel extends BaseViewModel {
 
   final RxnString selectedVehicleNo = RxnString();
   final RxString ulbName = 'Nagar Nigam Almora'.obs;
-  final RxList<WardOption> selectedWards = <WardOption>[].obs;
+  final RxList<Items> selectedWards = <Items>[].obs;
   final RxnString selectedLoadType = RxnString();
   final RxnString selectedPlace = RxnString();
   final Rx<DateTime> fromDate = DateTime.now().obs;
@@ -64,7 +64,7 @@ class VehicleLoadReportViewModel extends BaseViewModel {
 
   void selectVehicle(String? value) => selectedVehicleNo.value = value;
 
-  void removeWard(WardOption ward) {
+  void removeWard(Items ward) {
     selectedWards.removeWhere((item) => item.id == ward.id);
   }
 
@@ -118,7 +118,8 @@ class VehicleLoadReportViewModel extends BaseViewModel {
     setLoading();
     await Future<void>.delayed(const Duration(milliseconds: 200));
 
-    final selectedWardNames = selectedWards.map((w) => w.name).toSet();
+    final selectedWardNames =
+        selectedWards.map((w) => w.name ?? '').where((n) => n.isNotEmpty).toSet();
     final filtered = VehicleLoadReportModel.sampleRecords.where((record) {
       if (selectedVehicleNo.value != null &&
           record.vehicleNo != selectedVehicleNo.value) {
@@ -171,11 +172,11 @@ class _VehicleLoadReportScreenState extends State<VehicleLoadReportScreen> {
   }
 
   Future<void> _openWardPicker() {
-    return CommonBottomSheetWithCheckbox.show<WardOption>(
+    return CommonBottomSheetWithCheckbox.show<Items>(
       context,
       title: context.l10n.selectWards,
       items: _viewModel.wards,
-      itemLabel: (ward) => ward.name,
+      itemLabel: (ward) => ward.name ?? '',
       selectedItems: _viewModel.selectedWards,
     );
   }
@@ -357,7 +358,7 @@ class _VehicleLoadReportScreenState extends State<VehicleLoadReportScreen> {
                                   .map(
                                     (ward) => InputChip(
                                       label: Text(
-                                        ward.name,
+                                        ward.name ?? '',
                                         style: TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w600,

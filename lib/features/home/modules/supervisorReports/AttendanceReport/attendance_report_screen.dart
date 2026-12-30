@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
+import 'package:vlts_swc/common_utils/common_constants.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
+import 'package:vlts_swc/features/home/items/employee_attendance_item.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/attendance_report_tab_content.dart';
-import 'package:vlts_swc/models/EmployeeAttendanceRecord.dart';
-import 'package:vlts_swc/models/WardOption.dart';
+import 'package:vlts_swc/models/EmployeDetails.dart';
+import 'package:vlts_swc/models/Items.dart';
+import 'package:vlts_swc/models/MarkAttendanceModel.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_tab_bar.dart';
 
@@ -17,140 +19,95 @@ class AttendanceReportViewModel extends BaseViewModel {
   final RxString selectedParkingId = ''.obs;
   final Rx<DateTime> startDate = DateTime.now().obs;
 
-  final RxList<WardOption> wards = WardOption.defaultWards.toList().obs;
-  final RxList<WardOption> parkings = WardOption.defaultParkings.toList().obs;
+  final Rxn<MarkAttendanceModel> markAttendanceModel =
+      Rxn<MarkAttendanceModel>();
 
-  final RxList<EmployeeAttendanceRecord> _wardRecords =
-      <EmployeeAttendanceRecord>[
-    const EmployeeAttendanceRecord(
-      id: 'E01',
-      name: 'Rajesh Kumar',
-      phone: '9876543210',
+  final RxList<Items> wards = Items.defaultWards.toList().obs;
+  final RxList<Items> parkings = Items.defaultParkings.toList().obs;
+
+  final RxList<EmployeDetails> _wardRecords = <EmployeDetails>[
+    EmployeDetails(
+      employeeId: 'E01',
+      employeeName: 'Rajesh Kumar',
+      fatherName: 'Mahesh Kumar',
+      mobileNumber: '9876543210',
       wardId: '1',
-      wardName: 'Ward 01 - Mallital',
-      status: EmployeeAttendanceRecord.statusPresent,
-      coName: 'Mahesh Kumar',
-      supervisorName: 'Suresh Bisht',
-      attendanceTime: '06:42 AM',
+      attendanceStatus: 'P',
     ),
-    const EmployeeAttendanceRecord(
-      id: 'E02',
-      name: 'Sunita Devi',
-      phone: '9876543211',
+    EmployeDetails(
+      employeeId: 'E02',
+      employeeName: 'Sunita Devi',
+      fatherName: 'Harish Chandra',
+      mobileNumber: '9876543211',
       wardId: '1',
-      wardName: 'Ward 01 - Mallital',
-      status: EmployeeAttendanceRecord.statusPresent,
-      coName: 'Ramesh Lal',
-      supervisorName: 'Suresh Bisht',
-      attendanceTime: '06:55 AM',
+      attendanceStatus: 'A',
     ),
-    const EmployeeAttendanceRecord(
-      id: 'E03',
-      name: 'Amit Verma',
-      phone: '9876543212',
+    EmployeDetails(
+      employeeId: 'E03',
+      employeeName: 'Amit Verma',
+      fatherName: 'Ramesh Verma',
+      mobileNumber: '9876543212',
       wardId: '2',
-      wardName: 'Ward 02 - Tallital',
-      status: EmployeeAttendanceRecord.statusAbsent,
-      coName: 'Vijay Verma',
-      supervisorName: 'Rakesh Joshi',
-      attendanceTime: '--',
+      attendanceStatus: 'L',
     ),
-    const EmployeeAttendanceRecord(
-      id: 'E04',
-      name: 'Priya Rawat',
-      phone: '9876543213',
+    EmployeDetails(
+      employeeId: 'E04',
+      employeeName: 'Priya Rawat',
+      fatherName: 'Mohan Rawat',
+      mobileNumber: '9876543213',
       wardId: '2',
-      wardName: 'Ward 02 - Tallital',
-      status: EmployeeAttendanceRecord.statusLeave,
-      coName: 'Harish Rawat',
-      supervisorName: 'Rakesh Joshi',
-      attendanceTime: '--',
+      attendanceStatus: '',
     ),
-    const EmployeeAttendanceRecord(
-      id: 'E05',
-      name: 'Manoj Bisht',
-      phone: '9876543214',
+    EmployeDetails(
+      employeeId: 'E05',
+      employeeName: 'Manoj Bisht',
+      fatherName: 'Govind Bisht',
+      mobileNumber: '9876543214',
       wardId: '3',
-      wardName: 'Ward 03 - Rajpur',
-      status: EmployeeAttendanceRecord.statusPresent,
-      coName: 'Dinesh Bisht',
-      supervisorName: 'Anil Pant',
-      attendanceTime: '07:10 AM',
-    ),
-    const EmployeeAttendanceRecord(
-      id: 'E06',
-      name: 'Kavita Negi',
-      phone: '9876543215',
-      wardId: '4',
-      wardName: 'Ward 04 - Jakhan',
-      status: EmployeeAttendanceRecord.statusNotMarked,
-      coName: 'Mohan Negi',
-      supervisorName: 'Anil Pant',
-      attendanceTime: '--',
+      attendanceStatus: 'P',
     ),
   ].obs;
 
-  final RxList<EmployeeAttendanceRecord> _parkingRecords =
-      <EmployeeAttendanceRecord>[
-    const EmployeeAttendanceRecord(
-      id: 'P01',
-      name: 'Ramesh Chandra',
-      phone: '9876501234',
+  final RxList<EmployeDetails> _parkingRecords = <EmployeDetails>[
+    EmployeDetails(
+      employeeId: 'P01',
+      employeeName: 'Ramesh Chandra',
+      fatherName: 'Kishan Lal',
+      mobileNumber: '9876501234',
       wardId: 'P1',
-      wardName: 'Parking 01 - Haldwani',
-      status: EmployeeAttendanceRecord.statusPresent,
-      coName: 'Kishan Chandra',
-      supervisorName: 'Naveen Bora',
-      attendanceTime: '06:30 AM',
+      parkingId: 'P1',
+      attendanceStatus: 'P',
     ),
-    const EmployeeAttendanceRecord(
-      id: 'P02',
-      name: 'Deepak Joshi',
-      phone: '9876501235',
-      wardId: 'P1',
-      wardName: 'Parking 01 - Haldwani',
-      status: EmployeeAttendanceRecord.statusAbsent,
-      coName: 'Govind Joshi',
-      supervisorName: 'Naveen Bora',
-      attendanceTime: '--',
-    ),
-    const EmployeeAttendanceRecord(
-      id: 'P03',
-      name: 'Meena Pant',
-      phone: '9876501236',
+    EmployeDetails(
+      employeeId: 'P02',
+      employeeName: 'Deepak Joshi',
+      fatherName: 'Navin Joshi',
+      mobileNumber: '9876501235',
       wardId: 'P2',
-      wardName: 'Parking 02 - Kathgodam',
-      status: EmployeeAttendanceRecord.statusPresent,
-      coName: 'Bhuwan Pant',
-      supervisorName: 'Kamal Arya',
-      attendanceTime: '07:05 AM',
+      parkingId: 'P2',
+      attendanceStatus: 'A',
     ),
-    const EmployeeAttendanceRecord(
-      id: 'P04',
-      name: 'Suresh Arya',
-      phone: '9876501237',
+    EmployeDetails(
+      employeeId: 'P03',
+      employeeName: 'Meena Pant',
+      fatherName: 'Dinesh Pant',
+      mobileNumber: '9876501236',
       wardId: 'P3',
-      wardName: 'Parking 03 - Nainital',
-      status: EmployeeAttendanceRecord.statusLeave,
-      coName: 'Prem Arya',
-      supervisorName: 'Kamal Arya',
-      attendanceTime: '--',
+      parkingId: 'P3',
+      attendanceStatus: 'L',
     ),
-    const EmployeeAttendanceRecord(
-      id: 'P05',
-      name: 'Geeta Tiwari',
-      phone: '9876501238',
+    EmployeDetails(
+      employeeId: 'P04',
+      employeeName: 'Suresh Arya',
+      fatherName: 'Prem Arya',
+      mobileNumber: '9876501237',
       wardId: 'P4',
-      wardName: 'Parking 04 - Almora',
-      status: EmployeeAttendanceRecord.statusNotMarked,
-      coName: 'Hema Tiwari',
-      supervisorName: 'Kamal Arya',
-      attendanceTime: '--',
+      parkingId: 'P4',
+      attendanceStatus: '',
     ),
   ].obs;
 
-  final RxList<EmployeeAttendanceRecord> reportRecords =
-      <EmployeeAttendanceRecord>[].obs;
+  final RxList<EmployeDetails> reportRecords = <EmployeDetails>[].obs;
 
   @override
   void onInit() {
@@ -184,60 +141,67 @@ class AttendanceReportViewModel extends BaseViewModel {
   String get currentSelectedFilterId =>
       activeTabIndex.value == 0 ? selectedWardId.value : selectedParkingId.value;
 
-  List<WardOption> get currentDropdownOptions =>
+  List<Items> get currentDropdownOptions =>
       activeTabIndex.value == 0 ? wards : parkings;
 
-  List<EmployeeAttendanceRecord> get filteredRecords {
+  List<EmployeDetails> get filteredRecords {
     final query = searchQuery.value.trim().toLowerCase();
     final selectedId = currentSelectedFilterId;
     return reportRecords.where((record) {
-      final matchesFilter =
-          selectedId.isEmpty || record.wardId == selectedId;
+      final filterId = activeTabIndex.value == 0
+          ? (record.wardId ?? '')
+          : (record.parkingId?.isNotEmpty == true
+              ? record.parkingId!
+              : (record.wardId ?? ''));
+      final matchesFilter = selectedId.isEmpty || filterId == selectedId;
       if (!matchesFilter) return false;
       if (query.isEmpty) return true;
-      return record.name.toLowerCase().contains(query) ||
-          record.phone.toLowerCase().contains(query) ||
-          record.id.toLowerCase().contains(query);
+      return (record.employeeName ?? '').toLowerCase().contains(query) ||
+          (record.mobileNumber ?? '').toLowerCase().contains(query) ||
+          (record.employeeId ?? '').toLowerCase().contains(query);
     }).toList();
+  }
+
+  String resolveWardOrParkingName(EmployeDetails record) {
+    final targetId = activeTabIndex.value == 0
+        ? (record.wardId ?? '')
+        : (record.parkingId?.isNotEmpty == true
+            ? record.parkingId!
+            : (record.wardId ?? ''));
+    for (final item in currentDropdownOptions) {
+      if (item.id == targetId) return item.name ?? targetId;
+    }
+    return targetId;
   }
 
   int get totalCount => filteredRecords.length;
 
-  int _countByStatus(String status) =>
-      filteredRecords.where((record) => record.status == status).length;
+  int _countByStatus(String status) => filteredRecords
+      .where(
+        (record) =>
+            EmployeeAttendanceItem.normalizeStatus(record.attendanceStatus) ==
+            status,
+      )
+      .length;
 
-  int get presentCount =>
-      _countByStatus(EmployeeAttendanceRecord.statusPresent);
+  int get presentCount => _countByStatus(CommonConstants.attendancePresent);
 
-  int get absentCount =>
-      _countByStatus(EmployeeAttendanceRecord.statusAbsent);
+  int get absentCount => _countByStatus(CommonConstants.attendanceAbsent);
 
-  int get leaveCount =>
-      _countByStatus(EmployeeAttendanceRecord.statusLeave);
+  int get leaveCount => _countByStatus(CommonConstants.attendanceLeave);
 
   int get notMarkedCount =>
-      _countByStatus(EmployeeAttendanceRecord.statusNotMarked);
+      _countByStatus(CommonConstants.attendanceNotMarked);
 
   void _applyLocalData() {
     final source =
         activeTabIndex.value == 0 ? _wardRecords : _parkingRecords;
-    final dateText = DateTimeUtils.formatDisplayDate(startDate.value);
-    reportRecords.assignAll(
-      source.map(
-        (record) => EmployeeAttendanceRecord(
-          id: record.id,
-          name: record.name,
-          phone: record.phone,
-          wardId: record.wardId,
-          wardName: record.wardName,
-          status: record.status,
-          coName: record.coName,
-          supervisorName: record.supervisorName,
-          attendanceDate: dateText,
-          attendanceTime: record.attendanceTime,
-        ),
-      ),
+    markAttendanceModel.value = MarkAttendanceModel(
+      code: 'S',
+      status: 200,
+      data: source.toList(),
     );
+    reportRecords.assignAll(markAttendanceModel.value?.data ?? <EmployeDetails>[]);
   }
 
   Future<void> fetchResults() async {

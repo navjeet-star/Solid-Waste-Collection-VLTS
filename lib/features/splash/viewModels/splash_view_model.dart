@@ -38,8 +38,8 @@ class SplashViewModel extends GetxController {
 
       // User is not logged in.
       else {
-       // destination = Routes.login;
-       destination = Routes.vehicleLoadSummaryReport;
+        destination = Routes.login;
+      // destination = Routes.vehicleLoadSummaryReport;
        // destination = Routes.dailyReporting;
        // destination = Routes.vehicleLoadReport;
        // destination = Routes.summaryReport;

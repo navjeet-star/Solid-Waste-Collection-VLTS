@@ -24,6 +24,22 @@ class Items {
         _count = count,
         _icon = icon;
 
+  static final List<Items> defaultWards = <Items>[
+    Items(id: '', name: ''),
+    Items(id: '1', name: 'Ward 01 - Mallital'),
+    Items(id: '2', name: 'Ward 02 - Tallital'),
+    Items(id: '3', name: 'Ward 03 - Rajpur'),
+    Items(id: '4', name: 'Ward 04 - Jakhan'),
+  ];
+
+  static final List<Items> defaultParkings = <Items>[
+    Items(id: '', name: ''),
+    Items(id: 'P1', name: 'Parking 01 - Haldwani'),
+    Items(id: 'P2', name: 'Parking 02 - Kathgodam'),
+    Items(id: 'P3', name: 'Parking 03 - Nainital'),
+    Items(id: 'P4', name: 'Parking 04 - Almora'),
+  ];
+
   Items.fromJson(dynamic json) {
     if (json is! Map) return;
 

@@ -1,32 +1,48 @@
 import 'package:flutter/material.dart';
+import 'package:vlts_swc/common_utils/common_constants.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
+import 'package:vlts_swc/features/home/items/employee_attendance_item.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/data_tile.dart';
-import 'package:vlts_swc/models/EmployeeAttendanceRecord.dart';
+import 'package:vlts_swc/models/EmployeDetails.dart';
+
 
 class AttendanceReportItem extends StatelessWidget {
-  final EmployeeAttendanceRecord record;
+  final EmployeDetails record;
+  final String? wardLabel;
+  final String? supervisorName;
+  final String? attendanceDate;
+  final String? attendanceTime;
 
-  const AttendanceReportItem({super.key, required this.record});
+  const AttendanceReportItem({
+    super.key,
+    required this.record,
+    this.wardLabel,
+    this.supervisorName,
+    this.attendanceDate,
+    this.attendanceTime,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final strings = context.l10n;
+    final normalizedStatus =
+        EmployeeAttendanceItem.normalizeStatus(record.attendanceStatus);
 
-    final statusColor = switch (record.status) {
-      EmployeeAttendanceRecord.statusPresent => colorScheme.green,
-      EmployeeAttendanceRecord.statusAbsent => colorScheme.red,
-      EmployeeAttendanceRecord.statusLeave =>colorScheme.yellow,
+    final statusColor = switch (normalizedStatus) {
+      CommonConstants.attendancePresent => colorScheme.green,
+      CommonConstants.attendanceAbsent => colorScheme.red,
+      CommonConstants.attendanceLeave => colorScheme.yellow,
       _ => colorScheme.onSurfaceVariant,
     };
 
-    final statusLabel = switch (record.status) {
-      EmployeeAttendanceRecord.statusPresent => strings.present,
-      EmployeeAttendanceRecord.statusAbsent => strings.absent,
-      EmployeeAttendanceRecord.statusLeave => strings.leave,
+    final statusLabel = switch (normalizedStatus) {
+      CommonConstants.attendancePresent => strings.present,
+      CommonConstants.attendanceAbsent => strings.absent,
+      CommonConstants.attendanceLeave => strings.leave,
       _ => strings.notMarked,
     };
 
@@ -65,7 +81,7 @@ class AttendanceReportItem extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          record.name.safeText,
+                          record.employeeName.safeText,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -90,7 +106,7 @@ class AttendanceReportItem extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          record.id.safeText,
+                          record.employeeId.safeText,
                           style: const TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w700,
@@ -133,14 +149,14 @@ class AttendanceReportItem extends StatelessWidget {
                       Expanded(
                         child: DataTile(
                           icon: Icons.phone_rounded,
-                          value: record.phone.safeText,
+                          value: record.mobileNumber.safeText,
                         ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: DataTile(
                           icon: Icons.location_on_rounded,
-                          value: record.wardName.safeText,
+                          value: (wardLabel ?? record.wardId).safeText,
                         ),
                       ),
                     ],
@@ -151,14 +167,14 @@ class AttendanceReportItem extends StatelessWidget {
                       Expanded(
                         child: DataTile(
                           icon: Icons.person_rounded,
-                          value: record.coName.safeText,
+                          value: record.fatherName.safeText,
                         ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: DataTile(
                           icon: Icons.supervisor_account_rounded,
-                          value: record.supervisorName.safeText,
+                          value: supervisorName.safeText,
                         ),
                       ),
                     ],
@@ -169,14 +185,14 @@ class AttendanceReportItem extends StatelessWidget {
                       Expanded(
                         child: DataTile(
                           icon: Icons.calendar_today_rounded,
-                          value: record.attendanceDate.safeText,
+                          value: attendanceDate.safeText,
                         ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: DataTile(
                           icon: Icons.access_time_rounded,
-                          value: record.attendanceTime.safeText,
+                          value: attendanceTime.safeText,
                         ),
                       ),
                     ],

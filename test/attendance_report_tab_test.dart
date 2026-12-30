@@ -48,9 +48,8 @@ void main() {
     expect(find.text('E01'), findsOneWidget);
     expect(find.text('9876543210'), findsOneWidget);
     expect(find.text('Mahesh Kumar'), findsOneWidget);
-    expect(find.text('Suresh Bisht'), findsWidgets);
     expect(find.text('Ward 01 - Mallital'), findsWidgets);
-    expect(find.text('06:42 AM'), findsOneWidget);
+    expect(find.text('-'), findsWidgets);
 
     // Filtering updates summary counts
     await tester.enterText(find.byType(CommonSearchBar), 'Priya');

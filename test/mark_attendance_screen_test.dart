@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:vlts_swc/features/home/items/employee_attendance_item.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/markAttendance/mark_attendance_screen.dart';
+import 'package:vlts_swc/features/home/viewModels/attendance_view_model.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
+import 'package:vlts_swc/models/MarkAttendanceModel.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
 import 'package:vlts_swc/widgets/common_search_bar.dart';
 
@@ -31,10 +34,12 @@ void main() {
     await tester.pumpWidget(_wrapApp(const MarkAttendanceScreen()));
     await tester.pumpAndSettle();
 
-    final vm = Get.find<MarkAttendanceViewModel>();
+    final vm = Get.find<AttendanceViewModel>();
     expect(
-      vm.employees
-          .every((e) => e.status == EmployeeAttendanceRecord.statusNotMarked),
+      vm.employees.every(
+        (e) =>
+            EmployeeAttendanceItem.normalizeStatus(e.attendanceStatus) == '',
+      ),
       isTrue,
     );
     expect(find.text('Rajesh Kumar'), findsOneWidget);
@@ -67,8 +72,8 @@ void main() {
     await tester.tap(find.text('Present').last);
     await tester.pumpAndSettle();
     expect(
-      vm.employees.firstWhere((e) => e.id == 'E04').status,
-      EmployeeAttendanceRecord.statusPresent,
+      vm.employees.firstWhere((e) => e.employeeId == 'E04').attendanceStatus,
+      'P',
     );
 
     // Search non-existent employee -> CommonEmptyView
@@ -106,5 +111,37 @@ void main() {
 
     expect(find.text('Meena Pant'), findsOneWidget);
     expect(find.text('Ramesh Chandra'), findsNothing);
+  });
+
+  test('EmployeeAttendanceItem.normalizeStatus maps P/A/L/empty correctly',
+      () {
+    expect(EmployeeAttendanceItem.normalizeStatus('P'), 'P');
+    expect(EmployeeAttendanceItem.normalizeStatus('A'), 'A');
+    expect(EmployeeAttendanceItem.normalizeStatus('L'), 'L');
+    expect(EmployeeAttendanceItem.normalizeStatus(''), '');
+    expect(EmployeeAttendanceItem.normalizeStatus(null), '');
+
+    final model = MarkAttendanceModel.fromJson({
+      'code': 'S',
+      'status': 200,
+      'message': 'Employee list fetched successfully',
+      'attendance_times': [
+        {'start_time': '00:00:00', 'end_time': '17:00:00'}
+      ],
+      'data': [
+        {
+          'employee_id': '2147',
+          'employee_name': 'munni',
+          'father_name': 'bindar',
+          'mobile_number': '9536763752',
+          'attendance_status': 'P',
+          'ward_id': '7',
+        }
+      ],
+    });
+    expect(model.data?.length, 1);
+    expect(model.data?.first.employeeId, '2147');
+    expect(model.data?.first.employeeName, 'munni');
+    expect(model.data?.first.attendanceStatus, 'P');
   });
 }

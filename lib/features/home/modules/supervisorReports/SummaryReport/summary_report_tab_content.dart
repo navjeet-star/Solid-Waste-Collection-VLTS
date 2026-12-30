@@ -10,7 +10,7 @@ import 'package:vlts_swc/widgets/common_date_picker.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
 import 'package:vlts_swc/widgets/common_search_bar.dart';
 import 'package:vlts_swc/widgets/common_shimmer.dart';
-import 'package:vlts_swc/widgets/dropdown/common_ward_list_dropdown.dart';
+import 'package:vlts_swc/widgets/dropdown/common_ward_parking_list_dropdown.dart';
 
 /// Reusable tab body for [AttendanceReportScreen] containing search,
 /// ward/parking filter, date range pickers, Fetch Results button, and report list.
@@ -65,9 +65,9 @@ class SummaryReportTabContent extends StatelessWidget {
                 const SizedBox(height: 10),
                 Obx(() {
                   final isWards = viewModel.activeTabIndex.value == 0;
-                  return CommonWardListDropdown(
+                  return CommonWardParkingListDropdown(
                     value: viewModel.currentSelectedFilterId,
-                    wards: viewModel.currentDropdownOptions,
+                    list: viewModel.currentDropdownOptions,
                     hintText: isWards ? strings.selectWard : strings.selectParking,
                     allOptionLabel: isWards ? strings.allWards : strings.allParkings,
                     prefixIcon: isWards ? Icons.location_city_rounded : Icons.local_parking_rounded,

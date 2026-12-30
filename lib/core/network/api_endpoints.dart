@@ -33,12 +33,14 @@ class ApiEndpoints {
   static const String getUlbWiseProgressSummary = "${authApi}GetULBWiseProgressSummary";
   static const String getAllUlbProgressList = "${authApi}GetAllULBProgressList";
 
+  static const String getWardList = "${authApi}GetSupervisorWardList";
+  static const String getParkingList = "${authApi}GetSupervisorParkingList";
+  static const String getAttendanceEmployeeList = "${authApi}GetAttendanceEmployeeList";
 
   // -------------------------------------------------------------
   // 2. Office Module Endpoints
   // -------------------------------------------------------------
   static const String getOfficeDetails = "${officeApi}GetOfficeDetails";
-  static const String getWardList = "${officeApi}GetWardList";
 
   // -------------------------------------------------------------
   // 3. Master Module Endpoints

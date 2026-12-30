@@ -5,7 +5,7 @@ import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/SummaryReport/summary_report_tab_content.dart';
 import 'package:vlts_swc/models/SummaryReportModel.dart';
-import 'package:vlts_swc/models/WardOption.dart';
+import 'package:vlts_swc/models/Items.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_tab_bar.dart';
 
@@ -18,8 +18,8 @@ class SummaryReportViewModel extends BaseViewModel {
   final Rx<DateTime> startDate = DateTime.now().obs;
   final Rx<DateTime> endDate = DateTime.now().obs;
 
-  final RxList<WardOption> wards = WardOption.defaultWards.toList().obs;
-  final RxList<WardOption> parkings = WardOption.defaultParkings.toList().obs;
+  final RxList<Items> wards = Items.defaultWards.toList().obs;
+  final RxList<Items> parkings = Items.defaultParkings.toList().obs;
 
   final RxList<SummaryReportModel> _wardRecords =
       SummaryReportModel.defaultWardSummaryRecords.toList().obs;
@@ -64,7 +64,7 @@ class SummaryReportViewModel extends BaseViewModel {
   String get currentSelectedFilterId =>
       activeTabIndex.value == 0 ? selectedWardId.value : selectedParkingId.value;
 
-  List<WardOption> get currentDropdownOptions =>
+  List<Items> get currentDropdownOptions =>
       activeTabIndex.value == 0 ? wards : parkings;
 
   List<SummaryReportModel> get filteredRecords {

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/l10n/app_localizations.dart';
-import 'package:vlts_swc/models/WardOption.dart';
+import 'package:vlts_swc/models/Items.dart';
 
 /// Static field configuration for Step 3: Daily Activity Statistics.
 class DailyActivityStatConfig {
@@ -56,9 +56,9 @@ class DailyReportingViewModel extends BaseViewModel {
     'Udham Singh Nagar',
   ];
 
-  final List<String> wardOptions = WardOption.defaultWards
-      .where((ward) => ward.id.isNotEmpty)
-      .map((ward) => ward.name)
+  final List<String> wardOptions = Items.defaultWards
+      .where((ward) => (ward.id ?? '').toString().isNotEmpty)
+      .map((ward) => ward.name ?? '')
       .toList();
 
   final List<String> assessmentOptions = const <String>[

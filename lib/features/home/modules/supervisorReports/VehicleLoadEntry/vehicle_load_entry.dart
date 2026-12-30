@@ -5,7 +5,7 @@ import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
-import 'package:vlts_swc/models/WardOption.dart';
+import 'package:vlts_swc/models/Items.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_bottom_sheet_with_checkbox.dart';
 import 'package:vlts_swc/widgets/common_button.dart';
@@ -23,8 +23,8 @@ class VehicleLoadEntryViewModel extends BaseViewModel {
     'UK01TB2091',
   ];
 
-  final List<WardOption> wards = WardOption.defaultWards
-      .where((ward) => ward.id.isNotEmpty)
+  final List<Items> wards = Items.defaultWards
+      .where((ward) => (ward.id ?? '').toString().isNotEmpty)
       .toList();
 
   final List<String> places = const <String>[
@@ -36,7 +36,7 @@ class VehicleLoadEntryViewModel extends BaseViewModel {
 
   final RxnString selectedVehicleNo = RxnString();
   final RxString ulbName = 'Nagar Nigam Almora'.obs;
-  final RxList<WardOption> selectedWards = <WardOption>[].obs;
+  final RxList<Items> selectedWards = <Items>[].obs;
   final RxnString selectedInOut = RxnString();
   final RxnString selectedPlace = RxnString();
   final RxnString emptyWeightError = RxnString();
@@ -46,10 +46,10 @@ class VehicleLoadEntryViewModel extends BaseViewModel {
     selectedVehicleNo.value = value;
   }
 
-  bool isWardSelected(WardOption ward) =>
+  bool isWardSelected(Items ward) =>
       selectedWards.any((item) => item.id == ward.id);
 
-  void toggleWard(WardOption ward) {
+  void toggleWard(Items ward) {
     if (isWardSelected(ward)) {
       selectedWards.removeWhere((item) => item.id == ward.id);
     } else {
@@ -57,7 +57,7 @@ class VehicleLoadEntryViewModel extends BaseViewModel {
     }
   }
 
-  void removeWard(WardOption ward) {
+  void removeWard(Items ward) {
     selectedWards.removeWhere((item) => item.id == ward.id);
   }
 
@@ -166,11 +166,11 @@ class _VehicleLoadEntryReportState extends State<VehicleLoadEntry> {
 
   Future<void> _openWardMultiSelectSheet() {
     final strings = context.l10n;
-    return CommonBottomSheetWithCheckbox.show<WardOption>(
+    return CommonBottomSheetWithCheckbox.show<Items>(
       context,
       title: strings.selectWards,
       items: _viewModel.wards,
-      itemLabel: (ward) => ward.name,
+      itemLabel: (ward) => ward.name ?? '',
       selectedItems: _viewModel.selectedWards,
     );
   }
@@ -310,7 +310,7 @@ class _VehicleLoadEntryReportState extends State<VehicleLoadEntry> {
                                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   visualDensity: VisualDensity.compact,
                                   label: Text(
-                                    ward.name,
+                                    ward.name ?? '',
                                     style: TextStyle(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w600,

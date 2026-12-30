@@ -11,7 +11,7 @@ import 'package:vlts_swc/widgets/common_date_picker.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
 import 'package:vlts_swc/widgets/common_search_bar.dart';
 import 'package:vlts_swc/widgets/common_shimmer.dart';
-import 'package:vlts_swc/widgets/dropdown/common_ward_list_dropdown.dart';
+import 'package:vlts_swc/widgets/dropdown/common_ward_parking_list_dropdown.dart';
 
 /// Reusable tab body for [AttendanceReportScreen] containing compact search,
 /// ward/parking filter, Start Date picker, Fetch Results button, summary counts,
@@ -71,9 +71,9 @@ class AttendanceReportTabContent extends StatelessWidget {
                       const SizedBox(height: 8),
                       Obx(() {
                         final isWards = viewModel.activeTabIndex.value == 0;
-                        return CommonWardListDropdown(
+                        return CommonWardParkingListDropdown(
                           value: viewModel.currentSelectedFilterId,
-                          wards: viewModel.currentDropdownOptions,
+                          list: viewModel.currentDropdownOptions,
                           hintText: isWards
                               ? strings.selectWard
                               : strings.selectParking,
@@ -208,8 +208,15 @@ class AttendanceReportTabContent extends StatelessWidget {
           ),
           padding: const EdgeInsets.fromLTRB(14, 2, 14, 16),
           itemCount: records.length,
-          itemBuilder: (context, index) =>
-              AttendanceReportItem(record: records[index]),
+          itemBuilder: (context, index) {
+            final record = records[index];
+            return AttendanceReportItem(
+              record: record,
+              wardLabel: viewModel.resolveWardOrParkingName(record),
+              attendanceDate:
+                  DateTimeUtils.formatDisplayDate(viewModel.startDate.value),
+            );
+          },
         );
       }),
     );
