@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
 import 'package:vlts_swc/common_utils/common_dialog.dart';
-import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/markAttendance/mark_attendance_tab_content.dart';
@@ -19,8 +18,7 @@ class MarkAttendanceScreen extends StatefulWidget {
   State<MarkAttendanceScreen> createState() => _MarkAttendanceScreenState();
 }
 
-class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
-    with SingleTickerProviderStateMixin {
+class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> with SingleTickerProviderStateMixin {
   late final AttendanceViewModel _viewModel;
   late final TabController _tabController;
   final TextEditingController _searchController = TextEditingController();
@@ -41,6 +39,7 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
     });
 
     _setActiveTab(0, force: true);
+    _viewModel.fetchParkingList();
   }
 
   //for the first time
@@ -245,6 +244,17 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
                     );
                   }
 
+                  final hasParking = _viewModel.hasParking;
+                  if (!hasParking) {
+                    return MarkAttendanceTabContent(
+                      viewModel: _viewModel,
+                      searchController: _searchController,
+                      onFilterChanged: selectWardOrParking,
+                      onSearchChanged: updateActiveSearchQuery,
+                      filteredEmployeesBuilder: () => currentFilteredEmployees,
+                    );
+                  }
+
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -276,8 +286,7 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
                               searchController: _searchController,
                               onFilterChanged: selectWardOrParking,
                               onSearchChanged: updateActiveSearchQuery,
-                              filteredEmployeesBuilder: () =>
-                                  currentFilteredEmployees,
+                              filteredEmployeesBuilder: () => currentFilteredEmployees,
                             ),
 
                             // Tab 2: Parking
@@ -286,8 +295,7 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
                               searchController: _searchController,
                               onFilterChanged: selectWardOrParking,
                               onSearchChanged: updateActiveSearchQuery,
-                              filteredEmployeesBuilder: () =>
-                                  currentFilteredEmployees,
+                              filteredEmployeesBuilder: () => currentFilteredEmployees,
                             ),
                           ],
                         ),
@@ -303,7 +311,8 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
       bottomNavigationBar: Obx(
         () {
           if (_viewModel.windowState.value !=
-              AttendanceWindowStatus.withinWindow) {
+                  AttendanceWindowStatus.withinWindow ||
+              _viewModel.isCurrentListFinal) {
             return const SizedBox.shrink();
           }
           return SafeArea(
@@ -329,12 +338,17 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
                 text: strings.submit,
                 icon: Icons.check_rounded,
                 height: 48,
-                onPressed: _viewModel.isLoading.value
+                onPressed: _viewModel.isLoading.value ||
+                        _viewModel.isSubmitting.value
                     ? null
                     : () => CommonDialog.showAttendanceSubmitDialog(
                           context,
-                          onSaveDraft: () => showToast("save draft"),
-                          onFinalSubmit: () => showToast("final submitted"),
+                          onSaveDraft: () => _viewModel.saveAttendance(
+                            isDraft: true,
+                          ),
+                          onFinalSubmit: () => _viewModel.saveAttendance(
+                            isDraft: false,
+                          ),
                         ),
               ),
             ),

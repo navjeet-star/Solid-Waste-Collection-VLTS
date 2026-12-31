@@ -2047,6 +2047,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Attendance time has been reached'**
   String get attendanceTimeReached;
+
+  /// No description provided for @remark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remark'**
+  String get remark;
+
+  /// No description provided for @enterRemark.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter remark'**
+  String get enterRemark;
+
+  /// No description provided for @pleaseEnterRemark.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a remark'**
+  String get pleaseEnterRemark;
 }
 
 class _AppLocalizationsDelegate

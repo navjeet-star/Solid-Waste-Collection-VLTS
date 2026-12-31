@@ -1006,4 +1006,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get attendanceTimeReached => 'उपस्थिति का समय समाप्त हो गया है';
+
+  @override
+  String get remark => 'टिप्पणी';
+
+  @override
+  String get enterRemark => 'टिप्पणी दर्ज करें';
+
+  @override
+  String get pleaseEnterRemark => 'कृपया टिप्पणी दर्ज करें';
 }

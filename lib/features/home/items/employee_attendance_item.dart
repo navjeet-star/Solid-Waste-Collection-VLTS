@@ -41,7 +41,9 @@ class EmployeeAttendanceItem extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final currentStatus = (employee.attendanceStatus ?? '').trim().toUpperCase();
     final activeColor = _statusColor(colorScheme, currentStatus);
-    final isMarked = currentStatus.isNotEmpty;
+    final isNotMarked = currentStatus.isEmpty ||
+        currentStatus == CommonConstants.attendanceNotMarked;
+    final isMarked = !isNotMarked;
     final effectiveWardLabel = isWardTab
         ? (employee.wardId?.trim().isNotEmpty ?? false)
             ? '${strings.ward} ${employee.wardId}'
@@ -220,7 +222,7 @@ class EmployeeAttendanceItem extends StatelessWidget {
                                     label: strings.notMarked,
                                     icon: Icons.radio_button_unchecked_rounded,
                                     color: colorScheme.onSurfaceVariant,
-                                    isSelected: currentStatus.isEmpty,
+                                    isSelected: isNotMarked,
                                     onTap: () => onStatusChanged(CommonConstants.attendanceNotMarked,),
                                   ),
                                 ),

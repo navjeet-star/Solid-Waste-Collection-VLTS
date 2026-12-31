@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:vlts_swc/app/routes/app_pages.dart';
 import 'package:vlts_swc/common_utils/common_dialog.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/app_locale.dart';
@@ -301,19 +299,7 @@ class _SideMenuState extends State<SideMenu> {
                     fontSize: 15,
                   ),
                 ),
-                onTap: () {
-                  CommonDialog.showLogoutDialog(
-                    context,
-                    title: strings.logout,
-                    message: strings.logoutConfirmationMessage,
-                    confirmText: strings.logout,
-                    cancelText: strings.cancel,
-                    onConfirm: () async {
-                      await SharedPrefsService.logout();
-                      Get.offAllNamed(Routes.login);
-                    },
-                  );
-                },
+                onTap: () => CommonDialog.showLogoutDialog(context),
               ),
             ),
           ],

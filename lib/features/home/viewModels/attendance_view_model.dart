@@ -7,6 +7,7 @@ import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/core/storage/shared_prefs_service.dart';
+import 'package:vlts_swc/models/attendance_submission_item_req.dart';
 
 import '../../../models/EmployeDetails.dart';
 import '../../../models/Items.dart';
@@ -38,6 +39,14 @@ class AttendanceViewModel extends BaseViewModel {
 
   final RxList<EmployeDetails> wardEmployees = <EmployeDetails>[].obs;
   final RxList<EmployeDetails> parkingEmployees = <EmployeDetails>[].obs;
+  final RxBool isSubmitting = false.obs;
+
+  bool get isCurrentListFinal =>
+      (activeTabIndex.value == 0 ? wardEmployees : parkingEmployees)
+          .any((e) => e.isFinal == true);
+
+  bool get hasParking =>
+      parkingList.any((e) => (e.id ?? '').toString().trim().isNotEmpty);
 
   final Rx<DateTime> currentTime = DateTime.now().obs;
   final Rx<AttendanceWindowStatus> windowState = AttendanceWindowStatus.withinWindow.obs;
@@ -68,15 +77,6 @@ class AttendanceViewModel extends BaseViewModel {
   void onClose() {
     _clockTimer?.cancel();
     super.onClose();
-  }
-
-
-  void updateActiveEmployeeStatus(String employeeId, String newStatus) {
-    final targetList =
-        activeTabIndex.value == 0 ? wardEmployees : parkingEmployees;
-    final index = targetList.indexWhere((e) => e.employeeId == employeeId);
-    if (index == -1) return;
-    targetList[index] = targetList[index].copyWith(attendanceStatus: newStatus);
   }
 
   /// Fetches supervisor ward list from `GetSupervisorWardList` API.
@@ -151,10 +151,14 @@ class AttendanceViewModel extends BaseViewModel {
         },
         (response) {
           final list = response.data ?? <Items>[];
-          parkingList.assignAll([
-            Items(id: '', name: ''),
-            ...list,
-          ]);
+          if (list.isEmpty) {
+            parkingList.clear();
+          } else {
+            parkingList.assignAll([
+              Items(id: '', name: ''),
+              ...list,
+            ]);
+          }
         },
       );
     } catch (e) {
@@ -238,5 +242,116 @@ class AttendanceViewModel extends BaseViewModel {
       showToast(e.toString());
       _assignFallbackEmployees();
     }
+  }
+
+  void updateActiveEmployeeStatus(String employeeId, String newStatus) {
+    final employees = activeTabIndex.value == 0 ? wardEmployees : parkingEmployees;
+
+    final index = employees.indexWhere(
+          (e) => e.employeeId == employeeId,
+    );
+    if (index == -1) return;
+
+    // Update employee status in the list
+    employees[index] = employees[index].copyWith(
+      attendanceStatus: newStatus,
+    );
+  }
+
+  /// Submits the entire active employee list to `SaveAttendance` API
+  /// with `IsDraft` and `IsFinal` flags set for every employee.
+  Future<void> saveAttendance({
+    required bool isDraft,
+  }) async {
+    final employees = activeTabIndex.value == 0 ? wardEmployees : parkingEmployees;
+    if (employees.isEmpty) {
+      showToast('Please mark attendance for at least one employee');
+      return;
+    }
+
+    final attendance = employees.map((e) {
+      final id = e.employeeId ?? '';
+      return AttendanceSubmissionItemReq(
+        employeeId: int.tryParse(id) ?? id,
+        status: (e.attendanceStatus ?? '').trim().toUpperCase(),
+        isDraft: isDraft,
+        isFinal: !isDraft,
+      );
+    }).toList();
+
+    await _postSaveAttendance(attendance: attendance);
+  }
+
+  /// Submits a single employee's updated status and remark when attendance
+  /// has already been finally submitted (`IsFinal = true`).
+  Future<void> submitFinalEmployeeRemark({
+    required String employeeId,
+    required String newStatus,
+    required String remark,
+    String? previousStatus,
+  }) async {
+    final item = AttendanceSubmissionItemReq(
+      employeeId: int.tryParse(employeeId) ?? employeeId,
+      status: newStatus,
+      remark: remark,
+      isDraft: false,
+      isFinal: true,
+    );
+
+    final saved = await _postSaveAttendance(attendance: [item]);
+    if (!saved && previousStatus != null) {
+      updateActiveEmployeeStatus(employeeId, previousStatus);
+    }
+  }
+
+  Future<bool> _postSaveAttendance({
+    required List<AttendanceSubmissionItemReq> attendance,
+  }) async {
+    if (isSubmitting.value || isLoading.value) return false;
+
+    isSubmitting.value = true;
+    setLoading();
+    var isSuccess = false;
+
+    try {
+      final profile = await SharedPrefsService.getProfile();
+      final requestBody = <String, dynamic>{
+        'LoginID': AESENCRYPTION().aesEncryption(
+          plainText: profile?.loginId ?? '',
+        ),
+        'Date': DateTimeUtils.formatDate(currentTime.value),
+        'Attendance': attendance.map((e) => e.toJson()).toList(),
+      };
+
+      final result = await repository.saveAttendance(
+        requestBody: requestBody,
+      );
+
+      await result.fold(
+        (failure) {
+          setError(failure.message);
+          showToast(failure.message);
+        },
+        (response) async {
+          isSuccess = true;
+          setSuccess();
+          final apiMessage = (response.message ?? '').trim();
+          showToast(apiMessage,);
+
+          await fetchAttendanceEmployeeList(
+            wardId: activeTabIndex.value == 0 ? selectedWardId.value : null,
+            parkingId:
+                activeTabIndex.value == 1 ? selectedParkingId.value : null,
+          );
+        },
+      );
+    } catch (e) {
+      setError(e.toString());
+      showToast(e.toString());
+    } finally {
+      isSubmitting.value = false;
+    }
+
+    return isSuccess;
   }
 }

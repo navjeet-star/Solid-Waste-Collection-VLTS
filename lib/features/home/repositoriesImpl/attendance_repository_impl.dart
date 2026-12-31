@@ -55,4 +55,19 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
           MarkAttendanceModel.fromJson(json as Map<String, dynamic>),
     );
   }
+
+  @override
+  Future<Either<Failure, ApiResponse<dynamic>>> saveAttendance({
+    required Map<String, dynamic> requestBody,
+  }) {
+    return apiClient.post<ApiResponse<dynamic>>(
+      ApiEndpoints.saveAttendance,
+      data: requestBody,
+      fromJson: (json) => ApiResponse<dynamic>.fromJson(
+        json as Map<String, dynamic>,
+        (data) => data,
+        dataKey: 'data',
+      ),
+    );
+  }
 }

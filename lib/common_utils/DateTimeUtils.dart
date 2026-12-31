@@ -29,7 +29,8 @@ class DateTimeUtils {
   }
 
   /// Evaluates [now] against [attendanceTimes] (or `HH:mm[:ss]` [startTime]
-  /// and [endTime] strings, defaulting to `06:00:00` and `14:00:00`).
+  /// and [endTime] strings). Returns [AttendanceWindowStatus.withinWindow]
+  /// when no attendance window is configured yet.
   static AttendanceWindowStatus getAttendanceWindowStatus({
     required DateTime now,
     List<AttendanceTimes>? attendanceTimes,
@@ -39,11 +40,14 @@ class DateTimeUtils {
     final firstTime = (attendanceTimes != null && attendanceTimes.isNotEmpty)
         ? attendanceTimes.first
         : null;
-    final effectiveStart = firstTime?.startTime ?? startTime;
-    final effectiveEnd = firstTime?.endTime ?? endTime;
+    final effectiveStart = (firstTime?.startTime ?? startTime ?? '').trim();
+    final effectiveEnd = (firstTime?.endTime ?? endTime ?? '').trim();
+    if (effectiveStart.isEmpty || effectiveEnd.isEmpty) {
+      return AttendanceWindowStatus.withinWindow;
+    }
 
     DateTime? parseToday(String raw) {
-      final parts = raw.trim().split(':');
+      final parts = raw.split(':');
       if (parts.length < 2) return null;
       final h = int.tryParse(parts[0]);
       final m = int.tryParse(parts[1]);
@@ -52,19 +56,13 @@ class DateTimeUtils {
       return DateTime(now.year, now.month, now.day, h, m, s);
     }
 
-    final start = parseToday(
-      (effectiveStart?.trim().isNotEmpty ?? false)
-          ? effectiveStart!
-          : '06:00:00',
-    );
-    final end = parseToday(
-      (effectiveEnd?.trim().isNotEmpty ?? false) ? effectiveEnd! : '14:00:00',
-    );
+    final start = parseToday(effectiveStart);
+    final end = parseToday(effectiveEnd);
     if (start == null || end == null) {
       return AttendanceWindowStatus.withinWindow;
     }
     if (now.isBefore(start)) return AttendanceWindowStatus.beforeStart;
-    if (now.isAfter(end)) return AttendanceWindowStatus.afterEnd;
+    if (!now.isBefore(end)) return AttendanceWindowStatus.afterEnd;
     return AttendanceWindowStatus.withinWindow;
   }
 }

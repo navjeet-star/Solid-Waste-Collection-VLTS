@@ -72,6 +72,7 @@ class ApiClient {
           try {
             if (options.extra['skipAuth'] != true) {
               final token = await SharedPrefsService.getAccessToken();
+              Log.d("token", token);
 
               if (token != null &&
                   token.isNotEmpty &&

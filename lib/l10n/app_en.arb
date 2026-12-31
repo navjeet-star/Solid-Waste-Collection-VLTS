@@ -342,5 +342,8 @@
   "netWeightQtl": "Net Weight in QTL (A-B)",
   "totalRecords": "Total Reports",
   "attendanceNotYetAvailable": "Attendance marking is not yet available",
-  "attendanceTimeReached": "Attendance time has been reached"
+  "attendanceTimeReached": "Attendance time has been reached",
+  "remark": "Remark",
+  "enterRemark": "Enter remark",
+  "pleaseEnterRemark": "Please enter a remark"
 }

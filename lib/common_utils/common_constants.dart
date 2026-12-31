@@ -40,7 +40,7 @@ class CommonConstants {
   static const String attendancePresent = 'P';
   static const String attendanceAbsent = 'A';
   static const String attendanceLeave = 'L';
-  static const String attendanceNotMarked = '';
+  static const String attendanceNotMarked = 'N';
 
 }
 

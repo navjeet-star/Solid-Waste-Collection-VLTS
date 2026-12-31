@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:vlts_swc/common_utils/common_constants.dart';
+import 'package:vlts_swc/common_utils/common_dialog.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/features/home/items/employee_attendance_item.dart';
 import 'package:vlts_swc/features/home/viewModels/attendance_view_model.dart';
@@ -93,10 +95,35 @@ class MarkAttendanceTabContent extends StatelessWidget {
             return EmployeeAttendanceItem(
               employee: employee,
               isWardTab: viewModel.activeTabIndex.value == 0,
-              onStatusChanged: (status) => viewModel.updateActiveEmployeeStatus(
-                employee.employeeId ?? '',
-                status,
-              ),
+              onStatusChanged: (status) {
+                final employeeId = employee.employeeId ?? '';
+                if (viewModel.isCurrentListFinal || employee.isFinal == true) {
+                  final previousStatus = employee.attendanceStatus ?? '';
+                  final currentStatus = previousStatus.trim().toUpperCase();
+                  if (status == CommonConstants.attendanceNotMarked ||
+                      status.isEmpty ||
+                      status == currentStatus) {
+                    return;
+                  }
+                  viewModel.updateActiveEmployeeStatus(employeeId, status);
+                  CommonDialog.showAttendanceRemarkDialog(
+                    context,
+                    employeeName: employee.employeeName ?? '',
+                    onSubmit: (remark) => viewModel.submitFinalEmployeeRemark(
+                      employeeId: employeeId,
+                      newStatus: status,
+                      remark: remark,
+                      previousStatus: previousStatus,
+                    ),
+                    onCancel: () => viewModel.updateActiveEmployeeStatus(
+                      employeeId,
+                      previousStatus,
+                    ),
+                  );
+                  return;
+                }
+                viewModel.updateActiveEmployeeStatus(employeeId, status);
+              },
             );
           },
         );

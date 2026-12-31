@@ -1006,4 +1006,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attendanceTimeReached => 'Attendance time has been reached';
+
+  @override
+  String get remark => 'Remark';
+
+  @override
+  String get enterRemark => 'Enter remark';
+
+  @override
+  String get pleaseEnterRemark => 'Please enter a remark';
 }

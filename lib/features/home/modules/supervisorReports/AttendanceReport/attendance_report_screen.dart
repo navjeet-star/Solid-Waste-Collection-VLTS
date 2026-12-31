@@ -188,8 +188,13 @@ class AttendanceReportViewModel extends BaseViewModel {
 
   int get leaveCount => _countByStatus(CommonConstants.attendanceLeave);
 
-  int get notMarkedCount =>
-      _countByStatus(CommonConstants.attendanceNotMarked);
+  int get notMarkedCount => filteredRecords
+      .where((record) {
+        final status = (record.attendanceStatus ?? '').trim().toUpperCase();
+        return status.isEmpty ||
+            status == CommonConstants.attendanceNotMarked;
+      })
+      .length;
 
   void _applyLocalData() {
     final source =

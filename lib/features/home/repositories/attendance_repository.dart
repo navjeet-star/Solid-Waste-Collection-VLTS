@@ -18,4 +18,8 @@ abstract class AttendanceRepository {
   Future<Either<Failure, MarkAttendanceModel>> getAttendanceEmployeeList({
     required Map<String, dynamic> requestBody,
   });
+
+  Future<Either<Failure, ApiResponse<dynamic>>> saveAttendance({
+    required Map<String, dynamic> requestBody,
+  });
 }

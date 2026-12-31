@@ -336,5 +336,8 @@
   "netWeightQtl": "शुद्ध वजन QTL में (A-B)",
   "totalRecords": "कुल रिपोर्ट",
   "attendanceNotYetAvailable": "उपस्थिति दर्ज करना अभी उपलब्ध नहीं है",
-  "attendanceTimeReached": "उपस्थिति का समय समाप्त हो गया है"
+  "attendanceTimeReached": "उपस्थिति का समय समाप्त हो गया है",
+  "remark": "टिप्पणी",
+  "enterRemark": "टिप्पणी दर्ज करें",
+  "pleaseEnterRemark": "कृपया टिप्पणी दर्ज करें"
 }
