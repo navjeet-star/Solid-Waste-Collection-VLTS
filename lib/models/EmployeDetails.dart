@@ -30,7 +30,9 @@ class EmployeDetails {
       String? mobileNumber, 
       String? attendanceStatus, 
       String? wardId, 
+      String? wardName,
       String? parkingId, 
+      String? parkingName,
       bool? isDraft, 
       bool? isFinal,}){
     _employeeId = employeeId;
@@ -44,7 +46,9 @@ class EmployeDetails {
     _mobileNumber = mobileNumber;
     _attendanceStatus = attendanceStatus;
     _wardId = wardId;
+    _wardName = wardName;
     _parkingId = parkingId;
+    _parkingName = parkingName;
     _isDraft = isDraft;
     _isFinal = isFinal;
 }
@@ -61,7 +65,9 @@ class EmployeDetails {
     _mobileNumber = json['mobile_number'];
     _attendanceStatus = json['attendance_status'];
     _wardId = json['ward_id'];
+    _wardName = json['ward_name'];
     _parkingId = json['parking_id'];
+    _parkingName = json['parking_name'];
     _isDraft = json['is_draft'];
     _isFinal = json['is_final'];
   }
@@ -76,7 +82,9 @@ class EmployeDetails {
   String? _mobileNumber;
   String? _attendanceStatus;
   String? _wardId;
+  String? _wardName;
   String? _parkingId;
+  String? _parkingName;
   bool? _isDraft;
   bool? _isFinal;
 EmployeDetails copyWith({  String? employeeId,
@@ -90,7 +98,9 @@ EmployeDetails copyWith({  String? employeeId,
   String? mobileNumber,
   String? attendanceStatus,
   String? wardId,
+  String? wardName,
   String? parkingId,
+  String? parkingName,
   bool? isDraft,
   bool? isFinal,
 }) => EmployeDetails(  employeeId: employeeId ?? _employeeId,
@@ -104,7 +114,9 @@ EmployeDetails copyWith({  String? employeeId,
   mobileNumber: mobileNumber ?? _mobileNumber,
   attendanceStatus: attendanceStatus ?? _attendanceStatus,
   wardId: wardId ?? _wardId,
+  wardName: wardName ?? _wardName,
   parkingId: parkingId ?? _parkingId,
+  parkingName: parkingName ?? _parkingName,
   isDraft: isDraft ?? _isDraft,
   isFinal: isFinal ?? _isFinal,
 );
@@ -119,7 +131,9 @@ EmployeDetails copyWith({  String? employeeId,
   String? get mobileNumber => _mobileNumber;
   String? get attendanceStatus => _attendanceStatus;
   String? get wardId => _wardId;
+  String? get wardName => _wardName;
   String? get parkingId => _parkingId;
+  String? get parkingName => _parkingName;
   bool? get isDraft => _isDraft;
   bool? get isFinal => _isFinal;
 
@@ -136,7 +150,9 @@ EmployeDetails copyWith({  String? employeeId,
     map['mobile_number'] = _mobileNumber;
     map['attendance_status'] = _attendanceStatus;
     map['ward_id'] = _wardId;
+    map['ward_name'] = _wardName;
     map['parking_id'] = _parkingId;
+    map['parking_name'] = _parkingName;
     map['is_draft'] = _isDraft;
     map['is_final'] = _isFinal;
     return map;

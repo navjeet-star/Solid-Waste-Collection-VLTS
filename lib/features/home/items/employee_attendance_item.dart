@@ -44,13 +44,8 @@ class EmployeeAttendanceItem extends StatelessWidget {
     final isNotMarked = currentStatus.isEmpty ||
         currentStatus == CommonConstants.attendanceNotMarked;
     final isMarked = !isNotMarked;
-    final effectiveWardLabel = isWardTab
-        ? (employee.wardId?.trim().isNotEmpty ?? false)
-            ? '${strings.ward} ${employee.wardId}'
-            : '-'
-        : (employee.parkingId?.trim().isNotEmpty ?? false)
-            ? '${strings.parking} ${employee.parkingId}'
-            : '-';
+    final effectiveWardLabel =
+        (isWardTab ? employee.wardName : employee.parkingName).safeText;
 
 
     return Container(
@@ -137,6 +132,7 @@ class EmployeeAttendanceItem extends StatelessWidget {
                           ),
                           const SizedBox(width: 8),
                           Container(
+                            constraints: const BoxConstraints(maxWidth: 110),
                             padding: const EdgeInsets.symmetric(
                               horizontal: 9,
                               vertical: 5,
@@ -153,12 +149,16 @@ class EmployeeAttendanceItem extends StatelessWidget {
                                   color: colorScheme.primary,
                                 ),
                                 const SizedBox(width: 3),
-                                Text(
-                                  effectiveWardLabel,
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                    color: colorScheme.primary,
+                                Flexible(
+                                  child: Text(
+                                    effectiveWardLabel,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: colorScheme.primary,
+                                    ),
                                   ),
                                 ),
                               ],
