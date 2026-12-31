@@ -194,13 +194,9 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> with Single
                 () {
                   final state = _viewModel.windowState.value;
                   if (state != AttendanceWindowStatus.withinWindow) {
-                    final isBefore =
-                        state == AttendanceWindowStatus.beforeStart;
-                    final statusColor =
-                        isBefore ? colorScheme.yellow : colorScheme.red;
-                    final message = isBefore
-                        ? strings.attendanceNotYetAvailable
-                        : strings.attendanceTimeReached;
+                    final isBefore = state == AttendanceWindowStatus.beforeStart;
+                    final statusColor = isBefore ? colorScheme.yellow : colorScheme.red;
+                    final message = isBefore ? strings.attendanceNotYetAvailable : strings.attendanceTimeReached;
 
                     return Center(
                       child: Padding(
@@ -310,9 +306,7 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> with Single
       ),
       bottomNavigationBar: Obx(
         () {
-          if (_viewModel.windowState.value !=
-                  AttendanceWindowStatus.withinWindow ||
-              _viewModel.isCurrentListFinal) {
+          if (_viewModel.windowState.value != AttendanceWindowStatus.withinWindow || _viewModel.isCurrentListFinal) {
             return const SizedBox.shrink();
           }
           return SafeArea(
