@@ -340,5 +340,7 @@
   "grossWeightQtl": "Gross Weight in QTL (A)",
   "emptyWeightQtl": "Empty Weight in QTL (B)",
   "netWeightQtl": "Net Weight in QTL (A-B)",
-  "totalRecords": "Total Reports"
+  "totalRecords": "Total Reports",
+  "attendanceNotYetAvailable": "Attendance marking is not yet available",
+  "attendanceTimeReached": "Attendance time has been reached"
 }

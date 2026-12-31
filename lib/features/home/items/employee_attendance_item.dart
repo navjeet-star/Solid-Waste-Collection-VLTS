@@ -11,12 +11,14 @@ import 'package:vlts_swc/models/EmployeDetails.dart';
 class EmployeeAttendanceItem extends StatelessWidget {
   final EmployeDetails employee;
   final bool isWardTab;
+  final bool isEnabled;
   final ValueChanged<String> onStatusChanged;
 
   const EmployeeAttendanceItem({
     super.key,
     required this.employee,
     this.isWardTab = true,
+    this.isEnabled = true,
     required this.onStatusChanged,
   });
 
@@ -55,7 +57,7 @@ class EmployeeAttendanceItem extends StatelessWidget {
         color: colorScheme.cardBg,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: activeColor.withValues(alpha: 0.45) ,
+          color: isMarked ? activeColor.withValues(alpha: 0.45) : colorScheme.outline.withValues(alpha: 0.22),
           width: isMarked ? 1.3 : 1.0,
         ),
       ),
@@ -69,7 +71,7 @@ class EmployeeAttendanceItem extends StatelessWidget {
               AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
                 width: 4.5,
-                color:  activeColor ,
+                color: isMarked ? activeColor : colorScheme.outline.withValues(alpha: 0.25),
               ),
               Expanded(
                 child: Padding(
@@ -86,13 +88,13 @@ class EmployeeAttendanceItem extends StatelessWidget {
                                 padding: const EdgeInsets.all(2),
                                 child: CircleAvatar(
                                   radius: 25,
-                                  backgroundColor: (activeColor).withValues(alpha: 0.10),
+                                  backgroundColor: (isMarked ? activeColor : colorScheme.primary).withValues(alpha: 0.10),
                                   child: Text(
                                     employee.employeeName.initialsOrFallback,
                                     style: TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w800,
-                                      color: activeColor ,
+                                      color: (isMarked ? activeColor : colorScheme.primary),
                                     ),
                                   ),
                                 ),
@@ -170,55 +172,61 @@ class EmployeeAttendanceItem extends StatelessWidget {
                       ),
 
                       // Segmented 4-option attendance status bar
-                      Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerHighest
-                              .withValues(alpha: 0.28),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: _StatusOptionPill(
-                                label: strings.present,
-                                icon: Icons.check_circle_rounded,
-                                color: colorScheme.green,
-                                isSelected: currentStatus == CommonConstants.attendancePresent,
-                                onTap: () => onStatusChanged(CommonConstants.attendancePresent,),
-                              ),
+                      IgnorePointer(
+                        ignoring: !isEnabled,
+                        child: Opacity(
+                          opacity: isEnabled ? 1.0 : 0.55,
+                          child: Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              color: colorScheme.surfaceContainerHighest
+                                  .withValues(alpha: 0.28),
+                              borderRadius: BorderRadius.circular(12),
                             ),
-                            const SizedBox(width: 4),
-                            Expanded(
-                              child: _StatusOptionPill(
-                                label: strings.absent,
-                                icon: Icons.cancel_rounded,
-                                color: colorScheme.red,
-                                isSelected: currentStatus == CommonConstants.attendanceAbsent,
-                                onTap: () => onStatusChanged(CommonConstants.attendanceAbsent,),
-                              ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: _StatusOptionPill(
+                                    label: strings.present,
+                                    icon: Icons.check_circle_rounded,
+                                    color: colorScheme.green,
+                                    isSelected: currentStatus == CommonConstants.attendancePresent,
+                                    onTap: () => onStatusChanged(CommonConstants.attendancePresent,),
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                Expanded(
+                                  child: _StatusOptionPill(
+                                    label: strings.absent,
+                                    icon: Icons.cancel_rounded,
+                                    color: colorScheme.red,
+                                    isSelected: currentStatus == CommonConstants.attendanceAbsent,
+                                    onTap: () => onStatusChanged(CommonConstants.attendanceAbsent,),
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                Expanded(
+                                  child: _StatusOptionPill(
+                                    label: strings.leave,
+                                    icon: Icons.event_busy_rounded,
+                                    color: colorScheme.yellow,
+                                    isSelected: currentStatus == CommonConstants.attendanceLeave,
+                                    onTap: () => onStatusChanged(CommonConstants.attendanceLeave,),
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                Expanded(
+                                  child: _StatusOptionPill(
+                                    label: strings.notMarked,
+                                    icon: Icons.radio_button_unchecked_rounded,
+                                    color: colorScheme.onSurfaceVariant,
+                                    isSelected: currentStatus.isEmpty,
+                                    onTap: () => onStatusChanged(CommonConstants.attendanceNotMarked,),
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(width: 4),
-                            Expanded(
-                              child: _StatusOptionPill(
-                                label: strings.leave,
-                                icon: Icons.event_busy_rounded,
-                                color: colorScheme.yellow,
-                                isSelected: currentStatus == CommonConstants.attendanceLeave,
-                                onTap: () => onStatusChanged(CommonConstants.attendanceLeave,),
-                              ),
-                            ),
-                            const SizedBox(width: 4),
-                            Expanded(
-                              child: _StatusOptionPill(
-                                label: strings.notMarked,
-                                icon: Icons.radio_button_unchecked_rounded,
-                                color: colorScheme.onSurfaceVariant,
-                                isSelected: currentStatus.isEmpty,
-                                onTap: () => onStatusChanged(CommonConstants.attendanceNotMarked,),
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
                     ],
@@ -261,9 +269,23 @@ class _StatusOptionPill extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 7),
           decoration: BoxDecoration(
-            color: isSelected ? color.withValues(alpha: 0.10) : Colors.transparent,
+            color: isSelected
+                ? color.withValues(alpha: 0.16)
+                : Colors.transparent,
             borderRadius: BorderRadius.circular(9),
-            border: Border.all(color: isSelected ? color : Colors.transparent, width: 1.2,),
+            border: Border.all(
+              color: isSelected ? color : Colors.transparent,
+              width: 1.2,
+            ),
+            boxShadow: isSelected
+                ? [
+                    BoxShadow(
+                      color: color.withValues(alpha: 0.12),
+                      blurRadius: 6,
+                      offset: const Offset(0, 2),
+                    ),
+                  ]
+                : null,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

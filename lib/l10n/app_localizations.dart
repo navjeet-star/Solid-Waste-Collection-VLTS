@@ -2035,6 +2035,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total Reports'**
   String get totalRecords;
+
+  /// No description provided for @attendanceNotYetAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance marking is not yet available'**
+  String get attendanceNotYetAvailable;
+
+  /// No description provided for @attendanceTimeReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance time has been reached'**
+  String get attendanceTimeReached;
 }
 
 class _AppLocalizationsDelegate

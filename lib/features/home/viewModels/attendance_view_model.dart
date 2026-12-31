@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/aes_encypt.dart';
 import 'package:vlts_swc/core/base/base_view_model.dart';
@@ -35,6 +38,37 @@ class AttendanceViewModel extends BaseViewModel {
 
   final RxList<EmployeDetails> wardEmployees = <EmployeDetails>[].obs;
   final RxList<EmployeDetails> parkingEmployees = <EmployeDetails>[].obs;
+
+  final Rx<DateTime> currentTime = DateTime.now().obs;
+  final Rx<AttendanceWindowStatus> windowState = AttendanceWindowStatus.withinWindow.obs;
+  Timer? _clockTimer;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _syncWindowState(currentTime.value);
+    _clockTimer = Timer.periodic(const Duration(seconds: 5), (_) {
+      final now = DateTime.now();
+      currentTime.value = now;
+      _syncWindowState(now);
+    });
+  }
+
+  void _syncWindowState(DateTime now) {
+    final next = DateTimeUtils.getAttendanceWindowStatus(
+      now: now,
+      attendanceTimes: markAttendanceModel.value?.attendanceTimes,
+    );
+    if (windowState.value != next) {
+      windowState.value = next;
+    }
+  }
+
+  @override
+  void onClose() {
+    _clockTimer?.cancel();
+    super.onClose();
+  }
 
 
   void updateActiveEmployeeStatus(String employeeId, String newStatus) {
@@ -177,6 +211,7 @@ class AttendanceViewModel extends BaseViewModel {
         (response) {
           markAttendanceModel.value = response;
           markAttendanceList.assignAll([response]);
+          _syncWindowState(currentTime.value);
 
           final times = response.attendanceTimes;
           if (times != null && times.isNotEmpty) {

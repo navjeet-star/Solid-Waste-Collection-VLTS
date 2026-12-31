@@ -999,4 +999,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get totalRecords => 'कुल रिपोर्ट';
+
+  @override
+  String get attendanceNotYetAvailable =>
+      'उपस्थिति दर्ज करना अभी उपलब्ध नहीं है';
+
+  @override
+  String get attendanceTimeReached => 'उपस्थिति का समय समाप्त हो गया है';
 }

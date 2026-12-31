@@ -1,11 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
 import 'package:vlts_swc/common_utils/common_dialog.dart';
 import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/app_locale.dart';
+import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/markAttendance/mark_attendance_tab_content.dart';
 import 'package:vlts_swc/features/home/viewModels/attendance_view_model.dart';
 import 'package:vlts_swc/models/EmployeDetails.dart';
@@ -25,8 +24,6 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
   late final AttendanceViewModel _viewModel;
   late final TabController _tabController;
   final TextEditingController _searchController = TextEditingController();
-  late final ValueNotifier<DateTime> _currentTime;
-  Timer? _clockTimer;
 
   @override
   void initState() {
@@ -37,16 +34,10 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
         ? Get.find<AttendanceViewModel>()
         : Get.put(AttendanceViewModel());
 
-    _currentTime = ValueNotifier<DateTime>(DateTime.now());
-    _clockTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      _currentTime.value = DateTime.now();
-    });
-
     _tabController.addListener(() {
       if (!_tabController.indexIsChanging) {
         _setActiveTab(_tabController.index);
       }
-
     });
 
     _setActiveTab(0, force: true);
@@ -88,7 +79,7 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
   }
 
 
-  //when srach is done
+  //when search is done
   void updateActiveSearchQuery(String query) {
     _viewModel.searchQuery.value = query;
   }
@@ -109,8 +100,6 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
 
   @override
   void dispose() {
-    _clockTimer?.cancel();
-    _currentTime.dispose();
     _tabController.dispose();
     _searchController.dispose();
     super.dispose();
@@ -160,10 +149,9 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
                       ),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: ValueListenableBuilder<DateTime>(
-                          valueListenable: _currentTime,
-                          builder: (context, now, _) => Text(
-                            '${strings.todayDateTime}: ${DateTimeUtils.formatDateTimeWithSeconds(now)}',
+                        child: Obx(
+                          () => Text(
+                            '${strings.todayDateTime}: ${DateTimeUtils.formatDateTimeWithSeconds(_viewModel.currentTime.value)}',
                             style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
@@ -187,9 +175,7 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
                         child: Obx(() {
                           final window = _viewModel.attendanceWindow.value;
                           return Text(
-                            window.isEmpty
-                                ? strings.attendanceMarkingWindow
-                                : window,
+                            window.isEmpty ? strings.attendanceMarkingWindow : window,
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -204,85 +190,156 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen>
               ),
             ),
 
-            // =========================================================
-            // Top Tabs: Wards & Parking
-            // =========================================================
-            CommonTabBar(
-              controller: _tabController,
-              margin: const EdgeInsets.fromLTRB(16, 6, 16, 4),
-              onTap: _setActiveTab,
-              items: [
-                CommonTabItem(
-                  label: strings.wards,
-                  icon: Icons.location_city_rounded,
-                ),
-                CommonTabItem(
-                  label: strings.parking,
-                  icon: Icons.local_parking_rounded,
-                ),
-              ],
-            ),
             Expanded(
-              child: TabBarView(
-                controller: _tabController,
-                children: [
-                  // Tab 1: Wards
-                  MarkAttendanceTabContent(
-                    viewModel: _viewModel,
-                    searchController: _searchController,
-                    onFilterChanged: selectWardOrParking,
-                    onSearchChanged: updateActiveSearchQuery,
-                    filteredEmployeesBuilder: () => currentFilteredEmployees,
-                  ),
+              child: Obx(
+                () {
+                  final state = _viewModel.windowState.value;
+                  if (state != AttendanceWindowStatus.withinWindow) {
+                    final isBefore =
+                        state == AttendanceWindowStatus.beforeStart;
+                    final statusColor =
+                        isBefore ? colorScheme.yellow : colorScheme.red;
+                    final message = isBefore
+                        ? strings.attendanceNotYetAvailable
+                        : strings.attendanceTimeReached;
 
-                  // Tab 2: Parking
-                  MarkAttendanceTabContent(
-                    viewModel: _viewModel,
-                    searchController: _searchController,
-                    onFilterChanged: selectWardOrParking,
-                    onSearchChanged: updateActiveSearchQuery,
-                    filteredEmployeesBuilder: () => currentFilteredEmployees,
-                  ),
-                ],
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 24,
+                          ),
+                          decoration: BoxDecoration(
+                            color: statusColor.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: statusColor.withValues(alpha: 0.35),
+                            ),
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                isBefore
+                                    ? Icons.hourglass_top_rounded
+                                    : Icons.timer_off_rounded,
+                                size: 42,
+                                color: statusColor,
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                message,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: statusColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  }
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // =========================================================
+                      // Top Tabs: Wards & Parking
+                      // =========================================================
+                      CommonTabBar(
+                        controller: _tabController,
+                        margin: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+                        onTap: _setActiveTab,
+                        items: [
+                          CommonTabItem(
+                            label: strings.wards,
+                            icon: Icons.location_city_rounded,
+                          ),
+                          CommonTabItem(
+                            label: strings.parking,
+                            icon: Icons.local_parking_rounded,
+                          ),
+                        ],
+                      ),
+                      Expanded(
+                        child: TabBarView(
+                          controller: _tabController,
+                          children: [
+                            // Tab 1: Wards
+                            MarkAttendanceTabContent(
+                              viewModel: _viewModel,
+                              searchController: _searchController,
+                              onFilterChanged: selectWardOrParking,
+                              onSearchChanged: updateActiveSearchQuery,
+                              filteredEmployeesBuilder: () =>
+                                  currentFilteredEmployees,
+                            ),
+
+                            // Tab 2: Parking
+                            MarkAttendanceTabContent(
+                              viewModel: _viewModel,
+                              searchController: _searchController,
+                              onFilterChanged: selectWardOrParking,
+                              onSearchChanged: updateActiveSearchQuery,
+                              filteredEmployeesBuilder: () =>
+                                  currentFilteredEmployees,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ],
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-          decoration: BoxDecoration(
-            color: colorScheme.surface,
-            border: Border(
-              top: BorderSide(
-                color: colorScheme.outline.withValues(alpha: 0.16),
+      bottomNavigationBar: Obx(
+        () {
+          if (_viewModel.windowState.value !=
+              AttendanceWindowStatus.withinWindow) {
+            return const SizedBox.shrink();
+          }
+          return SafeArea(
+            top: false,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+              decoration: BoxDecoration(
+                color: colorScheme.surface,
+                border: Border(
+                  top: BorderSide(
+                    color: colorScheme.outline.withValues(alpha: 0.16),
+                  ),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: colorScheme.shadow.withValues(alpha: 0.06),
+                    blurRadius: 10,
+                    offset: const Offset(0, -3),
+                  ),
+                ],
+              ),
+              child: CommonButton(
+                text: strings.submit,
+                icon: Icons.check_rounded,
+                height: 48,
+                onPressed: _viewModel.isLoading.value
+                    ? null
+                    : () => CommonDialog.showAttendanceSubmitDialog(
+                          context,
+                          onSaveDraft: () => showToast("save draft"),
+                          onFinalSubmit: () => showToast("final submitted"),
+                        ),
               ),
             ),
-            boxShadow: [
-              BoxShadow(
-                color: colorScheme.shadow.withValues(alpha: 0.06),
-                blurRadius: 10,
-                offset: const Offset(0, -3),
-              ),
-            ],
-          ),
-          child: Obx(
-            () => CommonButton(
-              text: strings.submit,
-              icon: Icons.check_rounded,
-              height: 48,
-              onPressed: _viewModel.isLoading.value
-                  ? null
-                  : () => CommonDialog.showAttendanceSubmitDialog(
-                        context,
-                        onSaveDraft: () => showToast("save draft"),
-                        onFinalSubmit: () => showToast("final submitted"),
-                      ),
-            ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

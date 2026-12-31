@@ -999,4 +999,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get totalRecords => 'Total Reports';
+
+  @override
+  String get attendanceNotYetAvailable =>
+      'Attendance marking is not yet available';
+
+  @override
+  String get attendanceTimeReached => 'Attendance time has been reached';
 }

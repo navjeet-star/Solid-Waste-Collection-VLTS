@@ -334,5 +334,7 @@
   "grossWeightQtl": "कुल वजन QTL में (A)",
   "emptyWeightQtl": "खाली वजन QTL में (B)",
   "netWeightQtl": "शुद्ध वजन QTL में (A-B)",
-  "totalRecords": "कुल रिपोर्ट"
+  "totalRecords": "कुल रिपोर्ट",
+  "attendanceNotYetAvailable": "उपस्थिति दर्ज करना अभी उपलब्ध नहीं है",
+  "attendanceTimeReached": "उपस्थिति का समय समाप्त हो गया है"
 }
