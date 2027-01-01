@@ -3,6 +3,7 @@ import 'package:vlts_swc/core/errors/failure.dart';
 import 'package:vlts_swc/core/network/api_client.dart';
 import 'package:vlts_swc/core/network/api_endpoints.dart';
 import 'package:vlts_swc/core/network/base_api_response.dart';
+import 'package:vlts_swc/models/EmployeDetails.dart';
 
 import '../../../models/Items.dart';
 import '../../../models/MarkAttendanceModel.dart';
@@ -66,6 +67,38 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
       fromJson: (json) => ApiResponse<dynamic>.fromJson(
         json as Map<String, dynamic>,
         (data) => data,
+        dataKey: 'data',
+      ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, ApiResponse<List<EmployeDetails>>>>
+      getAttendanceReport({required Map<String, dynamic> requestBody}) {
+    return apiClient.post<ApiResponse<List<EmployeDetails>>>(
+      ApiEndpoints.getAttendanceReport,
+      data: requestBody,
+      fromJson: (json) => ApiResponse.fromJson(
+        json as Map<String, dynamic>,
+        (data) => (data is List)
+            ? data.map((e) => EmployeDetails.fromJson(e)).toList()
+            : <EmployeDetails>[],
+        dataKey: 'data',
+      ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, ApiResponse<List<EmployeDetails>>>>
+      getAttendanceSummaryReport({required Map<String, dynamic> requestBody}) {
+    return apiClient.post<ApiResponse<List<EmployeDetails>>>(
+      ApiEndpoints.getAttendanceSummaryReport,
+      data: requestBody,
+      fromJson: (json) => ApiResponse.fromJson(
+        json as Map<String, dynamic>,
+        (data) => (data is List)
+            ? data.map((e) => EmployeDetails.fromJson(e)).toList()
+            : <EmployeDetails>[],
         dataKey: 'data',
       ),
     );

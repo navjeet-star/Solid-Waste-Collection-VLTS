@@ -13,7 +13,7 @@ class CommonTabItem {
 
 /// Reusable segmented-style [TabBar] matching the app theme.
 class CommonTabBar extends StatelessWidget {
-  final TabController controller;
+  final TabController? controller;
   final List<CommonTabItem> items;
   final ValueChanged<int>? onTap;
   final EdgeInsetsGeometry margin;
@@ -21,7 +21,7 @@ class CommonTabBar extends StatelessWidget {
 
   const CommonTabBar({
     super.key,
-    required this.controller,
+    this.controller,
     required this.items,
     this.onTap,
     this.margin = const EdgeInsets.fromLTRB(16, 10, 16, 6),

@@ -37,6 +37,8 @@ class ApiEndpoints {
   static const String getParkingList = "${authApi}GetSupervisorParkingList";
   static const String getAttendanceEmployeeList = "${authApi}GetAttendanceEmployeeList";
   static const String saveAttendance = "${authApi}SaveAttendance";
+  static const String getAttendanceSummaryReport = "${authApi}GetAttendanceSummaryReport";
+  static const String getAttendanceReport = "${authApi}GetAttendanceReport";
 
   // -------------------------------------------------------------
   // 2. Office Module Endpoints

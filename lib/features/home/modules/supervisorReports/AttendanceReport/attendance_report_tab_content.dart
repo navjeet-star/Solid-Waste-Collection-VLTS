@@ -4,8 +4,6 @@ import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/items/attendance_report_item.dart';
-import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/attendance_report_screen.dart';
-import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/summary_stat_chip.dart';
 import 'package:vlts_swc/widgets/common_button.dart';
 import 'package:vlts_swc/widgets/common_date_picker.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
@@ -13,17 +11,28 @@ import 'package:vlts_swc/widgets/common_search_bar.dart';
 import 'package:vlts_swc/widgets/common_shimmer.dart';
 import 'package:vlts_swc/widgets/dropdown/common_ward_parking_list_dropdown.dart';
 
+import '../../../../../models/EmployeDetails.dart';
+import '../../../viewModels/attendance_view_model.dart';
+
 /// Reusable tab body for [AttendanceReportScreen] containing compact search,
 /// ward/parking filter, Start Date picker, Fetch Results button, summary counts,
 /// and the attendance report list.
 class AttendanceReportTabContent extends StatelessWidget {
-  final AttendanceReportViewModel viewModel;
+  final AttendanceViewModel viewModel;
   final TextEditingController searchController;
+  final ValueChanged<String?> onFilterChanged;
+  final ValueChanged<String> onSearchChanged;
+  final VoidCallback onFetchPressed;
+  final List<EmployeDetails> Function() filteredEmployeesBuilder;
 
   const AttendanceReportTabContent({
     super.key,
     required this.viewModel,
     required this.searchController,
+    required this.onFilterChanged,
+    required this.onSearchChanged,
+    required this.onFetchPressed,
+    required this.filteredEmployeesBuilder,
   });
 
   @override
@@ -65,24 +74,26 @@ class AttendanceReportTabContent extends StatelessWidget {
                       CommonSearchBar(
                         controller: searchController,
                         hintText: strings.searchEmployeeHint,
-                        onChanged: viewModel.updateSearchQuery,
-                        onClear: () => viewModel.updateSearchQuery(''),
+                        onChanged: onSearchChanged,
+                        onClear: () => onSearchChanged(''),
                       ),
                       const SizedBox(height: 8),
                       Obx(() {
                         final isWards = viewModel.activeTabIndex.value == 0;
+                        final items =
+                        (isWards ? viewModel.wardList : viewModel.parkingList)
+                            .toList();
                         return CommonWardParkingListDropdown(
-                          value: viewModel.currentSelectedFilterId,
-                          list: viewModel.currentDropdownOptions,
-                          hintText: isWards
-                              ? strings.selectWard
-                              : strings.selectParking,
+                          value: isWards ? viewModel.selectedWardId.value : viewModel.selectedParkingId.value,
+                          list: items,
+                          hintText:
+                          isWards ? strings.selectWard : strings.selectParking,
                           allOptionLabel:
-                              isWards ? strings.allWards : strings.allParkings,
+                          isWards ? strings.allWards : strings.allParkings,
                           prefixIcon: isWards
                               ? Icons.location_city_rounded
                               : Icons.local_parking_rounded,
-                          onChanged: viewModel.selectWardOrParking,
+                          onChanged: onFilterChanged,
                         );
                       }),
                       const SizedBox(height: 8),
@@ -107,8 +118,7 @@ class AttendanceReportTabContent extends StatelessWidget {
                                   () => CommonDatePicker(
                                     selectedDate: viewModel.startDate.value,
                                     lastDate: DateTime.now(),
-                                    dateFormatter:
-                                        DateTimeUtils.formatDisplayDate,
+                                    dateFormatter: DateTimeUtils.formatDisplayDate,
                                     onDateSelected: viewModel.updateStartDate,
                                   ),
                                 ),
@@ -125,7 +135,7 @@ class AttendanceReportTabContent extends StatelessWidget {
                                 font_size: 13,
                                 onPressed: viewModel.isLoading.value
                                     ? null
-                                    : viewModel.fetchResults,
+                                    : onFetchPressed,
                               ),
                             ),
                           ),
@@ -137,53 +147,6 @@ class AttendanceReportTabContent extends StatelessWidget {
 
                 const SizedBox(height: 12),
 
-                // Compact Horizontal Attendance Summary Counts
-                Obx(
-                  () => Row(
-                    children: [
-                      Expanded(
-                        child: SummaryStatChip(
-                          label: strings.total,
-                          count: viewModel.totalCount,
-                          color: colorScheme.primary,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: SummaryStatChip(
-                          label: strings.present,
-                          count: viewModel.presentCount,
-                          color: colorScheme.green,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: SummaryStatChip(
-                          label: strings.absent,
-                          count: viewModel.absentCount,
-                          color: colorScheme.red,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: SummaryStatChip(
-                          label: strings.leave,
-                          count: viewModel.leaveCount,
-                          color: colorScheme.yellow,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: SummaryStatChip(
-                          label: strings.notMarked,
-                          count: viewModel.notMarkedCount,
-                          color: colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 6),
               ],
             ),
           ),
@@ -192,29 +155,30 @@ class AttendanceReportTabContent extends StatelessWidget {
       body: Obx(() {
         if (viewModel.isLoading.value) {
           return const CommonShimmer(
-            itemCount: 6,
-            spacing: 10,
+            itemCount: 8,
+            spacing: 14,
           );
         }
 
-        final records = viewModel.filteredRecords;
-        if (records.isEmpty) {
-          return const CommonEmptyView();
+        final list = filteredEmployeesBuilder();
+
+        if (list.isEmpty) {
+          return const Padding(
+            padding: EdgeInsets.only(top: 40),
+            child: CommonEmptyView(),
+          );
         }
 
         return ListView.builder(
           physics: const AlwaysScrollableScrollPhysics(
             parent: BouncingScrollPhysics(),
           ),
-          padding: const EdgeInsets.fromLTRB(14, 2, 14, 16),
-          itemCount: records.length,
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+          itemCount: list.length,
           itemBuilder: (context, index) {
-            final record = records[index];
+            final employee = list[index];
             return AttendanceReportItem(
-              record: record,
-              wardLabel: viewModel.resolveWardOrParkingName(record),
-              attendanceDate:
-                  DateTimeUtils.formatDisplayDate(viewModel.startDate.value),
+              record: employee,
             );
           },
         );

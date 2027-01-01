@@ -65,4 +65,19 @@ class DateTimeUtils {
     if (!now.isBefore(end)) return AttendanceWindowStatus.afterEnd;
     return AttendanceWindowStatus.withinWindow;
   }
+
+  /// Extracts the date part from a space-separated [dateTime] string.
+  static String extractDate(String? dateTime) {
+    final trimmed = (dateTime ?? '').trim();
+    if (trimmed.isEmpty) return '';
+    return trimmed.split(RegExp(r'\s+')).first;
+  }
+
+  /// Extracts the time part from a space-separated [dateTime] string.
+  static String extractTime(String? dateTime) {
+    final trimmed = (dateTime ?? '').trim();
+    if (trimmed.isEmpty) return '';
+    final parts = trimmed.split(RegExp(r'\s+'));
+    return parts.length > 1 ? parts[1] : '';
+  }
 }

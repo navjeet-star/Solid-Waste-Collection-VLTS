@@ -18,25 +18,16 @@ class MarkAttendanceScreen extends StatefulWidget {
   State<MarkAttendanceScreen> createState() => _MarkAttendanceScreenState();
 }
 
-class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> with SingleTickerProviderStateMixin {
+class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> {
   late final AttendanceViewModel _viewModel;
-  late final TabController _tabController;
   final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
-
     _viewModel = Get.isRegistered<AttendanceViewModel>()
         ? Get.find<AttendanceViewModel>()
         : Get.put(AttendanceViewModel());
-
-    _tabController.addListener(() {
-      if (!_tabController.indexIsChanging) {
-        _setActiveTab(_tabController.index);
-      }
-    });
 
     _setActiveTab(0, force: true);
     _viewModel.fetchParkingList();
@@ -99,7 +90,6 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> with Single
 
   @override
   void dispose() {
-    _tabController.dispose();
     _searchController.dispose();
     super.dispose();
   }
@@ -241,62 +231,45 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> with Single
                   }
 
                   final hasParking = _viewModel.hasParking;
-                  if (!hasParking) {
-                    return MarkAttendanceTabContent(
-                      viewModel: _viewModel,
-                      searchController: _searchController,
-                      onFilterChanged: selectWardOrParking,
-                      onSearchChanged: updateActiveSearchQuery,
-                      filteredEmployeesBuilder: () => currentFilteredEmployees,
-                    );
-                  }
+                  final tabContent = MarkAttendanceTabContent(
+                    viewModel: _viewModel,
+                    searchController: _searchController,
+                    onFilterChanged: selectWardOrParking,
+                    onSearchChanged: updateActiveSearchQuery,
+                    filteredEmployeesBuilder: () => currentFilteredEmployees,
+                  );
 
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // =========================================================
-                      // Top Tabs: Wards & Parking
-                      // =========================================================
-                      CommonTabBar(
-                        controller: _tabController,
-                        margin: const EdgeInsets.fromLTRB(16, 6, 16, 4),
-                        onTap: _setActiveTab,
-                        items: [
-                          CommonTabItem(
-                            label: strings.wards,
-                            icon: Icons.location_city_rounded,
-                          ),
-                          CommonTabItem(
-                            label: strings.parking,
-                            icon: Icons.local_parking_rounded,
-                          ),
-                        ],
-                      ),
-                      Expanded(
-                        child: TabBarView(
-                          controller: _tabController,
-                          children: [
-                            // Tab 1: Wards
-                            MarkAttendanceTabContent(
-                              viewModel: _viewModel,
-                              searchController: _searchController,
-                              onFilterChanged: selectWardOrParking,
-                              onSearchChanged: updateActiveSearchQuery,
-                              filteredEmployeesBuilder: () => currentFilteredEmployees,
+                  return DefaultTabController(
+                    key: ValueKey(hasParking),
+                    length: hasParking ? 2 : 1,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        CommonTabBar(
+                          margin: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+                          onTap: _setActiveTab,
+                          items: [
+                            CommonTabItem(
+                              label: strings.wards,
+                              icon: Icons.location_city_rounded,
                             ),
-
-                            // Tab 2: Parking
-                            MarkAttendanceTabContent(
-                              viewModel: _viewModel,
-                              searchController: _searchController,
-                              onFilterChanged: selectWardOrParking,
-                              onSearchChanged: updateActiveSearchQuery,
-                              filteredEmployeesBuilder: () => currentFilteredEmployees,
-                            ),
+                            if (hasParking)
+                              CommonTabItem(
+                                label: strings.parking,
+                                icon: Icons.local_parking_rounded,
+                              ),
                           ],
                         ),
-                      ),
-                    ],
+                        Expanded(
+                          child: TabBarView(
+                            children: [
+                              tabContent,
+                              if (hasParking) tabContent,
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   );
                 },
               ),

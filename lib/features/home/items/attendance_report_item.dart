@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
 import 'package:vlts_swc/common_utils/common_constants.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
@@ -9,18 +10,9 @@ import 'package:vlts_swc/models/EmployeDetails.dart';
 
 class AttendanceReportItem extends StatelessWidget {
   final EmployeDetails record;
-  final String? wardLabel;
-  final String? supervisorName;
-  final String? attendanceDate;
-  final String? attendanceTime;
 
-  const AttendanceReportItem({
-    super.key,
+  const AttendanceReportItem({super.key,
     required this.record,
-    this.wardLabel,
-    this.supervisorName,
-    this.attendanceDate,
-    this.attendanceTime,
   });
 
   @override
@@ -28,8 +20,7 @@ class AttendanceReportItem extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final strings = context.l10n;
-    final normalizedStatus =
-        (record.attendanceStatus ?? '').trim().toUpperCase();
+    final normalizedStatus = (record.attendanceStatus ?? '').trim().toUpperCase();
 
     final statusColor = switch (normalizedStatus) {
       CommonConstants.attendancePresent => colorScheme.green,
@@ -44,6 +35,8 @@ class AttendanceReportItem extends StatelessWidget {
       CommonConstants.attendanceLeave => strings.leave,
       _ => strings.notMarked,
     };
+
+    
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -68,8 +61,8 @@ class AttendanceReportItem extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  statusColor.withValues(alpha: 0.92),
-                  statusColor.withValues(alpha: 0.48),
+                  statusColor.withValues(alpha: 0.68),
+                  statusColor.withValues(alpha: 0.08),
                 ],
               ),
             ),
@@ -84,7 +77,7 @@ class AttendanceReportItem extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 15,
+                            fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),
@@ -155,7 +148,7 @@ class AttendanceReportItem extends StatelessWidget {
                       Expanded(
                         child: DataTile(
                           icon: Icons.location_on_rounded,
-                          value: (wardLabel ?? record.wardId).safeText,
+                          value: (record.wardName ?? record.parkingName).safeText,
                         ),
                       ),
                     ],
@@ -173,7 +166,7 @@ class AttendanceReportItem extends StatelessWidget {
                       Expanded(
                         child: DataTile(
                           icon: Icons.supervisor_account_rounded,
-                          value: supervisorName.safeText,
+                          value: record.supervisorName.safeText,
                         ),
                       ),
                     ],
@@ -184,14 +177,18 @@ class AttendanceReportItem extends StatelessWidget {
                       Expanded(
                         child: DataTile(
                           icon: Icons.calendar_today_rounded,
-                          value: attendanceDate.safeText,
+                          value: DateTimeUtils.extractDate(
+                            record.attendanceDateTime,
+                          ).safeText,
                         ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: DataTile(
                           icon: Icons.access_time_rounded,
-                          value: attendanceTime.safeText,
+                          value: DateTimeUtils.extractTime(
+                            record.attendanceDateTime,
+                          ).safeText,
                         ),
                       ),
                     ],

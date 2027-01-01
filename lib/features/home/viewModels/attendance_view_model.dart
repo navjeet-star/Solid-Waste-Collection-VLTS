@@ -39,7 +39,14 @@ class AttendanceViewModel extends BaseViewModel {
 
   final RxList<EmployeDetails> wardEmployees = <EmployeDetails>[].obs;
   final RxList<EmployeDetails> parkingEmployees = <EmployeDetails>[].obs;
+  final RxList<EmployeDetails> summaryReportList = <EmployeDetails>[].obs;
+  final RxList<EmployeDetails> attendanceReportList = <EmployeDetails>[].obs;
+  final Rx<DateTime> startDate = DateTime.now().obs;
   final RxBool isSubmitting = false.obs;
+
+  void updateStartDate(DateTime date) {
+    startDate.value = date;
+  }
 
   bool get isCurrentListFinal =>
       (activeTabIndex.value == 0 ? wardEmployees : parkingEmployees)
@@ -353,5 +360,117 @@ class AttendanceViewModel extends BaseViewModel {
     }
 
     return isSuccess;
+  }
+
+  /// Fetches attendance summary report from `GetAttendanceSummaryReport` API
+  /// and stores the returned [EmployeDetails] list in [summaryReportList].
+  Future<void> fetchAttendanceSummaryReport({
+    DateTime? fromDate,
+    DateTime? toDate,
+    String? wardId,
+    String? parkingId,
+  }) async {
+    try {
+      final profile = await SharedPrefsService.getProfile();
+      final loginId = profile?.loginId ?? '';
+      if (loginId.isEmpty) {
+        summaryReportList.clear();
+        return;
+      }
+
+      setLoading();
+      final encryptionHelper = AESENCRYPTION();
+      final requestBody = <String, dynamic>{
+        'LoginID': encryptionHelper.aesEncryption(plainText: loginId),
+        'FromDate': encryptionHelper.aesEncryption(
+          plainText: DateTimeUtils.formatApiDate(fromDate ?? currentTime.value),
+        ),
+        'ToDate': encryptionHelper.aesEncryption(
+          plainText: DateTimeUtils.formatApiDate(toDate ?? currentTime.value),
+        ),
+        if (activeTabIndex.value == 0)
+          'WardID': encryptionHelper.aesEncryption(
+            plainText: wardId?.isNotEmpty == true ? wardId! : '0',
+          )
+        else
+          'ParkingID': encryptionHelper.aesEncryption(
+            plainText: parkingId?.isNotEmpty == true ? parkingId! : '0',
+          ),
+      };
+
+      final result = await repository.getAttendanceSummaryReport(
+        requestBody: requestBody,
+      );
+
+      result.fold(
+        (failure) {
+          setError(failure.message);
+          showToast(failure.message);
+        },
+        (response) {
+          summaryReportList.assignAll(response.data ?? <EmployeDetails>[]);
+          setSuccess();
+        },
+      );
+    } catch (e) {
+      setError(e.toString());
+      showToast(e.toString());
+    }
+  }
+
+  /// Fetches attendance report from `GetAttendanceReport` API
+  /// and stores the returned [EmployeDetails] list in [attendanceReportList].
+  Future<void> fetchAttendanceReport({
+    DateTime? fromDate,
+    DateTime? toDate,
+    String? wardId,
+    String? parkingId,
+  }) async {
+    try {
+      final profile = await SharedPrefsService.getProfile();
+      final loginId = profile?.loginId ?? '';
+      if (loginId.isEmpty) {
+        attendanceReportList.clear();
+        return;
+      }
+
+      setLoading();
+      final encryptionHelper = AESENCRYPTION();
+      final requestBody = <String, dynamic>{
+        'LoginID': encryptionHelper.aesEncryption(plainText: loginId),
+        'FromDate': encryptionHelper.aesEncryption(
+          plainText: DateTimeUtils.formatApiDate(fromDate ?? currentTime.value),
+        ),
+        'ToDate': encryptionHelper.aesEncryption(
+          plainText: DateTimeUtils.formatApiDate(toDate ?? currentTime.value),
+        ),
+        if (activeTabIndex.value == 0)
+          'WardID': encryptionHelper.aesEncryption(
+            plainText: wardId?.isNotEmpty == true ? wardId! : '0',
+          )
+        else
+          'ParkingID': encryptionHelper.aesEncryption(
+            plainText: parkingId?.isNotEmpty == true ? parkingId! : '0',
+          ),
+      };
+
+      final result = await repository.getAttendanceReport(
+        requestBody: requestBody,
+      );
+
+      result.fold(
+        (failure) {
+          setError(failure.message);
+          showToast(failure.message);
+        },
+        (response) {
+          attendanceReportList.assignAll(response.data ?? <EmployeDetails>[]);
+          setSuccess();
+        },
+      );
+    } catch (e) {
+      setError(e.toString());
+      showToast(e.toString());
+    }
   }
 }
