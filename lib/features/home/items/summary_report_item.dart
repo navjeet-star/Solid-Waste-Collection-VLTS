@@ -23,15 +23,7 @@ class SummaryReportItem extends StatelessWidget {
     final strings = context.l10n;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final isDark = theme.brightness == Brightness.dark;
-
     final srNoText = srNo != null ? '#$srNo' : '-';
-    final employeeIdText = record.employeeId.safeText;
-    final employeeNameText = record.employeeName.safeText;
-    final mobileText = record.mobileNumber.safeText;
-    final wardText = (isWardTab ? record.wardName : record.parkingName).safeText;
-    final accentColor = colorScheme.primary;
-    final leaveColor = isDark ? Colors.orange.shade400 : Colors.orange.shade700;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -65,8 +57,8 @@ class SummaryReportItem extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      accentColor.withValues(alpha: 0.20),
-                      accentColor.withValues(alpha: 0.07),
+                      colorScheme.primary.withValues(alpha: 0.20),
+                      colorScheme.primary.withValues(alpha: 0.07),
                       colorScheme.cardBg.withValues(alpha: 0.02),
                     ],
                     stops: const [0.0, 0.55, 1.5],
@@ -90,7 +82,7 @@ class SummaryReportItem extends StatelessWidget {
                           fontSize: 11.5,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.4,
-                          color: accentColor,
+                          color: colorScheme.primary,
                         ),
                       ),
                     ],
@@ -123,13 +115,13 @@ class SummaryReportItem extends StatelessWidget {
                           CircleAvatar(
                             radius: 15,
                             backgroundColor:
-                                accentColor.withValues(alpha: 0.08),
+                            colorScheme.primary.withValues(alpha: 0.08),
                             child: Text(
-                              employeeIdText,
+                              record.employeeId.safeText,
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,
-                                color: accentColor,
+                                color: colorScheme.primary,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -138,7 +130,7 @@ class SummaryReportItem extends StatelessWidget {
                           const SizedBox(width: 9),
                           Expanded(
                             child: Text(
-                              employeeNameText,
+                              record.employeeName.safeText,
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
@@ -154,7 +146,7 @@ class SummaryReportItem extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
-                              color: accentColor,
+                              color: colorScheme.primary,
                             ),
                           ),
                         ],
@@ -170,7 +162,7 @@ class SummaryReportItem extends StatelessWidget {
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              mobileText,
+                              record.mobileNumber.safeText,
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
@@ -193,7 +185,7 @@ class SummaryReportItem extends StatelessWidget {
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              wardText,
+                              (isWardTab ? record.wardName : record.parkingName).safeText,
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
@@ -234,7 +226,7 @@ class SummaryReportItem extends StatelessWidget {
                         child: _FooterMetric(
                           label: strings.leave,
                           count: record.leaveDays ?? 0,
-                          color: leaveColor,
+                          color: colorScheme.yellow,
                         ),
                       ),
                       const SizedBox(width: 6),
