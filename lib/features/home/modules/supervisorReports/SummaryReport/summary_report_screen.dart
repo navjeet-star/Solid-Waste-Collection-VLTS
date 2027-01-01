@@ -1,114 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/app_locale.dart';
-import 'package:vlts_swc/core/base/base_view_model.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/SummaryReport/summary_report_tab_content.dart';
-import 'package:vlts_swc/models/SummaryReportModel.dart';
-import 'package:vlts_swc/models/Items.dart';
+import 'package:vlts_swc/features/home/viewModels/attendance_view_model.dart';
 import 'package:vlts_swc/widgets/common_app_bar.dart';
 import 'package:vlts_swc/widgets/common_tab_bar.dart';
-
-/// MVVM ViewModel for [SummaryReportScreen].
-class SummaryReportViewModel extends BaseViewModel {
-  final RxInt activeTabIndex = 0.obs;
-  final RxString searchQuery = ''.obs;
-  final RxString selectedWardId = ''.obs;
-  final RxString selectedParkingId = ''.obs;
-  final Rx<DateTime> startDate = DateTime.now().obs;
-  final Rx<DateTime> endDate = DateTime.now().obs;
-
-  final RxList<Items> wards = Items.defaultWards.toList().obs;
-  final RxList<Items> parkings = Items.defaultParkings.toList().obs;
-
-  final RxList<SummaryReportModel> _wardRecords =
-      SummaryReportModel.defaultWardSummaryRecords.toList().obs;
-  final RxList<SummaryReportModel> _parkingRecords =
-      SummaryReportModel.defaultParkingSummaryRecords.toList().obs;
-
-  final RxList<SummaryReportModel> reportRecords =
-      <SummaryReportModel>[].obs;
-
-  @override
-  void onInit() {
-    super.onInit();
-    _applyLocalData();
-  }
-
-  void setActiveTab(int index) {
-    if (activeTabIndex.value == index) return;
-    activeTabIndex.value = index;
-    _applyLocalData();
-  }
-
-  void updateSearchQuery(String query) {
-    searchQuery.value = query;
-  }
-
-  void selectWardOrParking(String? id) {
-    if (activeTabIndex.value == 0) {
-      selectedWardId.value = id ?? '';
-    } else {
-      selectedParkingId.value = id ?? '';
-    }
-  }
-
-  void updateStartDate(DateTime date) {
-    startDate.value = date;
-  }
-
-  void updateEndDate(DateTime date) {
-    endDate.value = date;
-  }
-
-  String get currentSelectedFilterId =>
-      activeTabIndex.value == 0 ? selectedWardId.value : selectedParkingId.value;
-
-  List<Items> get currentDropdownOptions =>
-      activeTabIndex.value == 0 ? wards : parkings;
-
-  List<SummaryReportModel> get filteredRecords {
-    final query = searchQuery.value.trim().toLowerCase();
-    final selectedId = currentSelectedFilterId;
-    return reportRecords.where((record) {
-      final matchesFilter =
-          selectedId.isEmpty || record.wardId == selectedId;
-      if (!matchesFilter) return false;
-      if (query.isEmpty) return true;
-      return (record.employeeName ?? '').toLowerCase().contains(query) ||
-          (record.mobileNo ?? '').toLowerCase().contains(query) ||
-          (record.employeeId ?? '').toLowerCase().contains(query);
-    }).toList();
-  }
-
-  void _applyLocalData() {
-    final source =
-        activeTabIndex.value == 0 ? _wardRecords : _parkingRecords;
-    reportRecords.assignAll(source);
-  }
-
-  Future<void> fetchResults({required String invalidDateMessage}) async {
-    final start = DateTime(
-      startDate.value.year,
-      startDate.value.month,
-      startDate.value.day,
-    );
-    final end = DateTime(
-      endDate.value.year,
-      endDate.value.month,
-      endDate.value.day,
-    );
-    if (end.isBefore(start)) {
-      showToast(invalidDateMessage);
-      return;
-    }
-
-    isLoading.value = true;
-    await Future<void>.delayed(const Duration(milliseconds: 250));
-    _applyLocalData();
-    isLoading.value = false;
-  }
-}
 
 class SummaryReportScreen extends StatefulWidget {
   const SummaryReportScreen({super.key});
@@ -117,34 +13,33 @@ class SummaryReportScreen extends StatefulWidget {
   State<SummaryReportScreen> createState() => _SummaryReportScreenState();
 }
 
-class _SummaryReportScreenState extends State<SummaryReportScreen>
-    with SingleTickerProviderStateMixin {
-  late final SummaryReportViewModel _viewModel;
-  late final TabController _tabController;
-  final TextEditingController _searchController = TextEditingController();
+class _SummaryReportScreenState extends State<SummaryReportScreen> {
+  late final AttendanceViewModel _viewModel;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
-    _viewModel = Get.isRegistered<SummaryReportViewModel>()
-        ? Get.find<SummaryReportViewModel>()
-        : Get.put(SummaryReportViewModel());
-    _tabController.addListener(_onTabChanged);
+    _viewModel = Get.isRegistered<AttendanceViewModel>()
+        ? Get.find<AttendanceViewModel>()
+        : Get.put(AttendanceViewModel());
+
+    _setActiveTab(0, force: true);
+    _viewModel.fetchParkingList();
   }
 
-  void _onTabChanged() {
-    if (!_tabController.indexIsChanging) {
-      _viewModel.setActiveTab(_tabController.index);
+  void _setActiveTab(int index, {bool force = false}) {
+    if (!force && _viewModel.activeTabIndex.value == index) return;
+    _viewModel.activeTabIndex.value = index;
+    _viewModel.selectedWardId.value = '';
+    _viewModel.selectedParkingId.value = '';
+    _viewModel.searchQuery.value = '';
+    if (index == 0) {
+      _viewModel.fetchWardList();
+      _viewModel.fetchAttendanceSummaryReport(wardId: '');
+    } else {
+      _viewModel.fetchParkingList();
+      _viewModel.fetchAttendanceSummaryReport(parkingId: '');
     }
-  }
-
-  @override
-  void dispose() {
-    _tabController.removeListener(_onTabChanged);
-    _tabController.dispose();
-    _searchController.dispose();
-    super.dispose();
   }
 
   @override
@@ -160,47 +55,43 @@ class _SummaryReportScreenState extends State<SummaryReportScreen>
         onBackTap: () => Get.back(),
       ),
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // =========================================================
-            // 1. Tab Bar: Wards & Parking
-            // =========================================================
-            CommonTabBar(
-              controller: _tabController,
-              onTap: _viewModel.setActiveTab,
-              items: [
-                CommonTabItem(
-                  label: strings.wards,
-                  icon: Icons.location_city_rounded,
+        child: Obx(() {
+          final hasParking = _viewModel.hasParking;
+          final tabContent = SummaryReportTabContent(viewModel: _viewModel);
+
+          return DefaultTabController(
+            key: ValueKey(hasParking),
+            length: hasParking ? 2 : 1,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                CommonTabBar(
+                  margin: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+                  onTap: _setActiveTab,
+                  items: [
+                    CommonTabItem(
+                      label: strings.wards,
+                      icon: Icons.location_city_rounded,
+                    ),
+                    if (hasParking)
+                      CommonTabItem(
+                        label: strings.parking,
+                        icon: Icons.local_parking_rounded,
+                      ),
+                  ],
                 ),
-                CommonTabItem(
-                  label: strings.parking,
-                  icon: Icons.local_parking_rounded,
+                Expanded(
+                  child: TabBarView(
+                    children: [
+                      tabContent,
+                      if (hasParking) tabContent,
+                    ],
+                  ),
                 ),
               ],
             ),
-
-            // =========================================================
-            // 2. Tab Content (Search, Filters, Date Range & Report List)
-            // =========================================================
-            Expanded(
-              child: TabBarView(
-                controller: _tabController,
-                children: [
-                  SummaryReportTabContent(
-                    viewModel: _viewModel,
-                    searchController: _searchController,
-                  ),
-                  SummaryReportTabContent(
-                    viewModel: _viewModel,
-                    searchController: _searchController,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          );
+        }),
       ),
     );
   }

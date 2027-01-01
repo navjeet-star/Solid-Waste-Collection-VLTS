@@ -10,9 +10,12 @@ import 'package:vlts_swc/models/EmployeDetails.dart';
 
 class AttendanceReportItem extends StatelessWidget {
   final EmployeDetails record;
+  final bool isWardTab;
 
-  const AttendanceReportItem({super.key,
+  const AttendanceReportItem({
+    super.key,
     required this.record,
+    this.isWardTab = true,
   });
 
   @override
@@ -148,7 +151,10 @@ class AttendanceReportItem extends StatelessWidget {
                       Expanded(
                         child: DataTile(
                           icon: Icons.location_on_rounded,
-                          value: (record.wardName ?? record.parkingName).safeText,
+                          value: (isWardTab
+                                  ? record.wardName
+                                  : record.parkingName)
+                              .safeText,
                         ),
                       ),
                     ],

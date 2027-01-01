@@ -41,19 +41,13 @@ class AttendanceViewModel extends BaseViewModel {
   final RxList<EmployeDetails> parkingEmployees = <EmployeDetails>[].obs;
   final RxList<EmployeDetails> summaryReportList = <EmployeDetails>[].obs;
   final RxList<EmployeDetails> attendanceReportList = <EmployeDetails>[].obs;
-  final Rx<DateTime> startDate = DateTime.now().obs;
   final RxBool isSubmitting = false.obs;
-
-  void updateStartDate(DateTime date) {
-    startDate.value = date;
-  }
 
   bool get isCurrentListFinal =>
       (activeTabIndex.value == 0 ? wardEmployees : parkingEmployees)
           .any((e) => e.isFinal == true);
 
-  bool get hasParking =>
-      parkingList.any((e) => (e.id ?? '').toString().trim().isNotEmpty);
+  bool get hasParking => parkingList.any((e) => (e.id ?? '').toString().trim().isNotEmpty);
 
   final Rx<DateTime> currentTime = DateTime.now().obs;
   final Rx<AttendanceWindowStatus> windowState = AttendanceWindowStatus.withinWindow.obs;

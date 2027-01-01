@@ -2,16 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/extensions/Extensions.dart';
-import 'package:vlts_swc/models/SummaryReportModel.dart';
+import 'package:vlts_swc/models/EmployeDetails.dart';
 
 /// Layered summary card with a colored top header strip, an inset detail card,
 /// and a bottom attendance counts bar.
 class SummaryReportItem extends StatelessWidget {
-  final SummaryReportModel record;
+  final EmployeDetails record;
+  final int? srNo;
+  final bool isWardTab;
 
   const SummaryReportItem({
     super.key,
     required this.record,
+    this.srNo,
+    this.isWardTab = true,
   });
 
   @override
@@ -21,11 +25,11 @@ class SummaryReportItem extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
 
-    final srNoText = record.srNo != null ? '#${record.srNo}' : '-';
+    final srNoText = srNo != null ? '#$srNo' : '-';
     final employeeIdText = record.employeeId.safeText;
     final employeeNameText = record.employeeName.safeText;
-    final mobileText = record.mobileNo.safeText;
-    final wardText = record.wardName.safeText;
+    final mobileText = record.mobileNumber.safeText;
+    final wardText = (isWardTab ? record.wardName : record.parkingName).safeText;
     final accentColor = colorScheme.primary;
     final leaveColor = isDark ? Colors.orange.shade400 : Colors.orange.shade700;
 
@@ -213,7 +217,7 @@ class SummaryReportItem extends StatelessWidget {
                       Expanded(
                         child: _FooterMetric(
                           label: strings.present,
-                          count: record.present ?? 0,
+                          count: record.presentDays ?? 0,
                           color: colorScheme.green,
                         ),
                       ),
@@ -221,7 +225,7 @@ class SummaryReportItem extends StatelessWidget {
                       Expanded(
                         child: _FooterMetric(
                           label: strings.absent,
-                          count: record.absent ?? 0,
+                          count: record.absentDays ?? 0,
                           color: colorScheme.red,
                         ),
                       ),
@@ -229,7 +233,7 @@ class SummaryReportItem extends StatelessWidget {
                       Expanded(
                         child: _FooterMetric(
                           label: strings.leave,
-                          count: record.leave ?? 0,
+                          count: record.leaveDays ?? 0,
                           color: leaveColor,
                         ),
                       ),
@@ -237,7 +241,7 @@ class SummaryReportItem extends StatelessWidget {
                       Expanded(
                         child: _FooterMetric(
                           label: strings.unknownDays,
-                          count: record.unknownDays ?? 0,
+                          count: record.notMarkedDays ?? 0,
                           color: colorScheme.onSurfaceVariant,
                         ),
                       ),

@@ -4,6 +4,8 @@ import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/items/attendance_report_item.dart';
+import 'package:vlts_swc/features/home/viewModels/attendance_view_model.dart';
+import 'package:vlts_swc/models/EmployeDetails.dart';
 import 'package:vlts_swc/widgets/common_button.dart';
 import 'package:vlts_swc/widgets/common_date_picker.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
@@ -11,29 +13,84 @@ import 'package:vlts_swc/widgets/common_search_bar.dart';
 import 'package:vlts_swc/widgets/common_shimmer.dart';
 import 'package:vlts_swc/widgets/dropdown/common_ward_parking_list_dropdown.dart';
 
-import '../../../../../models/EmployeDetails.dart';
-import '../../../viewModels/attendance_view_model.dart';
-
-/// Reusable tab body for [AttendanceReportScreen] containing compact search,
-/// ward/parking filter, Start Date picker, Fetch Results button, summary counts,
-/// and the attendance report list.
-class AttendanceReportTabContent extends StatelessWidget {
+/// Tab body for [AttendanceReportScreen] managing search, ward/parking filter,
+/// Start Date picker, Fetch button, and the attendance report list.
+class AttendanceReportTabContent extends StatefulWidget {
   final AttendanceViewModel viewModel;
-  final TextEditingController searchController;
-  final ValueChanged<String?> onFilterChanged;
-  final ValueChanged<String> onSearchChanged;
-  final VoidCallback onFetchPressed;
-  final List<EmployeDetails> Function() filteredEmployeesBuilder;
 
   const AttendanceReportTabContent({
     super.key,
     required this.viewModel,
-    required this.searchController,
-    required this.onFilterChanged,
-    required this.onSearchChanged,
-    required this.onFetchPressed,
-    required this.filteredEmployeesBuilder,
   });
+
+  @override
+  State<AttendanceReportTabContent> createState() =>
+      _AttendanceReportTabContentState();
+}
+
+class _AttendanceReportTabContentState extends State<AttendanceReportTabContent> {
+  final TextEditingController _searchController = TextEditingController();
+  DateTime _startDate = DateTime.now();
+  Worker? _tabWorker;
+
+  AttendanceViewModel get _viewModel => widget.viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabWorker = ever<int>(_viewModel.activeTabIndex, (_) {
+      _searchController.clear();
+    });
+  }
+
+  @override
+  void dispose() {
+    _tabWorker?.dispose();
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _fetchReport() {
+    if (_viewModel.activeTabIndex.value == 0) {
+      _viewModel.fetchAttendanceReport(
+        fromDate: _startDate,
+        toDate: _startDate,
+        wardId: _viewModel.selectedWardId.value,
+      );
+    } else {
+      _viewModel.fetchAttendanceReport(
+        fromDate: _startDate,
+        toDate: _startDate,
+        parkingId: _viewModel.selectedParkingId.value,
+      );
+    }
+  }
+
+  void _selectWardOrParking(String? id) {
+    if (_viewModel.activeTabIndex.value == 0) {
+      _viewModel.selectedWardId.value = id ?? '';
+    } else {
+      _viewModel.selectedParkingId.value = id ?? '';
+    }
+  }
+
+  void _updateSearchQuery(String query) {
+    _viewModel.searchQuery.value = query;
+  }
+
+  List<EmployeDetails> get _filteredEmployees {
+    final source = _viewModel.attendanceReportList;
+    final query = _viewModel.searchQuery.value.trim().toLowerCase();
+    if (query.isEmpty) return source.toList();
+    return source
+        .where(
+          (employee) =>
+              (employee.employeeName ?? '').toLowerCase().contains(query) ||
+              (employee.mobileNumber ?? '').toLowerCase().contains(query) ||
+              (employee.employeeId ?? '').toLowerCase().contains(query),
+        )
+        .toList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,28 +129,32 @@ class AttendanceReportTabContent extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       CommonSearchBar(
-                        controller: searchController,
+                        controller: _searchController,
                         hintText: strings.searchEmployeeHint,
-                        onChanged: onSearchChanged,
-                        onClear: () => onSearchChanged(''),
+                        onChanged: _updateSearchQuery,
+                        onClear: () => _updateSearchQuery(''),
                       ),
                       const SizedBox(height: 8),
                       Obx(() {
-                        final isWards = viewModel.activeTabIndex.value == 0;
-                        final items =
-                        (isWards ? viewModel.wardList : viewModel.parkingList)
+                        final isWards = _viewModel.activeTabIndex.value == 0;
+                        final items = (isWards
+                                ? _viewModel.wardList
+                                : _viewModel.parkingList)
                             .toList();
                         return CommonWardParkingListDropdown(
-                          value: isWards ? viewModel.selectedWardId.value : viewModel.selectedParkingId.value,
+                          value: isWards
+                              ? _viewModel.selectedWardId.value
+                              : _viewModel.selectedParkingId.value,
                           list: items,
-                          hintText:
-                          isWards ? strings.selectWard : strings.selectParking,
+                          hintText: isWards
+                              ? strings.selectWard
+                              : strings.selectParking,
                           allOptionLabel:
-                          isWards ? strings.allWards : strings.allParkings,
+                              isWards ? strings.allWards : strings.allParkings,
                           prefixIcon: isWards
                               ? Icons.location_city_rounded
                               : Icons.local_parking_rounded,
-                          onChanged: onFilterChanged,
+                          onChanged: _selectWardOrParking,
                         );
                       }),
                       const SizedBox(height: 8),
@@ -114,13 +175,13 @@ class AttendanceReportTabContent extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(height: 3),
-                                Obx(
-                                  () => CommonDatePicker(
-                                    selectedDate: viewModel.startDate.value,
-                                    lastDate: DateTime.now(),
-                                    dateFormatter: DateTimeUtils.formatDisplayDate,
-                                    onDateSelected: viewModel.updateStartDate,
-                                  ),
+                                CommonDatePicker(
+                                  selectedDate: _startDate,
+                                  lastDate: DateTime.now(),
+                                  dateFormatter:
+                                      DateTimeUtils.formatDisplayDate,
+                                  onDateSelected: (date) =>
+                                      setState(() => _startDate = date),
                                 ),
                               ],
                             ),
@@ -133,9 +194,9 @@ class AttendanceReportTabContent extends StatelessWidget {
                                 text: strings.searchLabel,
                                 height: 40,
                                 font_size: 13,
-                                onPressed: viewModel.isLoading.value
+                                onPressed: _viewModel.isLoading.value
                                     ? null
-                                    : onFetchPressed,
+                                    : _fetchReport,
                               ),
                             ),
                           ),
@@ -144,23 +205,21 @@ class AttendanceReportTabContent extends StatelessWidget {
                     ],
                   ),
                 ),
-
                 const SizedBox(height: 12),
-
               ],
             ),
           ),
         ),
       ],
       body: Obx(() {
-        if (viewModel.isLoading.value) {
+        if (_viewModel.isLoading.value) {
           return const CommonShimmer(
             itemCount: 8,
             spacing: 14,
           );
         }
 
-        final list = filteredEmployeesBuilder();
+        final list = _filteredEmployees;
 
         if (list.isEmpty) {
           return const Padding(
@@ -178,7 +237,9 @@ class AttendanceReportTabContent extends StatelessWidget {
           itemBuilder: (context, index) {
             final employee = list[index];
             return AttendanceReportItem(
+              key: ValueKey(employee.employeeId ?? index),
               record: employee,
+              isWardTab: _viewModel.activeTabIndex.value == 0,
             );
           },
         );

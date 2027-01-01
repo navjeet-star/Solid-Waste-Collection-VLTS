@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vlts_swc/common_utils/DateTimeUtils.dart';
+import 'package:vlts_swc/common_utils/common_functions.dart';
 import 'package:vlts_swc/core/app_locale.dart';
 import 'package:vlts_swc/core/theme/CustomColorScheme.dart';
 import 'package:vlts_swc/features/home/items/summary_report_item.dart';
-import 'package:vlts_swc/features/home/modules/supervisorReports/SummaryReport/summary_report_screen.dart';
+import 'package:vlts_swc/features/home/viewModels/attendance_view_model.dart';
+import 'package:vlts_swc/models/EmployeDetails.dart';
 import 'package:vlts_swc/widgets/common_button.dart';
 import 'package:vlts_swc/widgets/common_date_picker.dart';
 import 'package:vlts_swc/widgets/common_empty_view.dart';
@@ -12,32 +14,108 @@ import 'package:vlts_swc/widgets/common_search_bar.dart';
 import 'package:vlts_swc/widgets/common_shimmer.dart';
 import 'package:vlts_swc/widgets/dropdown/common_ward_parking_list_dropdown.dart';
 
-/// Reusable tab body for [AttendanceReportScreen] containing search,
-/// ward/parking filter, date range pickers, Fetch Results button, and report list.
-class SummaryReportTabContent extends StatelessWidget {
-  final SummaryReportViewModel viewModel;
-  final TextEditingController searchController;
+/// Tab body for [SummaryReportScreen] managing search, ward/parking filter,
+/// date range pickers, Fetch Results button, and the summary report list.
+class SummaryReportTabContent extends StatefulWidget {
+  final AttendanceViewModel viewModel;
 
   const SummaryReportTabContent({
     super.key,
     required this.viewModel,
-    required this.searchController,
   });
+
+  @override
+  State<SummaryReportTabContent> createState() =>
+      _SummaryReportTabContentState();
+}
+
+class _SummaryReportTabContentState extends State<SummaryReportTabContent> {
+  final TextEditingController _searchController = TextEditingController();
+  DateTime _startDate = DateTime.now();
+  DateTime _endDate = DateTime.now();
+  Worker? _tabWorker;
+
+  AttendanceViewModel get _viewModel => widget.viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabWorker = ever<int>(_viewModel.activeTabIndex, (_) {
+      _searchController.clear();
+    });
+  }
+
+  @override
+  void dispose() {
+    _tabWorker?.dispose();
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _fetchReport() {
+    final start = DateTime(_startDate.year, _startDate.month, _startDate.day);
+    final end = DateTime(_endDate.year, _endDate.month, _endDate.day);
+    if (end.isBefore(start)) {
+      if (mounted) {
+        showToast(context.l10n.toDateValidationError);
+      }
+      return;
+    }
+
+    if (_viewModel.activeTabIndex.value == 0) {
+      _viewModel.fetchAttendanceSummaryReport(
+        fromDate: _startDate,
+        toDate: _endDate,
+        wardId: _viewModel.selectedWardId.value,
+      );
+    } else {
+      _viewModel.fetchAttendanceSummaryReport(
+        fromDate: _startDate,
+        toDate: _endDate,
+        parkingId: _viewModel.selectedParkingId.value,
+      );
+    }
+  }
+
+  void _selectWardOrParking(String? id) {
+    if (_viewModel.activeTabIndex.value == 0) {
+      _viewModel.selectedWardId.value = id ?? '';
+    } else {
+      _viewModel.selectedParkingId.value = id ?? '';
+    }
+  }
+
+  void _updateSearchQuery(String query) {
+    _viewModel.searchQuery.value = query;
+  }
+
+  List<EmployeDetails> get _filteredEmployees {
+    final source = _viewModel.summaryReportList;
+    final query = _viewModel.searchQuery.value.trim().toLowerCase();
+    if (query.isEmpty) return source.toList();
+    return source
+        .where(
+          (employee) =>
+              (employee.employeeName ?? '').toLowerCase().contains(query) ||
+              (employee.mobileNumber ?? '').toLowerCase().contains(query) ||
+              (employee.employeeId ?? '').toLowerCase().contains(query),
+        )
+        .toList();
+  }
 
   @override
   Widget build(BuildContext context) {
     final strings = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
-    return SingleChildScrollView(
+    return NestedScrollView(
       physics: const AlwaysScrollableScrollPhysics(
         parent: BouncingScrollPhysics(),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-        Container(
-          margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      headerSliverBuilder: (context, innerBoxIsScrolled) => [
+        SliverToBoxAdapter(
+          child: Container(
+            margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: colorScheme.cardBg,
@@ -57,21 +135,30 @@ class SummaryReportTabContent extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 CommonSearchBar(
-                  controller: searchController,
+                  controller: _searchController,
                   hintText: strings.searchEmployeeHint,
-                  onChanged: viewModel.updateSearchQuery,
-                  onClear: () => viewModel.updateSearchQuery(''),
+                  onChanged: _updateSearchQuery,
+                  onClear: () => _updateSearchQuery(''),
                 ),
                 const SizedBox(height: 10),
                 Obx(() {
-                  final isWards = viewModel.activeTabIndex.value == 0;
+                  final isWards = _viewModel.activeTabIndex.value == 0;
+                  final items =
+                      (isWards ? _viewModel.wardList : _viewModel.parkingList)
+                          .toList();
                   return CommonWardParkingListDropdown(
-                    value: viewModel.currentSelectedFilterId,
-                    list: viewModel.currentDropdownOptions,
-                    hintText: isWards ? strings.selectWard : strings.selectParking,
-                    allOptionLabel: isWards ? strings.allWards : strings.allParkings,
-                    prefixIcon: isWards ? Icons.location_city_rounded : Icons.local_parking_rounded,
-                    onChanged: viewModel.selectWardOrParking,
+                    value: isWards
+                        ? _viewModel.selectedWardId.value
+                        : _viewModel.selectedParkingId.value,
+                    list: items,
+                    hintText:
+                        isWards ? strings.selectWard : strings.selectParking,
+                    allOptionLabel:
+                        isWards ? strings.allWards : strings.allParkings,
+                    prefixIcon: isWards
+                        ? Icons.location_city_rounded
+                        : Icons.local_parking_rounded,
+                    onChanged: _selectWardOrParking,
                   );
                 }),
                 const SizedBox(height: 10),
@@ -90,13 +177,12 @@ class SummaryReportTabContent extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Obx(
-                            () => CommonDatePicker(
-                              selectedDate: viewModel.startDate.value,
-                              lastDate: DateTime.now(),
-                              dateFormatter: DateTimeUtils.formatDisplayDate,
-                              onDateSelected: viewModel.updateStartDate,
-                            ),
+                          CommonDatePicker(
+                            selectedDate: _startDate,
+                            lastDate: DateTime.now(),
+                            dateFormatter: DateTimeUtils.formatDisplayDate,
+                            onDateSelected: (date) =>
+                                setState(() => _startDate = date),
                           ),
                         ],
                       ),
@@ -115,13 +201,12 @@ class SummaryReportTabContent extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Obx(
-                            () => CommonDatePicker(
-                              selectedDate: viewModel.endDate.value,
-                              lastDate: DateTime.now(),
-                              dateFormatter: DateTimeUtils.formatDisplayDate,
-                              onDateSelected: viewModel.updateEndDate,
-                            ),
+                          CommonDatePicker(
+                            selectedDate: _endDate,
+                            lastDate: DateTime.now(),
+                            dateFormatter: DateTimeUtils.formatDisplayDate,
+                            onDateSelected: (date) =>
+                                setState(() => _endDate = date),
                           ),
                         ],
                       ),
@@ -134,45 +219,44 @@ class SummaryReportTabContent extends StatelessWidget {
                     text: strings.fetchResults,
                     icon: Icons.search_rounded,
                     height: 44,
-                    onPressed: viewModel.isLoading.value
-                        ? null
-                        : () => viewModel.fetchResults(
-                              invalidDateMessage:
-                                  strings.toDateValidationError,
-                            ),
+                    onPressed: _viewModel.isLoading.value ? null : _fetchReport,
                   ),
                 ),
               ],
             ),
           ),
-          Obx(() {
-            if (viewModel.isLoading.value) {
-              return const CommonShimmer(
-                itemCount: 6,
-                spacing: 12,
-                shrinkWrap: true,
-              );
-            }
+        ),
+      ],
+      body: Obx(() {
+        if (_viewModel.isLoading.value) {
+          return const CommonShimmer(
+            itemCount: 6,
+            spacing: 12,
+          );
+        }
 
-            final records = viewModel.filteredRecords;
-            if (records.isEmpty) {
-              return const Padding(
-                padding: EdgeInsets.only(top: 32),
-                child: CommonEmptyView(),
-              );
-            }
+        final list = _filteredEmployees;
+        if (list.isEmpty) {
+          return const Padding(
+            padding: EdgeInsets.only(top: 32),
+            child: CommonEmptyView(),
+          );
+        }
 
-            return ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
-              itemCount: records.length,
-              itemBuilder: (context, index) =>
-                  SummaryReportItem(record: records[index]),
-            );
-          }),
-        ],
-      ),
+        return ListView.builder(
+          physics: const AlwaysScrollableScrollPhysics(
+            parent: BouncingScrollPhysics(),
+          ),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+          itemCount: list.length,
+          itemBuilder: (context, index) => SummaryReportItem(
+            key: ValueKey(list[index].employeeId ?? index),
+            record: list[index],
+            srNo: index + 1,
+            isWardTab: _viewModel.activeTabIndex.value == 0,
+          ),
+        );
+      }),
     );
   }
 }
