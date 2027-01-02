@@ -22,4 +22,5 @@ abstract class Routes {
   static const addressList = '/address-list';
   static const addAddress = '/add-address';
   static const vehicleStatusList = '/vehicle-status-list';
+  static const complaintNagarNigam = '/complaint-nagar-nigam';
 }

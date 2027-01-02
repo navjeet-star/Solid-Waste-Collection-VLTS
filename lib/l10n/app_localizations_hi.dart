@@ -1140,4 +1140,37 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pleaseSelectAddressFirst => 'कृपया पहले एक स्थान चुनें';
+
+  @override
+  String get complaintNagarNigam => 'नगर निगम शिकायत';
+
+  @override
+  String get address => 'पता';
+
+  @override
+  String get enterAddress => 'शिकायत का स्थान / पता दर्ज करें';
+
+  @override
+  String get enterRemarks => 'टिप्पणी दर्ज करें';
+
+  @override
+  String get enterComplaintDetails => 'शिकायत का विवरण लिखें...';
+
+  @override
+  String get clickPicture => 'तस्वीर खींचें';
+
+  @override
+  String get replacePicture => 'बदलें';
+
+  @override
+  String get removePicture => 'हटाएं';
+
+  @override
+  String get submitComplaint => 'शिकायत दर्ज करें';
+
+  @override
+  String get pleaseSelectPicture => 'कृपया एक तस्वीर खींचें या चुनें';
+
+  @override
+  String get complaintSubmittedSuccess => 'शिकायत सफलतापूर्वक दर्ज की गई';
 }

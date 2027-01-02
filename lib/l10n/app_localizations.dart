@@ -2311,6 +2311,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please select a location first'**
   String get pleaseSelectAddressFirst;
+
+  /// No description provided for @complaintNagarNigam.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint Nagar Nigam'**
+  String get complaintNagarNigam;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @enterAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter complaint location / address'**
+  String get enterAddress;
+
+  /// No description provided for @enterRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Remarks'**
+  String get enterRemarks;
+
+  /// No description provided for @enterComplaintDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Write complaint details...'**
+  String get enterComplaintDetails;
+
+  /// No description provided for @clickPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Click Picture'**
+  String get clickPicture;
+
+  /// No description provided for @replacePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replacePicture;
+
+  /// No description provided for @removePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removePicture;
+
+  /// No description provided for @submitComplaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Complaint'**
+  String get submitComplaint;
+
+  /// No description provided for @pleaseSelectPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Please capture or select a picture'**
+  String get pleaseSelectPicture;
+
+  /// No description provided for @complaintSubmittedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint submitted successfully'**
+  String get complaintSubmittedSuccess;
 }
 
 class _AppLocalizationsDelegate

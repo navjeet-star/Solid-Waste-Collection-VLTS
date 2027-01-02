@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:vlts_swc/features/home/modules/attendance/attendance_screen.dart';
+import 'package:vlts_swc/features/home/modules/citizen/complaintNagarNigam/complaint_nagar_nigam_screen.dart';
 import 'package:vlts_swc/features/home/modules/citizen/vehicleStatus/add_address_screen.dart';
 import 'package:vlts_swc/features/home/modules/citizen/vehicleStatus/address_list_screen.dart';
 import 'package:vlts_swc/features/home/modules/citizen/vehicleStatus/vehicle_status_list_screen.dart';
@@ -129,6 +130,11 @@ class AppPages {
     GetPage(
       name: Routes.vehicleStatusList,
       page: () => const VehicleStatusListScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: Routes.complaintNagarNigam,
+      page: () => const ComplaintNagarNigamScreen(),
       transition: Transition.rightToLeft,
     ),
   ];

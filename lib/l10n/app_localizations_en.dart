@@ -1140,4 +1140,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pleaseSelectAddressFirst => 'Please select a location first';
+
+  @override
+  String get complaintNagarNigam => 'Complaint Nagar Nigam';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get enterAddress => 'Enter complaint location / address';
+
+  @override
+  String get enterRemarks => 'Enter Remarks';
+
+  @override
+  String get enterComplaintDetails => 'Write complaint details...';
+
+  @override
+  String get clickPicture => 'Click Picture';
+
+  @override
+  String get replacePicture => 'Replace';
+
+  @override
+  String get removePicture => 'Remove';
+
+  @override
+  String get submitComplaint => 'Submit Complaint';
+
+  @override
+  String get pleaseSelectPicture => 'Please capture or select a picture';
+
+  @override
+  String get complaintSubmittedSuccess => 'Complaint submitted successfully';
 }

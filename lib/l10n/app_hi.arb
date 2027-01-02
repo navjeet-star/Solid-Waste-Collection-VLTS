@@ -380,5 +380,16 @@
   "historyTracking": "हिस्ट्री ट्रैकिंग",
   "getEta": "ईटीए देखें",
   "estimatedArrivalTime": "अनुमानित आगमन समय",
-  "pleaseSelectAddressFirst": "कृपया पहले एक स्थान चुनें"
+  "pleaseSelectAddressFirst": "कृपया पहले एक स्थान चुनें",
+  "complaintNagarNigam": "नगर निगम शिकायत",
+  "address": "पता",
+  "enterAddress": "शिकायत का स्थान / पता दर्ज करें",
+  "enterRemarks": "टिप्पणी दर्ज करें",
+  "enterComplaintDetails": "शिकायत का विवरण लिखें...",
+  "clickPicture": "तस्वीर खींचें",
+  "replacePicture": "बदलें",
+  "removePicture": "हटाएं",
+  "submitComplaint": "शिकायत दर्ज करें",
+  "pleaseSelectPicture": "कृपया एक तस्वीर खींचें या चुनें",
+  "complaintSubmittedSuccess": "शिकायत सफलतापूर्वक दर्ज की गई"
 }

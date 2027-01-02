@@ -386,5 +386,16 @@
   "historyTracking": "History Tracking",
   "getEta": "Get ETA",
   "estimatedArrivalTime": "Estimated Arrival Time",
-  "pleaseSelectAddressFirst": "Please select a location first"
+  "pleaseSelectAddressFirst": "Please select a location first",
+  "complaintNagarNigam": "Complaint Nagar Nigam",
+  "address": "Address",
+  "enterAddress": "Enter complaint location / address",
+  "enterRemarks": "Enter Remarks",
+  "enterComplaintDetails": "Write complaint details...",
+  "clickPicture": "Click Picture",
+  "replacePicture": "Replace",
+  "removePicture": "Remove",
+  "submitComplaint": "Submit Complaint",
+  "pleaseSelectPicture": "Please capture or select a picture",
+  "complaintSubmittedSuccess": "Complaint submitted successfully"
 }
