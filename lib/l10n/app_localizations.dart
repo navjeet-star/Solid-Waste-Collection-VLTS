@@ -2065,6 +2065,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter a remark'**
   String get pleaseEnterRemark;
+
+  /// No description provided for @addAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Address'**
+  String get addAddress;
+
+  /// No description provided for @addLocationOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Add location on map'**
+  String get addLocationOnMap;
+
+  /// No description provided for @locationSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Location selected'**
+  String get locationSelected;
+
+  /// No description provided for @flatHouseBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat, House No., Building, Apartment'**
+  String get flatHouseBuilding;
+
+  /// No description provided for @enterFlatHouseBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter flat, house no., building or apartment'**
+  String get enterFlatHouseBuilding;
+
+  /// No description provided for @areaStreetSector.
+  ///
+  /// In en, this message translates to:
+  /// **'Area, Street, Sector, Village'**
+  String get areaStreetSector;
+
+  /// No description provided for @enterAreaStreetSector.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter area, street, sector or village'**
+  String get enterAreaStreetSector;
+
+  /// No description provided for @landmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark'**
+  String get landmark;
+
+  /// No description provided for @enterLandmark.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. near Apollo Hospital'**
+  String get enterLandmark;
+
+  /// No description provided for @pincode.
+  ///
+  /// In en, this message translates to:
+  /// **'Pincode'**
+  String get pincode;
+
+  /// No description provided for @enterPincode.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit pincode'**
+  String get enterPincode;
+
+  /// No description provided for @invalidPincode.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid 6-digit pincode'**
+  String get invalidPincode;
+
+  /// No description provided for @townCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Town/City'**
+  String get townCity;
+
+  /// No description provided for @enterTownCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter town or city'**
+  String get enterTownCity;
+
+  /// No description provided for @makeDefaultAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Make this my default address'**
+  String get makeDefaultAddress;
+
+  /// No description provided for @saveAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Address'**
+  String get saveAddress;
+
+  /// No description provided for @pleaseSelectUlb.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select ULB'**
+  String get pleaseSelectUlb;
+
+  /// No description provided for @pleaseSelectWard.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select Ward'**
+  String get pleaseSelectWard;
+
+  /// No description provided for @addressSavedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Address saved successfully'**
+  String get addressSavedSuccess;
+
+  /// No description provided for @addressEtaTrackingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'May be used to assist ETA and tracking'**
+  String get addressEtaTrackingNote;
+
+  /// No description provided for @allAddresses.
+  ///
+  /// In en, this message translates to:
+  /// **'All Addresses'**
+  String get allAddresses;
+
+  /// No description provided for @addNewAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Address'**
+  String get addNewAddress;
+
+  /// No description provided for @defaultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get defaultLabel;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteAddressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Address'**
+  String get deleteAddressTitle;
+
+  /// No description provided for @deleteAddressMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this address?'**
+  String get deleteAddressMessage;
+
+  /// No description provided for @editAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Address'**
+  String get editAddress;
+
+  /// No description provided for @getEtaForAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ETA for this address'**
+  String get getEtaForAddress;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
 }
 
 class _AppLocalizationsDelegate

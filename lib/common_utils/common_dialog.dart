@@ -362,4 +362,31 @@ class CommonDialog {
     }
     Future.delayed(const Duration(milliseconds: 300), controller.dispose);
   }
+
+  /// Displays a styled delete confirmation dialog and returns `true` when
+  /// confirmed.
+  static Future<bool> showDeleteConfirmationDialog(
+    BuildContext context, {
+    required String title,
+    required String message,
+    String? confirmText,
+    String? cancelText,
+    VoidCallback? onConfirm,
+  }) async {
+    final strings = context.l10n;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    final confirmed = await showLogoutDialog<bool>(
+      context,
+      title: title,
+      message: message,
+      icon: Icons.delete_outline_rounded,
+      confirmColor: colorScheme.error,
+      confirmText: confirmText ?? strings.delete,
+      cancelText: cancelText ?? strings.cancel,
+      onConfirm: onConfirm,
+    );
+
+    return confirmed == true;
+  }
 }

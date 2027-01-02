@@ -1015,4 +1015,96 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pleaseEnterRemark => 'कृपया टिप्पणी दर्ज करें';
+
+  @override
+  String get addAddress => 'पता जोड़ें';
+
+  @override
+  String get addLocationOnMap => 'मानचित्र पर स्थान जोड़ें';
+
+  @override
+  String get locationSelected => 'स्थान चुना गया';
+
+  @override
+  String get flatHouseBuilding => 'फ्लैट, मकान नं., भवन, अपार्टमेंट';
+
+  @override
+  String get enterFlatHouseBuilding =>
+      'फ्लैट, मकान नं., भवन या अपार्टमेंट दर्ज करें';
+
+  @override
+  String get areaStreetSector => 'क्षेत्र, गली, सेक्टर, गाँव';
+
+  @override
+  String get enterAreaStreetSector => 'क्षेत्र, गली, सेक्टर या गाँव दर्ज करें';
+
+  @override
+  String get landmark => 'लैंडमार्क';
+
+  @override
+  String get enterLandmark => 'उदा. अपोलो अस्पताल के पास';
+
+  @override
+  String get pincode => 'पिनकोड';
+
+  @override
+  String get enterPincode => '6 अंकों का पिनकोड';
+
+  @override
+  String get invalidPincode => 'कृपया मान्य 6 अंकों का पिनकोड दर्ज करें';
+
+  @override
+  String get townCity => 'शहर / कस्बा';
+
+  @override
+  String get enterTownCity => 'शहर या कस्बा दर्ज करें';
+
+  @override
+  String get makeDefaultAddress => 'इसे मेरा डिफ़ॉल्ट पता बनाएं';
+
+  @override
+  String get saveAddress => 'पता सहेजें';
+
+  @override
+  String get pleaseSelectUlb => 'कृपया यूएलबी चुनें';
+
+  @override
+  String get pleaseSelectWard => 'कृपया वार्ड चुनें';
+
+  @override
+  String get addressSavedSuccess => 'पता सफलतापूर्वक सहेजा गया';
+
+  @override
+  String get addressEtaTrackingNote =>
+      'ईटीए और ट्रैकिंग में सहायता के लिए उपयोग किया जा सकता है';
+
+  @override
+  String get allAddresses => 'सभी पते';
+
+  @override
+  String get addNewAddress => 'नया पता जोड़ें';
+
+  @override
+  String get defaultLabel => 'डिफ़ॉल्ट';
+
+  @override
+  String get edit => 'संपादित करें';
+
+  @override
+  String get delete => 'हटाएं';
+
+  @override
+  String get deleteAddressTitle => 'पता हटाएं';
+
+  @override
+  String get deleteAddressMessage => 'क्या आप वाकई इस पते को हटाना चाहते हैं?';
+
+  @override
+  String get editAddress => 'पता संपादित करें';
+
+  @override
+  String get getEtaForAddress => 'इस पते के लिए ईटीए देखें';
+
+  @override
+  String get ok => 'ठीक है';
 }

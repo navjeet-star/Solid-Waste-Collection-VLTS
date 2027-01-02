@@ -19,4 +19,6 @@ abstract class Routes {
   static const dailyReporting = '/daily-reporting';
   static const signUp = '/signUp';
   static const citizenOtp = '/citizen-otp';
+  static const addressList = '/address-list';
+  static const addAddress = '/add-address';
 }

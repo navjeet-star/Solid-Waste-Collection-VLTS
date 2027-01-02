@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:vlts_swc/features/home/modules/attendance/attendance_screen.dart';
+import 'package:vlts_swc/features/home/modules/citizen/vehicleStatus/add_address_screen.dart';
+import 'package:vlts_swc/features/home/modules/citizen/vehicleStatus/address_list_screen.dart';
 import 'package:vlts_swc/features/compaints/view/complaints_tab.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/AttendanceReport/attendance_report_screen.dart';
 import 'package:vlts_swc/features/home/modules/supervisorReports/DailyReporting/daily_reporting_screen.dart';
@@ -111,6 +113,16 @@ class AppPages {
     GetPage(
       name: Routes.dailyReporting,
       page: () => const DailyReportingScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: Routes.addressList,
+      page: () => const AddressListScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: Routes.addAddress,
+      page: () => const AddAddressScreen(),
       transition: Transition.rightToLeft,
     ),
   ];

@@ -1015,4 +1015,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pleaseEnterRemark => 'Please enter a remark';
+
+  @override
+  String get addAddress => 'Add Address';
+
+  @override
+  String get addLocationOnMap => 'Add location on map';
+
+  @override
+  String get locationSelected => 'Location selected';
+
+  @override
+  String get flatHouseBuilding => 'Flat, House No., Building, Apartment';
+
+  @override
+  String get enterFlatHouseBuilding =>
+      'Enter flat, house no., building or apartment';
+
+  @override
+  String get areaStreetSector => 'Area, Street, Sector, Village';
+
+  @override
+  String get enterAreaStreetSector => 'Enter area, street, sector or village';
+
+  @override
+  String get landmark => 'Landmark';
+
+  @override
+  String get enterLandmark => 'E.g. near Apollo Hospital';
+
+  @override
+  String get pincode => 'Pincode';
+
+  @override
+  String get enterPincode => '6-digit pincode';
+
+  @override
+  String get invalidPincode => 'Please enter a valid 6-digit pincode';
+
+  @override
+  String get townCity => 'Town/City';
+
+  @override
+  String get enterTownCity => 'Enter town or city';
+
+  @override
+  String get makeDefaultAddress => 'Make this my default address';
+
+  @override
+  String get saveAddress => 'Save Address';
+
+  @override
+  String get pleaseSelectUlb => 'Please select ULB';
+
+  @override
+  String get pleaseSelectWard => 'Please select Ward';
+
+  @override
+  String get addressSavedSuccess => 'Address saved successfully';
+
+  @override
+  String get addressEtaTrackingNote => 'May be used to assist ETA and tracking';
+
+  @override
+  String get allAddresses => 'All Addresses';
+
+  @override
+  String get addNewAddress => 'Add New Address';
+
+  @override
+  String get defaultLabel => 'Default';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get deleteAddressTitle => 'Delete Address';
+
+  @override
+  String get deleteAddressMessage =>
+      'Are you sure you want to delete this address?';
+
+  @override
+  String get editAddress => 'Edit Address';
+
+  @override
+  String get getEtaForAddress => 'Get ETA for this address';
+
+  @override
+  String get ok => 'OK';
 }
