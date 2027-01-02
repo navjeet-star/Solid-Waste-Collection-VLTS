@@ -299,7 +299,7 @@ class _SideMenuState extends State<SideMenu> {
                     fontSize: 15,
                   ),
                 ),
-                onTap: () => CommonDialog.showLogoutDialog(context),
+                onTap: () => CommonDialog.showCriticalMessage(context),
               ),
             ),
           ],

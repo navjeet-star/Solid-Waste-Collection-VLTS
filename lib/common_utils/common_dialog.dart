@@ -18,9 +18,9 @@ class CommonDialog {
   /// Single reusable dialog entry point.
   ///
   /// When called with no customization parameters (e.g.
-  /// `CommonDialog.showLogoutDialog(context)`), displays the styled logout
+  /// `CommonDialog.showCriticalMessage(context)`), displays the styled logout
   /// confirmation dialog and logs the user out on confirmation.
-  static Future<T?> showLogoutDialog<T>(
+  static Future<T?> showCriticalMessage<T>(
     BuildContext context, {
     String? title,
     String? message,
@@ -219,7 +219,7 @@ class CommonDialog {
     final strings = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
-    final action = await showLogoutDialog<int>(
+    final action = await showCriticalMessage<int>(
       context,
       title: strings.submitAttendanceTitle,
       message: strings.submitAttendanceMessage,
@@ -284,13 +284,28 @@ class CommonDialog {
     final colorScheme = Theme.of(context).colorScheme;
     final controller = TextEditingController();
 
-    final remark = await showLogoutDialog<String>(
-      context,
-      title: strings.remark,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    final remark = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        backgroundColor: colorScheme.surface,
+        titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+        contentPadding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+        actionsPadding: const EdgeInsets.fromLTRB(20, 4, 20, 18),
+        title: Text(
+          strings.remark,
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: colorScheme.onSurface,
+          ),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Text(
               employeeName,
               style: TextStyle(
@@ -300,59 +315,62 @@ class CommonDialog {
               ),
             ),
             const SizedBox(height: 10),
-
-          TextField(
-            controller: controller,
-            maxLines: 3,
-            minLines: 2,
-            textInputAction: TextInputAction.done,
-            decoration: InputDecoration(
-              hintText: strings.enterRemark,
-              filled: true,
-              fillColor: colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10),),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 10,
-              ),
-            ),
-          ),
-        ],
-      ),
-      actionsBuilder: (ctx) => [
-        Row(
-          children: [
-            Expanded(
-              child: TextButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(
-                  strings.cancel,
-                  style: TextStyle(
-                    color: colorScheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w600,
-                  ),
+            TextField(
+              controller: controller,
+              maxLines: 3,
+              minLines: 2,
+              textInputAction: TextInputAction.done,
+              decoration: InputDecoration(
+                hintText: strings.enterRemark,
+                filled: true,
+                fillColor:
+                    colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
                 ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: CommonButton(
-                text: strings.submit,
-                height: 42,
-                font_size: 13.5,
-                onPressed: () {
-                  final text = controller.text.trim();
-                  if (text.isEmpty) {
-                    showToast(strings.pleaseEnterRemark);
-                    return;
-                  }
-                  Navigator.of(ctx).pop(text);
-                },
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
               ),
             ),
           ],
         ),
-      ],
+        actions: [
+          Row(
+            children: [
+              Expanded(
+                child: TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(
+                    strings.cancel,
+                    style: TextStyle(
+                      color: colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: CommonButton(
+                  text: strings.submit,
+                  height: 42,
+                  font_size: 13.5,
+                  onPressed: () {
+                    final text = controller.text.trim();
+                    if (text.isEmpty) {
+                      showToast(strings.pleaseEnterRemark);
+                      return;
+                    }
+                    Navigator.of(ctx).pop(text);
+                  },
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
 
     if (remark != null && remark.isNotEmpty) {
@@ -363,30 +381,4 @@ class CommonDialog {
     Future.delayed(const Duration(milliseconds: 300), controller.dispose);
   }
 
-  /// Displays a styled delete confirmation dialog and returns `true` when
-  /// confirmed.
-  static Future<bool> showDeleteConfirmationDialog(
-    BuildContext context, {
-    required String title,
-    required String message,
-    String? confirmText,
-    String? cancelText,
-    VoidCallback? onConfirm,
-  }) async {
-    final strings = context.l10n;
-    final colorScheme = Theme.of(context).colorScheme;
-
-    final confirmed = await showLogoutDialog<bool>(
-      context,
-      title: title,
-      message: message,
-      icon: Icons.delete_outline_rounded,
-      confirmColor: colorScheme.error,
-      confirmText: confirmText ?? strings.delete,
-      cancelText: cancelText ?? strings.cancel,
-      onConfirm: onConfirm,
-    );
-
-    return confirmed == true;
-  }
 }

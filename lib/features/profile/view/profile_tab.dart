@@ -239,7 +239,7 @@ class _ProfileTabState extends State<ProfileTab> {
                               height: 50,
                               child: OutlinedButton.icon(
                                 onPressed: () =>
-                                    CommonDialog.showLogoutDialog(context),
+                                    CommonDialog.showCriticalMessage(context),
                                 icon: Icon(
                                   Icons.logout_rounded,
                                   color: colorScheme.error,

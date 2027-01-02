@@ -241,9 +241,11 @@ class _AddressListScreenState extends State<AddressListScreen> {
         : Get.put(AddressListViewModel());
   }
 
+
+
   Future<void> _confirmDelete(AddressModel address) async {
     final strings = context.l10n;
-    final confirmed = await CommonDialog.showDeleteConfirmationDialog(
+    final confirmed = await CommonDialog.showCriticalMessage(
       context,
       title: strings.deleteAddressTitle,
       message: strings.deleteAddressMessage,
