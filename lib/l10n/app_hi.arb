@@ -369,5 +369,16 @@
   "deleteAddressMessage": "क्या आप वाकई इस पते को हटाना चाहते हैं?",
   "editAddress": "पता संपादित करें",
   "getEtaForAddress": "इस पते के लिए ईटीए देखें",
-  "ok": "ठीक है"
+  "ok": "ठीक है",
+  "vehicleStatus": "वाहन स्थिति",
+  "selectedLocation": "चयनित स्थान",
+  "change": "बदलें",
+  "selectLocation": "स्थान चुनें",
+  "engineOn": "इंजन चालू",
+  "engineOff": "इंजन बंद",
+  "liveTracking": "लाइव ट्रैकिंग",
+  "historyTracking": "हिस्ट्री ट्रैकिंग",
+  "getEta": "ईटीए देखें",
+  "estimatedArrivalTime": "अनुमानित आगमन समय",
+  "pleaseSelectAddressFirst": "कृपया पहले एक स्थान चुनें"
 }

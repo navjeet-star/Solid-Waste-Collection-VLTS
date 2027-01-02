@@ -1107,4 +1107,37 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get ok => 'ठीक है';
+
+  @override
+  String get vehicleStatus => 'वाहन स्थिति';
+
+  @override
+  String get selectedLocation => 'चयनित स्थान';
+
+  @override
+  String get change => 'बदलें';
+
+  @override
+  String get selectLocation => 'स्थान चुनें';
+
+  @override
+  String get engineOn => 'इंजन चालू';
+
+  @override
+  String get engineOff => 'इंजन बंद';
+
+  @override
+  String get liveTracking => 'लाइव ट्रैकिंग';
+
+  @override
+  String get historyTracking => 'हिस्ट्री ट्रैकिंग';
+
+  @override
+  String get getEta => 'ईटीए देखें';
+
+  @override
+  String get estimatedArrivalTime => 'अनुमानित आगमन समय';
+
+  @override
+  String get pleaseSelectAddressFirst => 'कृपया पहले एक स्थान चुनें';
 }

@@ -21,4 +21,5 @@ abstract class Routes {
   static const citizenOtp = '/citizen-otp';
   static const addressList = '/address-list';
   static const addAddress = '/add-address';
+  static const vehicleStatusList = '/vehicle-status-list';
 }

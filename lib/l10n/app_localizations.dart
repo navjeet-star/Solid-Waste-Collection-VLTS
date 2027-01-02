@@ -2245,6 +2245,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OK'**
   String get ok;
+
+  /// No description provided for @vehicleStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle Status'**
+  String get vehicleStatus;
+
+  /// No description provided for @selectedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected Location'**
+  String get selectedLocation;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @selectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Location'**
+  String get selectLocation;
+
+  /// No description provided for @engineOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine On'**
+  String get engineOn;
+
+  /// No description provided for @engineOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine Off'**
+  String get engineOff;
+
+  /// No description provided for @liveTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Tracking'**
+  String get liveTracking;
+
+  /// No description provided for @historyTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'History Tracking'**
+  String get historyTracking;
+
+  /// No description provided for @getEta.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ETA'**
+  String get getEta;
+
+  /// No description provided for @estimatedArrivalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated Arrival Time'**
+  String get estimatedArrivalTime;
+
+  /// No description provided for @pleaseSelectAddressFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a location first'**
+  String get pleaseSelectAddressFirst;
 }
 
 class _AppLocalizationsDelegate

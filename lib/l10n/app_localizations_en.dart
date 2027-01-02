@@ -1107,4 +1107,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ok => 'OK';
+
+  @override
+  String get vehicleStatus => 'Vehicle Status';
+
+  @override
+  String get selectedLocation => 'Selected Location';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get selectLocation => 'Select Location';
+
+  @override
+  String get engineOn => 'Engine On';
+
+  @override
+  String get engineOff => 'Engine Off';
+
+  @override
+  String get liveTracking => 'Live Tracking';
+
+  @override
+  String get historyTracking => 'History Tracking';
+
+  @override
+  String get getEta => 'Get ETA';
+
+  @override
+  String get estimatedArrivalTime => 'Estimated Arrival Time';
+
+  @override
+  String get pleaseSelectAddressFirst => 'Please select a location first';
 }

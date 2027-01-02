@@ -375,5 +375,16 @@
   "deleteAddressMessage": "Are you sure you want to delete this address?",
   "editAddress": "Edit Address",
   "getEtaForAddress": "Get ETA for this address",
-  "ok": "OK"
+  "ok": "OK",
+  "vehicleStatus": "Vehicle Status",
+  "selectedLocation": "Selected Location",
+  "change": "Change",
+  "selectLocation": "Select Location",
+  "engineOn": "Engine On",
+  "engineOff": "Engine Off",
+  "liveTracking": "Live Tracking",
+  "historyTracking": "History Tracking",
+  "getEta": "Get ETA",
+  "estimatedArrivalTime": "Estimated Arrival Time",
+  "pleaseSelectAddressFirst": "Please select a location first"
 }
